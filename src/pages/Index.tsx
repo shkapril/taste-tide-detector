@@ -114,12 +114,14 @@ const Index = () => {
                         <img src={c[0]} alt={c[1]} className="w-full h-full object-cover" />
                       </motion.div>
                     ) : (
-                      <motion.div key={i} className="aspect-square rounded-2xl bg-card elevated-shadow flex flex-col items-center justify-center text-center p-2"
-                        initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+                      <motion.button key={i} onClick={() => setStep(1)}
+                        className="aspect-square rounded-2xl bg-card elevated-shadow flex flex-col items-center justify-center text-center p-2 cursor-pointer hover:ring-2 hover:ring-primary/40 transition-shadow"
+                        initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
+                        whileTap={{ scale: 0.97 }}>
                         <h1 className="text-lg sm:text-2xl md:text-4xl font-display text-foreground leading-tight tracking-tight">
                           What's Your<span className="block italic text-primary">Taste Level?</span>
                         </h1>
-                      </motion.div>
+                      </motion.button>
                     ))}
                   </div>
                 );
