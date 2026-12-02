@@ -1,0 +1,37 @@
+import { describe, test, expect } from 'bun:test';
+import { venues } from '../src/data/venues';
+import { matchTaste, menuAllowed, recommend, toggleSaved } from '../src/lib/recommendations';
+const plant = venues[0].menus[0];
+const latte = venues[1].menus[0];
+describe('real venue recommendations', () => {
+  test('starts with Seoul and London only', () => {
+    expect([...new Set(venues.map(v => v.city))].sort()).toEqual(['London', 'Seoul']);
+    expect(venues.filter(v => v.city === 'Seoul')).toHaveLength(3);
+    expect(venues.filter(v => v.city === 'London')).toHaveLength(3);
+  });
+  test('partial scores only compare completed categories', () => {
+    expect(matchTaste(plant, { sweet: 3, sour: 10 }, ['sweet'])).toBe(100);
+    expect(matchTaste(plant, { sweet: 3, sour: 10 }, ['sweet', 'sour'])).toBe(70);
+    expect(matchTaste(plant, {}, [])).toBeNull();
+  });
+  test('blocked peanut excludes every containing menu even when vegan', () => {
+    expect(menuAllowed(plant, { eatingStyle: 'vegan', blockedIngredients: ['peanut'] })).toBe(false);
+    expect(recommend(venues, { blockedIngredients: ['peanut'] }, {}, []).flatMap(v => v.menus).some(v => v.menu.ingredients.includes('peanut'))).toBe(false);
+  });
+  test('soy allergy excludes vegan soy dishes', () => expect(menuAllowed(plant, { eatingStyle: 'vegan', allergies: ['soy'] })).toBe(false));
+  test('vegan excludes milk latte but permits plant menus', () => {
+    expect(menuAllowed(latte, { eatingStyle: 'vegan' })).toBe(false);
+    expect(menuAllowed(plant, { eatingStyle: 'vegan' })).toBe(true);
+  });
+  test('milk avoidance excludes latte', () => expect(menuAllowed(latte, { blockedIngredients: ['milk'] })).toBe(false));
+  test('vegetarian and pescatarian permit plant meals, exclude meat', () => {
+    for (const eatingStyle of ['vegetarian', 'pescatarian']) {
+      expect(menuAllowed(plant, { eatingStyle })).toBe(true);
+      expect(menuAllowed(venues[3].menus[0], { eatingStyle })).toBe(false);
+    }
+  });
+  test('likes toggle without duplicates', () => {
+    expect(toggleSaved([], 'plant-itaewon')).toEqual(['plant-itaewon']);
+    expect(toggleSaved(['plant-itaewon'], 'plant-itaewon')).toEqual([]);
+  });
+});

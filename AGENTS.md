@@ -1,3 +1,6 @@
 # Project Rules
 
 - Quiz question selection stays Bayesian/adaptive by default; a comparison may only be force-served when it carries the `guaranteed` flag on its `quizData.ts` entry, so which questions a user sees is controlled by the dataset rather than by hard-coded question order.
+
+- Keep real venue/menu source links separate from editorial taste and ingredient estimates; estimates must never be presented as certified allergen data.
+- Restaurant recommendations compare only completed quiz dimensions, exclude avoided ingredients without quiz vegan overrides, and persist venue likes on-device until account support is explicitly requested.

@@ -114,9 +114,7 @@ const Results = () => {
   const handleShare = () => navigate('/profile?share=1');
 
   const handleFindRestaurants = () => {
-    const cuisine = character?.name === 'US' ? 'American' : character?.name ?? '';
-    const q = encodeURIComponent(`${cuisine} restaurants near me`.trim());
-    window.open(`https://www.google.com/maps/search/${q}`, '_blank', 'noopener,noreferrer');
+    navigate('/explore');
   };
 
   const handleRetake = () => {

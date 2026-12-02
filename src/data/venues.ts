@@ -1,0 +1,71 @@
+export const tasteKeys = ['sweet', 'sour', 'rich', 'bitter', 'salty', 'spicy', 'umami'] as const;
+export type TasteKey = typeof tasteKeys[number];
+export type City = 'Seoul' | 'London';
+export interface VenueMenu {
+  name: string;
+  taste: Record<TasteKey, number>;
+  ingredients: string[];
+  allergens: string[];
+  diet: 'vegan' | 'vegetarian' | 'all-good';
+}
+export interface Venue {
+  id: string;
+  name: string;
+  city: City;
+  area: string;
+  kind: 'Restaurant' | 'Café';
+  address: string;
+  source: string;
+  checkedAt: string;
+  menus: VenueMenu[];
+}
+const taste = (sweet: number, sour: number, rich: number, bitter: number, salty: number, spicy: number, umami: number) => ({ sweet, sour, rich, bitter, salty, spicy, umami });
+// Venue/menu names come from the linked sources. Taste and ingredient profiles are
+// editorial estimates, not measured scores or restaurant-certified allergen lists.
+export const venues: Venue[] = [
+  {
+    id: 'plant-itaewon', name: 'PLANT Itaewon', city: 'Seoul', area: 'Itaewon', kind: 'Restaurant',
+    address: '117 Bogwang-ro, 2F, Yongsan-gu, Seoul', source: 'https://plantcafeseoul.com/plant-itaewon-menu/', checkedAt: '2026-12-02',
+    menus: [
+      { name: 'Peanut Soba Bowl', taste: taste(3, 4, 6, 1, 5, 2, 6), ingredients: ['peanut', 'noodles', 'wheat_flour', 'soy_sauce', 'soybean', 'sesame', 'vegetables'], allergens: ['peanuts', 'gluten', 'soy', 'seeds'], diet: 'vegan' },
+      { name: 'Rigatoni Pomodoro Pasta', taste: taste(3, 5, 4, 1, 5, 1, 6), ingredients: ['pasta', 'wheat_flour', 'tomato', 'onion', 'garlic', 'olive_oil'], allergens: ['gluten'], diet: 'vegan' },
+    ],
+  },
+  {
+    id: 'onion-anguk', name: 'Café Onion Anguk', city: 'Seoul', area: 'Anguk', kind: 'Café',
+    address: '5 Gyedong-gil, Jongno-gu, Seoul', source: 'https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=191156', checkedAt: '2026-12-02',
+    menus: [
+      { name: 'Vanilla Bean Latte', taste: taste(7, 1, 6, 3, 1, 0, 1), ingredients: ['coffee', 'milk', 'vanilla', 'sugar'], allergens: ['dairy'], diet: 'vegetarian' },
+      { name: 'Salty Butter Bread', taste: taste(2, 1, 8, 0, 7, 0, 3), ingredients: ['bread', 'wheat_flour', 'butter', 'milk', 'yeast', 'salt'], allergens: ['dairy', 'gluten'], diet: 'vegetarian' },
+    ],
+  },
+  {
+    id: 'myeongdong-kyoja', name: 'Myeongdong Kyoja', city: 'Seoul', area: 'Myeongdong', kind: 'Restaurant',
+    address: '129 Toegye-ro, Jung-gu, Seoul', source: 'http://www.mdkj.co.kr/en/', checkedAt: '2026-12-02',
+    menus: [
+      { name: 'Kalguksu', taste: taste(1, 1, 5, 0, 6, 1, 9), ingredients: ['noodles', 'wheat_flour', 'chicken', 'pork', 'egg', 'onion', 'garlic', 'soy_sauce', 'soybean'], allergens: ['gluten', 'eggs', 'meat', 'soy'], diet: 'all-good' },
+    ],
+  },
+  {
+    id: 'dishoom-kings-cross', name: 'Dishoom King’s Cross', city: 'London', area: 'King’s Cross', kind: 'Restaurant',
+    address: '5 Stable Street, London N1C 4AB', source: 'https://www.dishoom.com/kings-cross/', checkedAt: '2026-12-02',
+    menus: [
+      { name: 'Nalli Nihari Biryani', taste: taste(3, 2, 9, 1, 7, 7, 9), ingredients: ['lamb', 'chicken', 'rice', 'onion', 'wheat_flour', 'yogurt', 'milk', 'garlic', 'ginger', 'chili_pepper'], allergens: ['meat', 'gluten', 'dairy'], diet: 'all-good' },
+    ],
+  },
+  {
+    id: 'mildreds-soho', name: 'Mildreds Soho', city: 'London', area: 'Soho', kind: 'Restaurant',
+    address: '45 Lexington Street, London W1F 9AN', source: 'https://www.mildreds.com/soho/', checkedAt: '2026-12-02',
+    menus: [
+      { name: 'Glazed Handmade Dumplings', taste: taste(4, 5, 4, 1, 6, 5, 8), ingredients: ['wheat_flour', 'soybean', 'miso', 'sesame', 'cucumber', 'ginger', 'chili_pepper'], allergens: ['gluten', 'soy', 'seeds'], diet: 'vegan' },
+      { name: 'Shiitake Whipped Silken Tofu', taste: taste(1, 1, 5, 2, 5, 2, 9), ingredients: ['shiitake_mushroom', 'mushroom', 'tofu', 'soybean', 'ginger', 'curry_leaf'], allergens: ['soy'], diet: 'vegan' },
+    ],
+  },
+  {
+    id: 'monmouth-borough', name: 'Monmouth Coffee', city: 'London', area: 'Borough', kind: 'Café',
+    address: '2 Park Street, London SE1 9AB', source: 'https://www.monmouthcoffee.co.uk/our-shops', checkedAt: '2026-12-02',
+    menus: [
+      { name: 'Black Filter Coffee', taste: taste(1, 6, 2, 8, 0, 0, 1), ingredients: ['coffee', 'water'], allergens: [], diet: 'vegan' },
+    ],
+  },
+];
