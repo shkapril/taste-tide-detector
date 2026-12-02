@@ -22,6 +22,7 @@ export type Database = {
           score: number
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -44,7 +45,7 @@ export type Database = {
     }
     Functions: {
       get_taste_stats: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           category: string
           mean: number
