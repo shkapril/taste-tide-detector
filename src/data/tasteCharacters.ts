@@ -13,6 +13,7 @@ import franceImg from '@/assets/France.png';
 import mexicoImg from '@/assets/mexico_character.webp.asset.json';
 import spainImg from '@/assets/spain_character.webp.asset.json';
 import indonesiaImg from '@/assets/indonesia_character.png.asset.json';
+import thailandImg from '@/assets/thailand_character.png.asset.json';
 
 export interface TasteCharacter {
   name: string;
@@ -48,6 +49,7 @@ export const tasteCharacters: TasteCharacter[] = [
   {
     name: 'Thailand',
     emoji: '🇹🇭',
+    image: thailandImg.url,
     description: 'Fiery spice meets sharp sourness with herbal undertones — fresh and electrifying.',
     idealScores: { sweet: 40, sour: 70, rich: 50, bitter: 10, salty: 40, spicy: 90, umami: 60 },
   },
