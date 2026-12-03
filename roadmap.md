@@ -42,3 +42,4 @@
 - [x] Add Seoul and London real-venue taste recommendations, result-page connection, and device-local likes
 - [x] Verify matching, dietary exclusions, city filters, and saved likes
 - [ ] Similar-user recommendations: deferred by user choice to proceed without login; requires account consent and real user likes
+- [x] Add Indonesia character image (uploaded orangutan illustration)
