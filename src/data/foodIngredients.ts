@@ -336,6 +336,14 @@ export const foodIngredientMap: Record<string, string[]> = {
   'balsamic vinegar': ['vinegar', 'grape'],
   'rice vinegar': ['vinegar', 'rice'],
 
+  // ── Chilli sauces & dips ──
+  'ajvar': ['eggplant', 'red_pepper', 'olive_oil', 'garlic', 'salt'],
+  'harissa': ['red_pepper', 'chili', 'garlic', 'olive_oil', 'seeds', 'salt'],
+  'sambal oelek': ['chili', 'garlic', 'vinegar', 'salt'],
+  'sriracha': ['chili', 'garlic', 'sugar', 'vinegar', 'salt'],
+  'tabasco': ['chili', 'vinegar', 'salt'],
+  'peri-peri sauce': ['chili', 'lemon', 'garlic', 'olive_oil', 'salt'],
+
   // ── Drinks ──
   'espresso': ['espresso', 'coffee'],
   'black coffee': ['coffee'],

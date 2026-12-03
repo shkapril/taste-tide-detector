@@ -167,6 +167,13 @@ const allergenMap: Record<string, Allergen[]> = {
   'butternut squash soup': ['dairy'],
   'peanut butter noodles': ['peanuts', 'gluten'],
   'thai green curry': ['fish'],
+  // Chilli sauces & dips — plant-based, no declared major allergens
+  'ajvar': [],
+  'harissa': [],
+  'sambal oelek': [],
+  'sriracha': [],
+  'tabasco': [],
+  'peri-peri sauce': [],
 
   // MEAT / POULTRY
   'steak': ['meat'],
