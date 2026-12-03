@@ -43,3 +43,4 @@
 - [x] Verify matching, dietary exclusions, city filters, and saved likes
 - [ ] Similar-user recommendations: deferred by user choice to proceed without login; requires account consent and real user likes
 - [x] Add Indonesia character image (uploaded orangutan illustration)
+- [ ] Chilli sauce quiz items: generate AI photos for harissa, sambal oelek, sriracha, tabasco (ajvar photo uploaded), then add spicy-18/19/20 and sour-17 with vegan tags
