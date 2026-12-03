@@ -58,6 +58,11 @@ import crabFriedRiceImg from '@/assets/crab_fried_rice.jpg';
 import eggFriedRiceImg from '@/assets/egg_fried_rice.jpg';
 import scrambledEggImg from '@/assets/scrambled_egg.png.asset.json';
 import fishBrothSoupImg from '@/assets/fish_broth_soup.jpg.asset.json';
+import ajvarImg from '@/assets/ajvar.png.asset.json';
+import harissaImg from '@/assets/harissa.png.asset.json';
+import sambalOelekImg from '@/assets/sambal_oelek.png.asset.json';
+import srirachaImg from '@/assets/sriracha.png.asset.json';
+import tabascoImg from '@/assets/tabasco.png.asset.json';
 import baguetteImg from '@/assets/baguette.png.asset.json';
 import truffleMushroomPasteImg from '@/assets/truffle_mushroom_paste.jpg.asset.json';
 import prosciuttoImg from '@/assets/prosciutto.png.asset.json';
@@ -598,6 +603,14 @@ export const sourItems: QuizItem[] = [
     intensityA: 6,
     intensityB: 1,
     dietary: ['pescatarian', 'all-good'],
+  },
+  {
+    id: 'sour-17',
+    optionA: { name: 'Tabasco', image: tabascoImg.url, vegan: true },
+    optionB: { name: 'Sriracha', image: srirachaImg.url, vegan: true },
+    intensityA: 7,
+    intensityB: 3,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
 ];
 
@@ -1143,6 +1156,30 @@ export const spicyItems: QuizItem[] = [
     intensityA: 2,
     intensityB: 7,
     dietary: ['vegan'],
+  },
+  {
+    id: 'spicy-18',
+    optionA: { name: 'Ajvar', image: ajvarImg.url, vegan: true },
+    optionB: { name: 'Harissa', image: harissaImg.url, vegan: true },
+    intensityA: 2,
+    intensityB: 7,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
+  },
+  {
+    id: 'spicy-19',
+    optionA: { name: 'Harissa', image: harissaImg.url, vegan: true },
+    optionB: { name: 'Sambal Oelek', image: sambalOelekImg.url, vegan: true },
+    intensityA: 7,
+    intensityB: 8,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
+  },
+  {
+    id: 'spicy-20',
+    optionA: { name: 'Ajvar', image: ajvarImg.url, vegan: true },
+    optionB: { name: 'Sriracha', image: srirachaImg.url, vegan: true },
+    intensityA: 2,
+    intensityB: 5,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
 
 ];
