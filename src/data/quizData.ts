@@ -159,11 +159,13 @@ export interface QuizItem {
     name: string;
     image: string;
     vegan?: boolean; // true = treated as a "vegan version" of this option
+    note?: string; // one-line taste/origin description shown under the name
   };
   optionB: {
     name: string;
     image: string;
     vegan?: boolean; // true = treated as a "vegan version" of this option
+    note?: string; // one-line taste/origin description shown under the name
   };
   // If user chooses optionA, their intensity goes toward intensityA
   // If user chooses optionB, their intensity goes toward intensityB
@@ -450,7 +452,7 @@ export const sweetItems: QuizItem[] = [
   },
   {
     id: 'sweet-26',
-    optionA: { name: 'Khai Luk Koei', image: khaiLukKoeiImg },
+    optionA: { name: 'Khai Luk Koei', image: khaiLukKoeiImg , note: 'Filipino egg delicacy — savory & custardy' },
     optionB: { name: 'Boiled Egg', image: boiledEggImg },
     intensityA: 6,
     intensityB: 1,
@@ -607,8 +609,8 @@ export const sourItems: QuizItem[] = [
   },
   {
     id: 'sour-17',
-    optionA: { name: 'Tabasco', image: tabascoImg.url, vegan: true },
-    optionB: { name: 'Sriracha', image: srirachaImg.url, vegan: true },
+    optionA: { name: 'Tabasco', image: tabascoImg.url, vegan: true , note: 'Aged vinegar peppers — sharp & tangy' },
+    optionB: { name: 'Sriracha', image: srirachaImg.url, vegan: true , note: 'Thai garlic chili sauce — sweet heat' },
     intensityA: 7,
     intensityB: 3,
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
@@ -692,7 +694,7 @@ export const bitterItems: QuizItem[] = [
   },
   {
     id: 'bitter-10',
-    optionA: { name: 'Radicchio Salad', image: radicchioSaladImg },
+    optionA: { name: 'Radicchio Salad', image: radicchioSaladImg , note: 'Bitter Italian red chicory — crisp' },
     optionB: { name: 'Caesar Salad', image: caesarSaladImg },
     intensityA: 7,
     intensityB: 3,
@@ -760,7 +762,7 @@ export const saltyItems: QuizItem[] = [
   },
   {
     id: 'salty-4',
-    optionA: { name: 'Anchovy Pasta', image: anchovyPastaImg },
+    optionA: { name: 'Anchovy Pasta', image: anchovyPastaImg , note: 'Pasta with cured fish — salty & savory' },
     optionB: { name: 'Garlic Shrimp Oil Pasta', image: garlicShrimpPastaImg },
     intensityA: 9,
     intensityB: 5,
@@ -808,7 +810,7 @@ export const saltyItems: QuizItem[] = [
   },
   {
     id: 'salty-10',
-    optionA: { name: 'Miso Soup', image: misoSoupPlainImg.url },
+    optionA: { name: 'Miso Soup', image: misoSoupPlainImg.url , note: 'Fermented soybean broth — savory, calm' },
     optionB: { name: 'Vegetable Broth', image: vegetableBrothImg.url },
     intensityA: 6,
     intensityB: 2,
@@ -1104,7 +1106,7 @@ export const spicyItems: QuizItem[] = [
   },
   {
     id: 'spicy-11',
-    optionA: { name: 'Kimchi', image: '/images/kimchi.png' },
+    optionA: { name: 'Kimchi', image: '/images/kimchi.png' , note: 'Korean fermented cabbage — spicy & tangy' },
     optionB: { name: 'Coleslaw', image: '/images/coleslaw.png' },
     intensityA: 6,
     intensityB: 1,
@@ -1136,8 +1138,8 @@ export const spicyItems: QuizItem[] = [
   },
   {
     id: 'spicy-15',
-    optionA: { name: 'Gochujang', image: gochujangImg },
-    optionB: { name: 'Kimchi', image: '/images/kimchi.png' },
+    optionA: { name: 'Gochujang', image: gochujangImg , note: 'Korean fermented chili — sweet & savory' },
+    optionB: { name: 'Kimchi', image: '/images/kimchi.png' , note: 'Korean fermented cabbage — spicy & tangy' },
     intensityA: 7,
     intensityB: 6,
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
@@ -1152,7 +1154,7 @@ export const spicyItems: QuizItem[] = [
   },
   {
     id: 'spicy-17',
-    optionA: { name: 'Miso-Glazed Eggplant (Nasu Dengaku)', image: veganMisoGlazedEggplantImg, vegan: true },
+    optionA: { name: 'Miso-Glazed Eggplant (Nasu Dengaku)', image: veganMisoGlazedEggplantImg, vegan: true , note: 'Grilled eggplant in sweet miso glaze' },
     optionB: { name: 'Spicy Stir-fried Eggplant', image: spicyStirFriedEggplantImg, vegan: true },
     intensityA: 2,
     intensityB: 7,
@@ -1160,24 +1162,24 @@ export const spicyItems: QuizItem[] = [
   },
   {
     id: 'spicy-18',
-    optionA: { name: 'Ajvar', image: ajvarImg.url, vegan: true },
-    optionB: { name: 'Harissa', image: harissaImg.url, vegan: true },
+    optionA: { name: 'Ajvar', image: ajvarImg.url, vegan: true , note: 'Balkan roasted pepper spread — sweet & smoky' },
+    optionB: { name: 'Harissa', image: harissaImg.url, vegan: true , note: 'North African chili paste — smoky, cumin' },
     intensityA: 2,
     intensityB: 7,
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
   {
     id: 'spicy-19',
-    optionA: { name: 'Harissa', image: harissaImg.url, vegan: true },
-    optionB: { name: 'Sambal Oelek', image: sambalOelekImg.url, vegan: true },
+    optionA: { name: 'Harissa', image: harissaImg.url, vegan: true , note: 'North African chili paste — smoky, cumin' },
+    optionB: { name: 'Sambal Oelek', image: sambalOelekImg.url, vegan: true , note: 'Indonesian raw chili paste — fresh, coarse heat' },
     intensityA: 7,
     intensityB: 8,
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
   {
     id: 'spicy-20',
-    optionA: { name: 'Ajvar', image: ajvarImg.url, vegan: true },
-    optionB: { name: 'Sriracha', image: srirachaImg.url, vegan: true },
+    optionA: { name: 'Ajvar', image: ajvarImg.url, vegan: true , note: 'Balkan roasted pepper spread — sweet & smoky' },
+    optionB: { name: 'Sriracha', image: srirachaImg.url, vegan: true , note: 'Thai garlic chili sauce — sweet heat' },
     intensityA: 2,
     intensityB: 5,
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
@@ -1189,7 +1191,7 @@ export const spicyItems: QuizItem[] = [
 export const umamiItems: QuizItem[] = [
   {
     id: 'umami-1',
-    optionA: { name: 'Miso Soup', image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&h=600&fit=crop' },
+    optionA: { name: 'Miso Soup', image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&h=600&fit=crop' , note: 'Fermented soybean broth — savory, calm' },
     optionB: { name: 'Clear Broth', image: clearTofuSoupImg.url },
     intensityA: 8,
     intensityB: 2,
@@ -1253,7 +1255,7 @@ export const umamiItems: QuizItem[] = [
   },
   {
     id: 'umami-10',
-    optionA: { name: 'Fish Sauce', image: fishSauceImg.url },
+    optionA: { name: 'Fish Sauce', image: fishSauceImg.url , note: 'Fermented anchovy liquid — salty umami' },
     optionB: { name: 'Soy Sauce', image: soySauceImg },
     intensityA: 9,
     intensityB: 1,
@@ -1261,7 +1263,7 @@ export const umamiItems: QuizItem[] = [
   },
   {
     id: 'umami-11',
-    optionA: { name: 'Marmite', image: marmiteImg.url },
+    optionA: { name: 'Marmite', image: marmiteImg.url , note: 'British yeast spread — bitter, ultra-savory' },
     optionB: { name: 'Honey', image: honeyImg.url },
     intensityA: 8,
     intensityB: 1,
@@ -1285,7 +1287,7 @@ export const umamiItems: QuizItem[] = [
   },
   {
     id: 'umami-14',
-    optionA: { name: 'Natto', image: nattoImg.url, vegan: true },
+    optionA: { name: 'Natto', image: nattoImg.url, vegan: true , note: 'Fermented soybeans — funky, umami' },
     optionB: { name: 'Edamame', image: edamameImg.url, vegan: true },
     intensityA: 8,
     intensityB: 4,
@@ -1294,7 +1296,7 @@ export const umamiItems: QuizItem[] = [
   },
   {
     id: 'umami-15',
-    optionA: { name: 'Porcini Mushrooms', image: porciniImg.url },
+    optionA: { name: 'Porcini Mushrooms', image: porciniImg.url , note: 'Wild Italian mushroom — earthy, nutty' },
     optionB: { name: 'Button Mushrooms', image: buttonMushroomImg.url },
     intensityA: 8,
     intensityB: 3,
@@ -1302,7 +1304,7 @@ export const umamiItems: QuizItem[] = [
   },
   {
     id: 'umami-16',
-    optionA: { name: 'Truffle Oil', image: truffleOilImg },
+    optionA: { name: 'Truffle Oil', image: truffleOilImg , note: 'Truffle-scented oil — musky, earthy' },
     optionB: { name: 'Olive Oil', image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&h=600&fit=crop' },
     intensityA: 9,
     intensityB: 2,
@@ -1326,7 +1328,7 @@ export const umamiItems: QuizItem[] = [
   },
   {
     id: 'umami-19',
-    optionA: { name: 'Anchovy Pasta', image: 'https://images.unsplash.com/photo-1612874742237-6526221588e3?w=600&h=600&fit=crop' },
+    optionA: { name: 'Anchovy Pasta', image: 'https://images.unsplash.com/photo-1612874742237-6526221588e3?w=600&h=600&fit=crop' , note: 'Pasta with cured fish — salty & savory' },
     optionB: { name: 'Aglio e Olio', image: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&h=600&fit=crop' },
     intensityA: 9,
     intensityB: 4,
@@ -1358,7 +1360,7 @@ export const umamiItems: QuizItem[] = [
   },
   {
     id: 'umami-23',
-    optionA: { name: 'Anchovy', image: anchovyImg.url },
+    optionA: { name: 'Anchovy', image: anchovyImg.url , note: 'Cured tiny fish — salty umami' },
     optionB: { name: 'Olive', image: olivesImg.url },
     intensityA: 9,
     intensityB: 2,
@@ -1390,7 +1392,7 @@ export const umamiItems: QuizItem[] = [
   },
   {
     id: 'umami-27',
-    optionA: { name: 'Truffle Butter', image: truffleButterImg },
+    optionA: { name: 'Truffle Butter', image: truffleButterImg , note: 'Butter with truffle — creamy, musky' },
     optionB: { name: 'Butter', image: butterImg },
     intensityA: 7,
     intensityB: 4,
@@ -1398,7 +1400,7 @@ export const umamiItems: QuizItem[] = [
   },
   {
     id: 'umami-28',
-    optionA: { name: 'Truffle Mushroom Paste', image: truffleMushroomPasteImg.url },
+    optionA: { name: 'Truffle Mushroom Paste', image: truffleMushroomPasteImg.url , note: 'Concentrated truffle — deep & earthy' },
     optionB: { name: 'Plain Toast', image: plainToastImg },
     intensityA: 9,
     intensityB: 2,
@@ -1430,7 +1432,7 @@ export const umamiItems: QuizItem[] = [
   },
   {
     id: 'umami-32',
-    optionA: { name: 'Miso Ramen', image: veganMisoRamenImg, vegan: true },
+    optionA: { name: 'Miso Ramen', image: veganMisoRamenImg, vegan: true , note: 'Noodles in fermented soybean broth' },
     optionB: { name: 'Shoyu Ramen', image: veganShoyuRamenImg, vegan: true },
     intensityA: 8,
     intensityB: 6,
@@ -1439,7 +1441,7 @@ export const umamiItems: QuizItem[] = [
   {
     id: 'umami-33',
     optionA: { name: 'Doenjang-jjigae (Fermented Soybean Paste Soup)', image: veganDoenjangJjigaeImg, vegan: true },
-    optionB: { name: 'Miso-Glazed Eggplant (Nasu Dengaku)', image: veganMisoGlazedEggplantImg, vegan: true },
+    optionB: { name: 'Miso-Glazed Eggplant (Nasu Dengaku)', image: veganMisoGlazedEggplantImg, vegan: true , note: 'Grilled eggplant in sweet miso glaze' },
     intensityA: 8,
     intensityB: 6,
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
@@ -1454,7 +1456,7 @@ export const umamiItems: QuizItem[] = [
   },
   {
     id: 'umami-36',
-    optionA: { name: 'Marmite', image: marmiteImg.url },
+    optionA: { name: 'Marmite', image: marmiteImg.url , note: 'British yeast spread — bitter, ultra-savory' },
     optionB: { name: 'Vegan Butter', image: butterImg },
     intensityA: 8,
     intensityB: 1,

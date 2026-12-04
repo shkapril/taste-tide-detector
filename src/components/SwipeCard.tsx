@@ -2,8 +2,8 @@ import { useT } from '@/lib/i18n';
 import { motion } from 'framer-motion';
 
 interface SwipeCardProps {
-  optionA: { name: string; image: string };
-  optionB: { name: string; image: string };
+  optionA: { name: string; image: string; note?: string };
+  optionB: { name: string; image: string; note?: string };
   onChoose: (option: 'A' | 'B') => void;
   isTop: boolean;
 }
@@ -55,6 +55,11 @@ const SwipeCard = ({ optionA, optionB, onChoose, isTop }: SwipeCardProps) => {
               <h3 className="font-sans text-base font-medium text-white text-center leading-tight">
                 {optionA.name}
               </h3>
+              {optionA.note && (
+                <p className="mt-1 text-[11px] font-light leading-snug text-white/80 text-center">
+                  {t(optionA.note)}
+                </p>
+              )}
             </div>
           </motion.button>
 
@@ -85,6 +90,11 @@ const SwipeCard = ({ optionA, optionB, onChoose, isTop }: SwipeCardProps) => {
               <h3 className="font-sans text-base font-medium text-white text-center leading-tight">
                 {optionB.name}
               </h3>
+              {optionB.note && (
+                <p className="mt-1 text-[11px] font-light leading-snug text-white/80 text-center">
+                  {t(optionB.note)}
+                </p>
+              )}
             </div>
           </motion.button>
         </div>
