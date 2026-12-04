@@ -67,16 +67,16 @@ const Profile = () => {
   };
 
   const handleDownloadImage = async () => {
-    if (!shareCardRef.current) return;
+    setSharing(true);
     try {
-      const dataUrl = await toPng(shareCardRef.current, { cacheBust: true, pixelRatio: 2, backgroundColor: '#ffffff' });
-      const link = document.createElement('a');
-      link.download = `taste-dna-${character?.name?.replace(/\s+/g, '-').toLowerCase() || 'profile'}.png`;
-      link.href = dataUrl;
-      link.click();
+      const img = await makeImageFile();
+      if (!img) return;
+      downloadDataUrl(img.dataUrl);
       toast({ title: 'Image downloaded' });
     } catch {
       toast({ title: 'Could not download image', variant: 'destructive' });
+    } finally {
+      setSharing(false);
     }
   };
 
@@ -86,8 +86,11 @@ const Profile = () => {
   const fileName = `taste-dna-${character?.name?.replace(/\s+/g, '-').toLowerCase() || 'profile'}.png`;
 
   const makeImageFile = async (): Promise<{ file: File; dataUrl: string } | null> => {
-    if (!shareCardRef.current) return null;
-    const dataUrl = await toPng(shareCardRef.current, { cacheBust: true, pixelRatio: 2, backgroundColor: '#ffffff' });
+    const card = shareCardRef.current;
+    if (!card) return null;
+    await document.fonts.ready;
+    await Promise.all(Array.from(card.querySelectorAll('img')).map(image => image.decode()));
+    const dataUrl = await toPng(card, { pixelRatio: 2 });
     const blob = await (await fetch(dataUrl)).blob();
     return { file: new File([blob], fileName, { type: 'image/png' }), dataUrl };
   };
@@ -99,7 +102,7 @@ const Profile = () => {
     link.click();
   };
 
-  // Share the full profile image via the device share sheet; fall back to download + app link.
+  // Export only the dedicated character/radar card, never the private profile details.
   const shareImageTo = async (app: 'kakao' | 'whatsapp' | 'instagram') => {
     setSharing(true);
     try {
@@ -194,7 +197,7 @@ const Profile = () => {
           </header>
 
           <div className="flex-1 px-6 py-4 space-y-6">
-            <div ref={shareCardRef} className="bg-background space-y-6 rounded-2xl">
+            <div className="bg-background space-y-6 rounded-2xl">
               {/* Character Card */}
               <motion.div
                 className="rounded-2xl p-8 text-center"
@@ -348,47 +351,70 @@ const Profile = () => {
             )}
           </motion.div>
 
+          {/* Fixed export canvas stays rendered offscreen, independent of profile layout. */}
+          {hasResults && character && uxScores && (
+            <div aria-hidden="true" className="fixed -left-[10000px] top-0 pointer-events-none">
+              <div
+                ref={shareCardRef}
+                data-testid="taste-share-card"
+                className="w-[480px] h-[854px] bg-background text-foreground flex flex-col items-center px-10 pt-8 pb-6 text-center"
+              >
+                <h2 className="shrink-0 font-display text-2xl leading-tight tracking-normal mb-5">
+                  In your past life,<br />were you born in {character.name}?
+                </h2>
+                {character.image ? (
+                  <img src={character.image} alt={character.name} className="shrink-0 w-[344px] h-[344px] object-cover" />
+                ) : (
+                  <div className="shrink-0 w-[344px] h-[344px] flex items-center justify-center text-8xl">{character.emoji}</div>
+                )}
+                <HexRadarChart scores={uxScores} size={350} animated={false} />
+                <p className="mt-auto text-xs tracking-normal text-muted-foreground">taste-profile.lovable.app</p>
+              </div>
+            </div>
+          )}
+
           {/* Share Dialog */}
           <Dialog open={shareOpen} onOpenChange={setShareOpen}>
             <DialogContent className="sm:max-w-sm rounded-2xl">
               <DialogHeader>
                 <DialogTitle className="font-display">Share your Taste DNA</DialogTitle>
               </DialogHeader>
-              <p className="text-sm text-muted-foreground -mt-1">Your full profile will be sent as an image.</p>
               <div className="grid grid-cols-1 gap-3 pt-2">
-                <button
+                <Button
+                  variant="outline"
                   disabled={sharing}
                   onClick={() => shareImageTo('kakao')}
                   className="flex items-center justify-center gap-2 rounded-xl p-4 transition-opacity hover:opacity-90 disabled:opacity-50"
-                  style={{ backgroundColor: '#FEE500', color: '#3C1E1E' }}
                 >
                   <span className="text-lg font-bold">K</span>
                   <span className="text-sm font-medium">KakaoTalk</span>
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant="outline"
                   disabled={sharing}
                   onClick={() => shareImageTo('whatsapp')}
-                  className="flex items-center justify-center gap-2 rounded-xl p-4 text-white transition-opacity hover:opacity-90 disabled:opacity-50"
-                  style={{ backgroundColor: '#25D366' }}
+                  className="flex items-center justify-center gap-2 rounded-xl p-4"
                 >
                   <MessageCircle className="w-5 h-5" />
                   <span className="text-sm font-medium">WhatsApp</span>
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant="outline"
                   disabled={sharing}
                   onClick={() => shareImageTo('instagram')}
-                  className="flex items-center justify-center gap-2 rounded-xl p-4 text-white transition-opacity hover:opacity-90 disabled:opacity-50"
-                  style={{ background: 'linear-gradient(45deg, #F58529, #DD2A7B, #8134AF, #515BD4)' }}
+                  className="flex items-center justify-center gap-2 rounded-xl p-4"
                 >
                   <Share2 className="w-5 h-5" />
                   <span className="text-sm font-medium">Post to Instagram</span>
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant="ghost"
+                  disabled={sharing}
                   onClick={handleDownloadImage}
                   className="flex items-center justify-center gap-2 text-sm text-muted-foreground pt-1"
                 >
                   <Download className="w-4 h-4" /> Download image
-                </button>
+                </Button>
               </div>
             </DialogContent>
           </Dialog>

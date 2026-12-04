@@ -4,6 +4,7 @@ interface HexRadarChartProps {
   /** scores 0-10 keyed by dimension */
   scores: Record<string, number>;
   size?: number;
+  animated?: boolean;
 }
 
 const axes: { key: string; label: string }[] = [
@@ -16,7 +17,7 @@ const axes: { key: string; label: string }[] = [
   { key: 'umami', label: 'umami' },
 ];
 
-const HexRadarChart = ({ scores, size = 320 }: HexRadarChartProps) => {
+const HexRadarChart = ({ scores, size = 320, animated = true }: HexRadarChartProps) => {
   const cx = size / 2;
   const cy = size / 2;
   const radius = size * 0.32;
@@ -83,9 +84,9 @@ const HexRadarChart = ({ scores, size = 320 }: HexRadarChartProps) => {
           stroke="hsl(var(--primary))"
           strokeWidth={2}
           strokeLinejoin="round"
-          initial={{ opacity: 0, scale: 0.6 }}
+          initial={animated ? { opacity: 0, scale: 0.6 } : false}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
+          transition={{ duration: animated ? 0.6 : 0, ease: 'easeOut' }}
           style={{ transformOrigin: `${cx}px ${cy}px` }}
         />
 
@@ -97,9 +98,9 @@ const HexRadarChart = ({ scores, size = 320 }: HexRadarChartProps) => {
             cy={y}
             r={4}
             fill="hsl(var(--primary))"
-            initial={{ opacity: 0 }}
+            initial={animated ? { opacity: 0 } : false}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 + i * 0.05 }}
+            transition={{ delay: animated ? 0.4 + i * 0.05 : 0, duration: animated ? 0.3 : 0 }}
           />
         ))}
 
