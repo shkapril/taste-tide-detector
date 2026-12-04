@@ -11,6 +11,7 @@ import Results from "./pages/Results";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 import Explore from "./pages/Explore";
+import VenueDetail from "./pages/VenueDetail";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +29,7 @@ const App = () => (
           <Route path="/results" element={<Results />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/explore" element={<Explore />} />
+          <Route path="/explore/:venueId" element={<VenueDetail />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </TooltipProvider>

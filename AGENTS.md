@@ -4,3 +4,4 @@
 
 - Keep real venue/menu source links separate from editorial taste and ingredient estimates; estimates must never be presented as certified allergen data.
 - Restaurant recommendations compare only completed quiz dimensions, exclude avoided ingredients without quiz vegan overrides, and persist venue likes on-device until account support is explicitly requested.
+- Venue detail lives at /explore/:venueId; Explore filters (city, type, q, saved) live in URL search params so links and back navigation keep them.

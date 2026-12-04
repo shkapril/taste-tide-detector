@@ -41,6 +41,7 @@
 
 - [x] Add Seoul and London real-venue taste recommendations, result-page connection, and device-local likes
 - [x] Verify matching, dietary exclusions, city filters, and saved likes
+- [x] Integrate uploaded Taste Match Explore design (taste passport, city tabs, filter rail, venue detail page)
 - [ ] Similar-user recommendations: deferred by user choice to proceed without login; requires account consent and real user likes
 - [x] Add Indonesia character image (uploaded orangutan illustration)
 - [x] Chilli sauce quiz items: AI photos for harissa, sambal oelek, sriracha, tabasco + uploaded ajvar photo; added spicy-18/19/20 and sour-17 with vegan tags
