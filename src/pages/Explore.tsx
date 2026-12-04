@@ -76,7 +76,7 @@ export default function Explore() {
         <div role="tablist" aria-label="City" className="flex gap-1 border-b border-border">
           {cities.map(value => (
             <button key={value} role="tab" aria-selected={city === value} onClick={() => setParam('city', value === 'Seoul' ? null : value)} className={`px-4 py-2.5 font-display text-lg border-b-[3px] -mb-px ${city === value ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>
-              {value === 'Seoul' ? '서울 · Seoul' : '런던 · London'}
+              {value}
             </button>
           ))}
         </div>
