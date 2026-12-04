@@ -6,3 +6,4 @@
 - Restaurant recommendations compare only completed quiz dimensions, exclude avoided ingredients without quiz vegan overrides, and persist venue likes on-device until account support is explicitly requested.
 - Venue detail lives at /explore/:venueId; Explore filters (city, type, q, saved) live in URL search params so links and back navigation keep them.
 - Profile image export uses a fixed, offscreen character-and-radar canvas with static chart rendering and decoded images; this keeps private details out and capture independent of viewport and animation timing.
+- Imported venues (src/data/importedVenues.ts, generated from the cultural-cravings project) carry real names/addresses/sources but only one cuisine-level estimated menu flagged `estimated`; UI must label these as cuisine estimates and keep them out of "dishes matched to you", so typical-cuisine guesses are never shown as a venue's real menu.

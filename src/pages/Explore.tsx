@@ -24,9 +24,9 @@ export default function Explore() {
   const { scores, completed, prefs } = useMemo(readTasteProfile, []);
   const results = useMemo(() => recommend(venues, prefs, scores, completed), [prefs, scores, completed]);
   const inCity = results.filter(r => r.venue.city === city);
-  const visible = inCity.filter(({ venue, menus }) => (kind === 'All' || venue.kind === kind) && (!savedOnly || saved.includes(venue.id)) && `${venue.name} ${venue.area} ${menus.map(m => m.menu.name).join(' ')}`.toLowerCase().includes(query.toLowerCase()));
+  const visible = inCity.filter(({ venue, menus }) => (kind === 'All' || venue.kind === kind) && (!savedOnly || saved.includes(venue.id)) && `${venue.name} ${venue.localName ?? ''} ${venue.cuisine ?? ''} ${venue.area} ${menus.map(m => m.menu.name).join(' ')}`.toLowerCase().includes(query.toLowerCase()));
   const topTastes = [...completed].sort((a, b) => (scores[b] ?? 0) - (scores[a] ?? 0)).slice(0, 3);
-  const topDishes = results.filter(r => r.venue.city === city && r.match !== null).slice(0, 4);
+  const topDishes = results.filter(r => r.venue.city === city && r.match !== null && !r.venue.estimated).slice(0, 4);
 
   function save(id: string) {
     const next = toggleSaved(saved, id);
@@ -111,8 +111,8 @@ export default function Explore() {
                   </div>
                   <div className="min-w-0 flex flex-col gap-1">
                     <h3 className="text-lg font-medium"><Link to={`/explore/${venue.id}`} className="hover:text-primary">{venue.name}</Link></h3>
-                    <p className="text-sm text-muted-foreground flex flex-wrap gap-x-3"><span>{venue.kind}</span><span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{venue.area}</span>{menus.length > 1 && <span>{menus.length} menus fit you</span>}</p>
-                    <p className="text-xs font-semibold text-primary">Best pick: {menu.name}</p>
+                    <p className="text-sm text-muted-foreground flex flex-wrap gap-x-3"><span>{venue.cuisine ?? venue.kind}</span><span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{venue.area}</span>{venue.designation && <span className="text-xs font-medium px-2 rounded-full bg-accent/40 text-foreground">{venue.designation}</span>}{menus.length > 1 && <span>{menus.length} menus fit you</span>}</p>
+                    <p className="text-xs font-semibold text-primary">{venue.estimated ? `Matched on ${menu.name} · cuisine estimate` : `Best pick: ${menu.name}`}</p>
                     <TasteStrip taste={menu.taste} highlight={topTastes} />
                   </div>
                   <div className="col-span-2 sm:col-span-1 flex gap-2 sm:justify-end">
@@ -133,7 +133,7 @@ export default function Explore() {
         </div>
 
         <footer className="text-xs text-muted-foreground space-y-1.5 max-w-[70ch]">
-          <p>Matches compare your completed tastes with estimated menu taste profiles, not customer ratings.</p>
+          <p>Matches compare your completed tastes with estimated menu taste profiles, not customer ratings. Places marked “cuisine estimate” have no digitised menu yet, so they are matched on dishes typical of their cuisine.</p>
           <p>Ingredient lists are estimates, not certified allergen information. Confirm ingredients and cross-contact with the venue before ordering.</p>
           <p>Likes are saved on this device only.</p>
         </footer>

@@ -41,19 +41,21 @@ export default function VenueDetail() {
         </nav>
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{venue.kind} · {venue.area}, {venue.city}</p>
+            <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{venue.cuisine ?? venue.kind} · {venue.area}, {venue.city}{venue.designation ? ` · ${venue.designation}` : ''}</p>
             <h1 className="font-display text-4xl sm:text-5xl font-bold mt-1">{venue.name}</h1>
+            {venue.localName && <p className="text-muted-foreground mt-1">{venue.localName}</p>}
             <p className="flex items-center gap-1.5 text-sm text-muted-foreground mt-2"><MapPin className="w-4 h-4" />{venue.address}</p>
           </div>
           {best?.match != null && <div className="text-right"><span className="font-display text-5xl font-bold text-primary tabular-nums">{best.match}%</span><p className="text-xs tracking-widest text-muted-foreground">BEST MATCH</p></div>}
         </header>
         <div className="flex gap-2">
           <Button asChild><a target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${venue.name} ${venue.address}`)}`}>Open map<ArrowUpRight /></a></Button>
-          <Button asChild variant="outline"><a href={venue.source} target="_blank" rel="noopener noreferrer">Official menu<ArrowUpRight /></a></Button>
+          <Button asChild variant="outline"><a href={venue.source} target="_blank" rel="noopener noreferrer">{venue.estimated ? 'Listing source' : 'Official menu'}<ArrowUpRight /></a></Button>
         </div>
 
         <section aria-label="Menus" className="flex flex-col gap-4">
-          <h2 className="font-display text-2xl font-bold">Menu, matched to you</h2>
+          <h2 className="font-display text-2xl font-bold">{venue.estimated ? 'Typical dishes, matched to you' : 'Menu, matched to you'}</h2>
+          {venue.estimated && <p className="text-sm text-muted-foreground">This place's menu isn't digitised yet. The match below uses dishes typical of {venue.cuisine ?? 'its cuisine'}, so check the real menu before you go.</p>}
           {menus.map(({ menu, allowed, match }) => (
             <article key={menu.name} className={`bg-card border-2 rounded-xl p-5 grid md:grid-cols-[260px_1fr] gap-6 items-center ${allowed ? 'border-border' : 'border-dashed border-border opacity-70'}`}>
               <div>
@@ -84,7 +86,7 @@ export default function VenueDetail() {
           ))}
         </section>
         <footer className="text-xs text-muted-foreground space-y-1.5 max-w-[70ch]">
-          <p>Menu names come from the <a href={venue.source} target="_blank" rel="noopener noreferrer" className="underline">venue source</a>, checked {venue.checkedAt}. Taste profiles and ingredients are editorial estimates, not certified allergen information — confirm with the venue before ordering.</p>
+          <p>{venue.estimated ? 'Name and address come from the' : 'Menu names come from the'} <a href={venue.source} target="_blank" rel="noopener noreferrer" className="underline">venue source</a>, checked {venue.checkedAt}. Taste profiles and ingredients are editorial estimates, not certified allergen information — confirm with the venue before ordering.</p>
         </footer>
       </div>
     </main>

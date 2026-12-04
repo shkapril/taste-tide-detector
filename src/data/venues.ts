@@ -7,6 +7,8 @@ export interface VenueMenu {
   ingredients: string[];
   allergens: string[];
   diet: 'vegan' | 'vegetarian' | 'all-good';
+  /** Cuisine-level estimate rather than a dish from the venue's own menu. */
+  estimated?: boolean;
 }
 export interface Venue {
   id: string;
@@ -18,11 +20,17 @@ export interface Venue {
   source: string;
   checkedAt: string;
   menus: VenueMenu[];
+  localName?: string;
+  cuisine?: string;
+  designation?: string;
+  /** True when no real menu was digitised; matching uses a cuisine-typical profile. */
+  estimated?: boolean;
 }
 const taste = (sweet: number, sour: number, rich: number, bitter: number, salty: number, spicy: number, umami: number) => ({ sweet, sour, rich, bitter, salty, spicy, umami });
 // Venue/menu names come from the linked sources. Taste and ingredient profiles are
 // editorial estimates, not measured scores or restaurant-certified allergen lists.
-export const venues: Venue[] = [
+import { importedVenues } from './importedVenues';
+const menuVenues: Venue[] = [
   {
     id: 'plant-itaewon', name: 'PLANT Itaewon', city: 'Seoul', area: 'Itaewon', kind: 'Restaurant',
     address: '117 Bogwang-ro, 2F, Yongsan-gu, Seoul', source: 'https://plantcafeseoul.com/plant-itaewon-menu/', checkedAt: '2026-12-02',
@@ -69,3 +77,5 @@ export const venues: Venue[] = [
     ],
   },
 ];
+
+export const venues: Venue[] = [...menuVenues, ...importedVenues];

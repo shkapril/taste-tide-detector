@@ -16,7 +16,9 @@ const aliases: Record<string, string[]> = {
   soybean: ['soybean', 'soy_sauce', 'miso', 'tofu'],
   gluten: ['wheat_flour', 'bread', 'pasta', 'noodles'],
   wheat: ['wheat_flour', 'bread', 'pasta', 'noodles'],
-  meat: ['chicken', 'pork', 'beef', 'lamb', 'turkey'],
+  meat: ['chicken', 'pork', 'beef', 'lamb', 'turkey', 'duck'],
+  fish: ['fish', 'anchovy', 'salmon', 'tuna'],
+  shellfish: ['shrimp', 'crab', 'octopus', 'clam', 'shellfish'],
   eggs: ['egg'], peanuts: ['peanut'], seeds: ['sesame'],
 };
 export function menuAllowed(menu: VenueMenu, prefs: RecommendationPreferences): boolean {
