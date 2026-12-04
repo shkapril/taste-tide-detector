@@ -60,7 +60,7 @@ import eggFriedRiceImg from '@/assets/egg_fried_rice.jpg';
 import scrambledEggImg from '@/assets/scrambled_egg.png.asset.json';
 import fishBrothSoupImg from '@/assets/fish_broth_soup.jpg.asset.json';
 import ajvarImg from '@/assets/ajvar.png.asset.json';
-import harissaImg from '@/assets/harissa.png.asset.json';
+import harissaImg from '@/assets/harissa_sauce.webp.asset.json';
 import sambalOelekImg from '@/assets/sambal_oelek.png.asset.json';
 import srirachaImg from '@/assets/sriracha_sauce.webp.asset.json';
 import tabascoImg from '@/assets/tabasco_sauce.webp.asset.json';
