@@ -191,7 +191,7 @@ export const ko: Record<string, string> = {
   'Fermented anchovy liquid — salty umami': '멸치 발효 액 — 짭짤한 감칠맛',
   'Fermented soybean broth — savory, calm': '발효 대두 국물 — 담백하고 고소',
   'Fermented soybeans — funky, umami': '발효 콩 — 특유의 향과 감칠맛',
-  'Filipino egg delicacy — savory & custardy': '필리핀 알 요리 — 고소하고 부드러운 식감',
+  'Filipino caramel sauce poured over eggs': '필리핀 캐러멜 소스를 계란 위에 부어 먹는 요리',
   'Grilled eggplant in sweet miso glaze': '달콤한 된장 소스를 바른 구운 가지',
   'Indonesian raw chili paste — fresh, coarse heat': '인도네시아 생고추 페이스트 — 신선하고 거친 매운맛',
   'Korean fermented cabbage — spicy & tangy': '한국식 발효 배추 — 매콤하고 새콤',

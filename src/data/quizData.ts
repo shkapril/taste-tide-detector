@@ -452,7 +452,7 @@ export const sweetItems: QuizItem[] = [
   },
   {
     id: 'sweet-26',
-    optionA: { name: 'Khai Luk Koei', image: khaiLukKoeiImg , note: 'Filipino egg delicacy — savory & custardy' },
+    optionA: { name: 'Khai Luk Koei', image: khaiLukKoeiImg , note: 'Filipino caramel sauce poured over eggs' },
     optionB: { name: 'Boiled Egg', image: boiledEggImg },
     intensityA: 6,
     intensityB: 1,
