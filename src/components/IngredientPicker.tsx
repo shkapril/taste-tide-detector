@@ -1,3 +1,4 @@
+import { useT } from '@/lib/i18n';
 import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, X } from 'lucide-react';
@@ -34,6 +35,7 @@ const categoryOrder: IngredientCategory[] = [
 ];
 
 const IngredientPicker = ({ selected, onToggle }: IngredientPickerProps) => {
+  const t = useT();
   const [custom, setCustom] = useState('');
   const [showSuggestions, setShowSuggestions] = useState(false);
 
@@ -123,7 +125,7 @@ const IngredientPicker = ({ selected, onToggle }: IngredientPickerProps) => {
                 setShowSuggestions(false);
               }
             }}
-            placeholder="Not on the list? Type it here…"
+            placeholder={t("Not on the list? Type it here…")}
             maxLength={40}
             className="w-full h-11 px-4 rounded-full bg-card chic-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
           />
@@ -139,7 +141,7 @@ const IngredientPicker = ({ selected, onToggle }: IngredientPickerProps) => {
                   }}
                   className="w-full text-left px-3 py-2 rounded-xl text-sm hover:bg-secondary/50 transition-colors"
                 >
-                  {i.label}
+                  {t(i.label)}
                 </button>
               ))}
             </div>
@@ -152,7 +154,7 @@ const IngredientPicker = ({ selected, onToggle }: IngredientPickerProps) => {
           className="h-11 px-4 rounded-full bg-primary text-primary-foreground text-sm font-medium inline-flex items-center gap-1 disabled:opacity-40 transition-opacity"
         >
           <Plus className="w-4 h-4" />
-          Add
+          {t("Add")}
         </button>
       </div>
 
@@ -165,7 +167,7 @@ const IngredientPicker = ({ selected, onToggle }: IngredientPickerProps) => {
               onClick={() => onToggle(slug)}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-destructive/10 border border-destructive/40 text-xs font-medium text-destructive"
             >
-              {ingredientLabel(slug)}
+              {t(ingredientLabel(slug))}
               <X className="w-3 h-3" />
             </button>
           ))}
@@ -187,7 +189,7 @@ const IngredientPicker = ({ selected, onToggle }: IngredientPickerProps) => {
                 transition={{ duration: 0.2 }}
               >
                 <h4 className="text-xs uppercase tracking-widest text-muted-foreground mb-2">
-                  {categoryLabel[cat]}
+                  {t(categoryLabel[cat])}
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {items.map(ing => {
@@ -202,7 +204,7 @@ const IngredientPicker = ({ selected, onToggle }: IngredientPickerProps) => {
                             : 'bg-card chic-border text-foreground hover:bg-secondary/50'
                         }`}
                       >
-                        {ing.label}
+                        {t(ing.label)}
                       </button>
                     );
                   })}

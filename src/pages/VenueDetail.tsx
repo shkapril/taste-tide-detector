@@ -1,3 +1,4 @@
+import { useT } from '@/lib/i18n';
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Heart, MapPin } from 'lucide-react';
@@ -8,6 +9,7 @@ import { readSaved, readTasteProfile, tasteLabel } from '@/lib/tasteProfile';
 import TasteRadar from '@/components/explore/TasteRadar';
 
 export default function VenueDetail() {
+  const t = useT();
   const { venueId } = useParams();
   const venue = venues.find(v => v.id === venueId);
   const { scores, completed, prefs } = useMemo(readTasteProfile, []);
@@ -16,8 +18,8 @@ export default function VenueDetail() {
   if (!venue) {
     return (
       <main className="min-h-screen flex flex-col items-center justify-center gap-3 p-6 text-center">
-        <h1 className="font-display text-3xl">Place not found</h1>
-        <Button asChild variant="link"><Link to="/explore">Back to Taste Match</Link></Button>
+        <h1 className="font-display text-3xl">{t("Place not found")}</h1>
+        <Button asChild variant="link"><Link to="/explore">{t("Back to Taste Match")}</Link></Button>
       </main>
     );
   }
@@ -36,8 +38,8 @@ export default function VenueDetail() {
     <main className="min-h-screen bg-secondary/40">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-16 flex flex-col gap-6">
         <nav className="flex justify-between items-center">
-          <Button asChild variant="ghost"><Link to={`/explore${venue.city === 'London' ? '?city=London' : ''}`}><ArrowLeft /> All places</Link></Button>
-          <Button variant="ghost" aria-pressed={isSaved} onClick={save} className="text-primary"><Heart className={isSaved ? 'fill-current' : ''} />{isSaved ? 'Saved' : 'Save place'}</Button>
+          <Button asChild variant="ghost"><Link to={`/explore${venue.city === 'London' ? '?city=London' : ''}`}><ArrowLeft /> {t("All places")}</Link></Button>
+          <Button variant="ghost" aria-pressed={isSaved} onClick={save} className="text-primary"><Heart className={isSaved ? 'fill-current' : ''} />{t(isSaved ? 'Saved' : 'Save place')}</Button>
         </nav>
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -46,28 +48,28 @@ export default function VenueDetail() {
             {venue.localName && <p className="text-muted-foreground mt-1">{venue.localName}</p>}
             <p className="flex items-center gap-1.5 text-sm text-muted-foreground mt-2"><MapPin className="w-4 h-4" />{venue.address}</p>
           </div>
-          {best?.match != null && <div className="text-right"><span className="font-display text-5xl font-bold text-primary tabular-nums">{best.match}%</span><p className="text-xs tracking-widest text-muted-foreground">BEST MATCH</p></div>}
+          {best?.match != null && <div className="text-right"><span className="font-display text-5xl font-bold text-primary tabular-nums">{best.match}%</span><p className="text-xs tracking-widest text-muted-foreground">{t("BEST MATCH")}</p></div>}
         </header>
         <div className="flex gap-2">
-          <Button asChild><a target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${venue.name} ${venue.address}`)}`}>Open map<ArrowUpRight /></a></Button>
-          <Button asChild variant="outline"><a href={venue.source} target="_blank" rel="noopener noreferrer">{venue.estimated ? 'Listing source' : 'Official menu'}<ArrowUpRight /></a></Button>
+          <Button asChild><a target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${venue.name} ${venue.address}`)}`}>{t("Open map")}<ArrowUpRight /></a></Button>
+          <Button asChild variant="outline"><a href={venue.source} target="_blank" rel="noopener noreferrer">{t(venue.estimated ? 'Listing source' : 'Official menu')}<ArrowUpRight /></a></Button>
         </div>
 
         <section aria-label="Menus" className="flex flex-col gap-4">
-          <h2 className="font-display text-2xl font-bold">{venue.estimated ? 'Typical dishes, matched to you' : 'Menu, matched to you'}</h2>
+          <h2 className="font-display text-2xl font-bold">{t(venue.estimated ? 'Typical dishes, matched to you' : 'Menu, matched to you')}</h2>
           {venue.estimated && <p className="text-sm text-muted-foreground">This place's menu isn't digitised yet. The match below uses dishes typical of {venue.cuisine ?? 'its cuisine'}, so check the real menu before you go.</p>}
           {menus.map(({ menu, allowed, match }) => (
             <article key={menu.name} className={`bg-card border-2 rounded-xl p-5 grid md:grid-cols-[260px_1fr] gap-6 items-center ${allowed ? 'border-border' : 'border-dashed border-border opacity-70'}`}>
               <div>
                 <TasteRadar scores={scores} completed={completed} compare={menu.taste} />
-                <p className="text-[11px] text-center text-muted-foreground">Solid: you · dashed: this dish (estimate)</p>
+                <p className="text-[11px] text-center text-muted-foreground">{t("Solid: you · dashed: this dish (estimate)")}</p>
               </div>
               <div className="flex flex-col gap-3 min-w-0">
                 <div className="flex justify-between items-baseline gap-3">
                   <h3 className="font-display text-2xl">{menu.name}</h3>
-                  {allowed ? match !== null && <span className="text-primary font-bold tabular-nums">{match}% match</span> : <span className="text-xs font-semibold text-primary">Not for you · contains something you avoid</span>}
+                  {allowed ? match !== null && <span className="text-primary font-bold tabular-nums">{match}% match</span> : <span className="text-xs font-semibold text-primary">{t("Not for you · contains something you avoid")}</span>}
                 </div>
-                <p className="text-xs text-muted-foreground capitalize">{menu.diet === 'all-good' ? 'Contains meat' : `${menu.diet} recipe`}</p>
+                <p className="text-xs text-muted-foreground capitalize">{menu.diet === 'all-good' ? t('Contains meat') : t('{x} recipe', { x: t(menu.diet.charAt(0).toUpperCase() + menu.diet.slice(1)) })}</p>
                 <dl className="grid grid-cols-[110px_1fr] gap-x-3 gap-y-1.5 text-sm">
                   {tasteKeys.map(k => (
                     <div key={k} className="contents">
@@ -86,7 +88,7 @@ export default function VenueDetail() {
           ))}
         </section>
         <footer className="text-xs text-muted-foreground space-y-1.5 max-w-[70ch]">
-          <p>{venue.estimated ? 'Name and address come from the' : 'Menu names come from the'} <a href={venue.source} target="_blank" rel="noopener noreferrer" className="underline">venue source</a>, checked {venue.checkedAt}. Taste profiles and ingredients are editorial estimates, not certified allergen information — confirm with the venue before ordering.</p>
+          <p>{venue.estimated ? 'Name and address come from the' : 'Menu names come from the'} <a href={venue.source} target="_blank" rel="noopener noreferrer" className="underline">{t("venue source")}</a>, checked {venue.checkedAt}. Taste profiles and ingredients are editorial estimates, not certified allergen information — confirm with the venue before ordering.</p>
         </footer>
       </div>
     </main>

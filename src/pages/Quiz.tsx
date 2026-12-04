@@ -1,3 +1,4 @@
+import { useT } from '@/lib/i18n';
 import { useState, useCallback, useMemo } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -112,6 +113,7 @@ interface HistoryEntry {
 }
 
 const Quiz = () => {
+  const t = useT();
   const navigate = useNavigate();
   const location = useLocation();
   const locState = location.state as LocationState | null;
@@ -245,10 +247,10 @@ const Quiz = () => {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          {labels.label} Quiz
+          {t("{x} Quiz", { x: t(labels.label) })}
         </motion.h1>
         <p className="text-center text-muted-foreground text-sm mt-1">
-          Tap the one you prefer
+          {t("Tap the one you prefer")}
         </p>
       </header>
 
@@ -259,9 +261,9 @@ const Quiz = () => {
       <div className="flex-1 flex items-center justify-center px-6 py-4">
         {!currentQuestion ? (
           <div className="w-full max-w-sm text-center space-y-3">
-            <p className="text-foreground font-display text-xl">No dishes left to compare</p>
+            <p className="text-foreground font-display text-xl">{t("No dishes left to compare")}</p>
             <p className="text-muted-foreground text-sm">
-              Your avoided ingredients rule out every option in this category. Try removing a few.
+              {t("Your avoided ingredients rule out every option in this category. Try removing a few.")}
             </p>
           </div>
         ) : (
@@ -300,7 +302,7 @@ const Quiz = () => {
           onClick={handleRestart}
           className="w-full text-muted-foreground hover:text-foreground"
         >
-          Take quiz again
+          {t("Take quiz again")}
         </Button>
         <Button
           variant="ghost"

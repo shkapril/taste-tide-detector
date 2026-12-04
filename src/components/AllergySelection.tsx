@@ -1,3 +1,4 @@
+import { useT } from '@/lib/i18n';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Check, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -18,6 +19,7 @@ interface EatingStyleSelectionProps {
 }
 
 export const EatingStyleSelection = ({ selected, onSelect, onBack }: EatingStyleSelectionProps) => {
+  const t = useT();
   return (
     <motion.div
       key="eating-style-selection"
@@ -39,13 +41,13 @@ export const EatingStyleSelection = ({ selected, onSelect, onBack }: EatingStyle
         </Button>
         <div className="flex-1">
           <h2 className="text-3xl font-display text-foreground tracking-tight">
-            Your Eating Style
+            {t("Your Eating Style")}
           </h2>
         </div>
       </div>
 
       <p className="text-muted-foreground text-sm mb-8 leading-relaxed">
-        How do you usually eat? We'll tailor the quiz menu to match.
+        {t("How do you usually eat? We'll tailor the quiz menu to match.")}
       </p>
 
       {/* Options — 2x2 on mobile, single horizontal row on desktop */}
@@ -71,9 +73,9 @@ export const EatingStyleSelection = ({ selected, onSelect, onBack }: EatingStyle
                 </span>
               )}
               <span className="text-4xl">{style.emoji}</span>
-              <span className="font-display text-lg">{style.label}</span>
+              <span className="font-display text-lg">{t(style.label)}</span>
               <span className={`text-xs ${isActive ? 'text-primary-foreground/80' : 'text-muted-foreground'}`}>
-                {style.description}
+                {t(style.description)}
               </span>
             </motion.button>
           );
@@ -86,8 +88,7 @@ export const EatingStyleSelection = ({ selected, onSelect, onBack }: EatingStyle
         transition={{ delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
         className="text-muted-foreground text-sm leading-relaxed text-center max-w-md mx-auto"
       >
-        Just picture the ingredients substituted to fit your diet, and go with
-        whichever one appeals to you more.
+        {t("Just picture the ingredients substituted to fit your diet, and go with whichever one appeals to you more.")}
       </motion.p>
 
     </motion.div>
@@ -103,6 +104,7 @@ interface IngredientSelectionProps {
 }
 
 export const IngredientSelection = ({ selectedIngredients, onToggleIngredient, onSkipAll, onBack, onContinue }: IngredientSelectionProps) => {
+  const t = useT();
   return (
     <motion.div
       key="ingredient-selection"
@@ -124,7 +126,7 @@ export const IngredientSelection = ({ selectedIngredients, onToggleIngredient, o
         </Button>
         <div className="flex-1">
           <h2 className="text-3xl font-display text-foreground tracking-tight">
-            Anything You Avoid?
+            {t("Anything You Avoid?")}
           </h2>
         </div>
       </div>
@@ -138,7 +140,7 @@ export const IngredientSelection = ({ selectedIngredients, onToggleIngredient, o
         className="w-full flex items-center justify-center gap-2 h-14 mb-6 rounded-full bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors"
       >
         <Sparkles className="w-4 h-4 text-primary-foreground" />
-        I eat everything — Skip
+        {t("I eat everything — Skip")}
       </motion.button>
 
       {/* Ingredient picker */}
@@ -158,8 +160,8 @@ export const IngredientSelection = ({ selectedIngredients, onToggleIngredient, o
           className="w-full h-14 text-base font-medium tracking-wide rounded-full"
         >
           {selectedIngredients.length > 0
-            ? `Continue (${selectedIngredients.length} avoided)`
-            : 'Continue'}
+            ? t('Continue ({n} avoided)', { n: selectedIngredients.length })
+            : t('Continue')}
           <ArrowRight className="w-4 h-4 ml-3" />
         </Button>
       </motion.div>

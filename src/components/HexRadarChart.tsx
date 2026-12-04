@@ -1,3 +1,4 @@
+import { translate, useLang } from '@/lib/i18n';
 import { motion } from 'framer-motion';
 
 interface HexRadarChartProps {
@@ -18,6 +19,7 @@ const axes: { key: string; label: string }[] = [
 ];
 
 const HexRadarChart = ({ scores, size = 320, animated = true }: HexRadarChartProps) => {
+  useLang();
   const cx = size / 2;
   const cy = size / 2;
   const radius = size * 0.32;
@@ -117,7 +119,7 @@ const HexRadarChart = ({ scores, size = 320, animated = true }: HexRadarChartPro
               className="fill-muted-foreground"
               style={{ fontSize: 12, letterSpacing: '0.02em' }}
             >
-              {ax.label}
+              {translate(ax.label)}
             </text>
           );
         })}

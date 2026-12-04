@@ -1,3 +1,4 @@
+import { useT, countryName } from '@/lib/i18n';
 import { useEffect, useState } from 'react';
 import { useNavigate, Navigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -11,7 +12,9 @@ import GlobalTasteDistribution from '@/components/GlobalTasteDistribution';
 import { getCharacter } from '@/data/tasteCharacters';
 import type { TasteVector7 } from '@/data/foodDataset';
 
-const AnalyzingScreen = () => (
+const AnalyzingScreen = () => {
+  const t = useT();
+  return (
   <motion.div
     className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden pb-[30vh]"
     style={{ background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)' }}
@@ -39,7 +42,7 @@ const AnalyzingScreen = () => (
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
       >
-        Analyzing...
+        {t("Analyzing...")}
       </motion.h2>
       <div className="flex gap-2">
         {[0, 1, 2].map(i => (
@@ -54,8 +57,10 @@ const AnalyzingScreen = () => (
     </div>
   </motion.div>
 );
+};
 
 const Results = () => {
+  const t = useT();
   const navigate = useNavigate();
   const [isAnalyzing, setIsAnalyzing] = useState(true);
 
@@ -147,7 +152,7 @@ const Results = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
               >
-                In your past life, were you born in {character.name}?
+                {t("In your past life, were you born in {x}?", { x: countryName(character.name) })}
               </motion.p>
               <motion.div
                 className="rounded-2xl overflow-hidden card-shadow mb-8"
@@ -164,10 +169,10 @@ const Results = () => {
                     />
                     <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent p-6 pt-16">
                       <h1 className="text-3xl font-display font-bold text-white mb-1">
-                        {character.emoji} {character.name}
+                        {character.emoji} {countryName(character.name)}
                       </h1>
                       <p className="text-white/80 text-sm leading-relaxed max-w-sm">
-                        {character.description}
+                        {t(character.description)}
                       </p>
                     </div>
                   </div>
@@ -184,7 +189,7 @@ const Results = () => {
                       {character.name}
                     </h1>
                     <p className="text-muted-foreground leading-relaxed max-w-sm mx-auto">
-                      {character.description}
+                      {t(character.description)}
                     </p>
                   </div>
                 )}
@@ -199,7 +204,7 @@ const Results = () => {
               transition={{ delay: 0.4 }}
             >
               <h2 className="text-lg font-display font-semibold text-center text-foreground mb-6">
-                {allCompleted ? 'Your Taste Spectrum' : 'Your Partial Taste Results'}
+                {t(allCompleted ? 'Your Taste Spectrum' : 'Your Partial Taste Results')}
               </h2>
               {allCompleted && <HexRadarChart scores={uxScores} />}
               <div className={allCompleted ? 'mt-8' : ''}>
@@ -210,7 +215,7 @@ const Results = () => {
             {['sweet', 'bitter'].some(k => completedQuizzes.includes(k)) && (
               <div className="mt-10">
                 <h2 className="text-lg font-display font-semibold text-center text-foreground mb-4">
-                  You vs. the World
+                  {t("You vs. the World")}
                 </h2>
                 <GlobalTasteDistribution
                   scores={uxScores}
@@ -228,7 +233,7 @@ const Results = () => {
           >
             <Button onClick={handleShare} className="w-full h-14 text-lg font-medium" size="lg">
               <Share2 className="w-5 h-5 mr-2" />
-              Share Your Taste DNA
+              {t("Share Your Taste DNA")}
             </Button>
 
             <Button
@@ -238,7 +243,7 @@ const Results = () => {
               size="lg"
             >
               <RotateCcw className="w-5 h-5 mr-2" />
-              Retake All Quizzes
+              {t("Retake All Quizzes")}
             </Button>
 
             <Button
@@ -247,7 +252,7 @@ const Results = () => {
               className="w-full h-14 text-lg font-medium text-primary hover:text-primary/80"
               size="lg"
             >
-              See My Full Profile
+              {t("See My Full Profile")}
             </Button>
 
             <Button
@@ -257,7 +262,7 @@ const Results = () => {
               size="lg"
             >
               <UtensilsCrossed className="w-5 h-5 mr-2" />
-              Find Restaurants for My Taste
+              {t("Find Restaurants for My Taste")}
             </Button>
           </motion.div>
         </motion.div>

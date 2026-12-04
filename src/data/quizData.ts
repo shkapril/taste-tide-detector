@@ -1,3 +1,4 @@
+import { translate } from '@/lib/i18n';
 import matchaLatteNoSyrupAsset from '@/assets/matcha_latte_no_syrup.png.asset.json';
 const matchaLatteNoSyrupImg = matchaLatteNoSyrupAsset.url;
 import buffaloCauliflowerImg from '@/assets/buffalo_cauliflower.png.asset.json';
@@ -1528,33 +1529,33 @@ export const getTasteProfile = (avgIntensity: number, quizType: QuizType): Taste
   
   if (avgIntensity <= 3) {
     return {
-      label: `${labels.lowLabel} Lover`,
+      label: translate('{x} Lover', undefined, { x: translate(labels.lowLabel) }),
       emoji: '🌿',
-      description: `You prefer ${labels.lowLabel.toLowerCase()} flavors with subtle notes.`,
+      description: translate('You prefer {x} flavors with subtle notes.', undefined, { x: translate(labels.lowLabel).toLowerCase() }),
       level: avgIntensity,
       percentile,
     };
   } else if (avgIntensity <= 5) {
     return {
-      label: 'Balanced Palate',
+      label: translate('Balanced Palate'),
       emoji: '⚖️',
-      description: `You enjoy a balanced ${labels.label.toLowerCase()} profile with variety.`,
+      description: translate('You enjoy a balanced {x} profile with variety.', undefined, { x: translate(labels.label).toLowerCase() }),
       level: avgIntensity,
       percentile,
     };
   } else if (avgIntensity <= 7) {
     return {
-      label: `${labels.highLabel} Enthusiast`,
+      label: translate('{x} Enthusiast', undefined, { x: translate(labels.highLabel) }),
       emoji: '🔥',
-      description: `You lean towards ${labels.highLabel.toLowerCase()} tastes and bold flavors.`,
+      description: translate('You lean towards {x} tastes and bold flavors.', undefined, { x: translate(labels.highLabel).toLowerCase() }),
       level: avgIntensity,
       percentile,
     };
   } else {
     return {
-      label: `${labels.highLabel} Champion`,
+      label: translate('{x} Champion', undefined, { x: translate(labels.highLabel) }),
       emoji: '👑',
-      description: `You love bold, ${labels.highLabel.toLowerCase()} flavors at maximum intensity!`,
+      description: translate('You love bold, {x} flavors at maximum intensity!', undefined, { x: translate(labels.highLabel).toLowerCase() }),
       level: avgIntensity,
       percentile,
     };

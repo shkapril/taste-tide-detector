@@ -1,3 +1,4 @@
+import { useT } from '@/lib/i18n';
 import { motion } from 'framer-motion';
 
 interface ResultsChartProps {
@@ -16,6 +17,7 @@ const dimensionConfig: { key: string; label: string; emoji: string; color: strin
 ];
 
 const ResultsChart = ({ scores }: ResultsChartProps) => {
+  const t = useT();
   return (
     <div className="w-full max-w-md mx-auto space-y-4">
       {dimensionConfig.map((dim, i) => {
@@ -30,7 +32,7 @@ const ResultsChart = ({ scores }: ResultsChartProps) => {
           >
             <div className="flex items-center gap-3 mb-1">
               <span className="text-lg">{dim.emoji}</span>
-              <span className="text-sm font-medium text-foreground w-14">{dim.label}</span>
+              <span className="text-sm font-medium text-foreground w-14">{t(dim.label)}</span>
               <div className="flex-1 h-3 rounded-full bg-secondary overflow-hidden">
                 <motion.div
                   className={`h-full rounded-full ${dim.color}`}

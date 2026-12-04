@@ -1,3 +1,4 @@
+import { useT } from '@/lib/i18n';
 import { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -25,6 +26,7 @@ const categories: { type: QuizType; label: string; emoji: string; color: string 
 const QUESTIONS_PER_QUIZ = 8;
 
 const CategorySelect = () => {
+  const t = useT();
   const navigate = useNavigate();
   const location = useLocation();
   const locState = location.state as LocationState | null;
@@ -69,11 +71,11 @@ const CategorySelect = () => {
             <ArrowLeft className="w-5 h-5" />
           </Button>
           <h1 className="text-2xl font-display font-semibold text-foreground">
-            Choose a Category
+            {t("Choose a Category")}
           </h1>
         </div>
         <p className="text-muted-foreground text-sm">
-          Complete all 7 taste quizzes to discover your Taste DNA
+          {t("Complete all 7 taste quizzes to discover your Taste DNA")}
         </p>
         <div className="mt-3 flex items-center gap-2">
           <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
@@ -112,10 +114,10 @@ const CategorySelect = () => {
                 )}
                 <span className="text-3xl mb-2 block">{cat.emoji}</span>
                 <h3 className="font-display font-semibold text-foreground text-base">
-                  {cat.label}
+                  {t(cat.label)}
                 </h3>
                 <p className="text-xs text-muted-foreground mt-1">
-                  {QUESTIONS_PER_QUIZ} questions
+                  {t("{n} questions", { n: QUESTIONS_PER_QUIZ })}
                 </p>
               </motion.button>
             );
@@ -131,24 +133,24 @@ const CategorySelect = () => {
             className="space-y-3"
           >
             <Button onClick={handleViewResults} className="w-full h-14 text-lg font-medium" size="lg">
-              🧬 See My Taste DNA
+              {t("🧬 See My Taste DNA")}
             </Button>
             <Button onClick={handleStartNewQuiz} variant="outline" className="w-full h-12 text-base">
-              Start the New Quizzes
+              {t("Start the New Quizzes")}
             </Button>
           </motion.div>
         )}
         {!allCompleted && completedQuizzes.length > 0 && (
           <>
             <Button onClick={handleStartNewQuiz} className="w-full h-12 text-base">
-              Start a New Quiz
+              {t("Start a New Quiz")}
             </Button>
             <Button
               onClick={handleViewResults}
               variant="outline"
               className="w-full h-12 text-base"
             >
-              View Partial Results
+              {t("View Partial Results")}
             </Button>
           </>
         )}

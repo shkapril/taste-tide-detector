@@ -1,3 +1,4 @@
+import { useT } from '@/lib/i18n';
 import { motion } from 'framer-motion';
 import { getTastePercentiles } from '@/lib/tastePercentiles';
 
@@ -6,12 +7,13 @@ interface TasteComparisonProps {
 }
 
 const TasteComparison = ({ scores }: TasteComparisonProps) => {
+  const t = useT();
   const rows = getTastePercentiles(scores);
 
   return (
     <div className="space-y-5">
       <p className="text-sm text-muted-foreground">
-        Here's how your taste levels compare with everyone else who took the quiz.
+        {t("Here's how your taste levels compare with everyone else who took the quiz.")}
       </p>
       {rows.map((r, i) => (
         <motion.div
@@ -39,7 +41,7 @@ const TasteComparison = ({ scores }: TasteComparisonProps) => {
         </motion.div>
       ))}
       <p className="text-[11px] text-muted-foreground pt-2 border-t border-border">
-        Based on a reference set of taste profiles.
+        {t("Based on a reference set of taste profiles.")}
       </p>
     </div>
   );

@@ -1,3 +1,4 @@
+import { useT, countryName } from '@/lib/i18n';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -16,6 +17,7 @@ import type { TasteVector7 } from '@/data/foodDataset';
 import type { EatingStyle } from '@/data/allergens';
 
 const Profile = () => {
+  const t = useT();
   const [isAnalyzing, setIsAnalyzing] = useState(true);
   const navigate = useNavigate();
 
@@ -62,7 +64,7 @@ const Profile = () => {
   const handleCopyLink = async () => {
     await navigator.clipboard.writeText(shareUrl);
     setCopied(true);
-    toast({ title: 'Link copied!' });
+    toast({ title: t('Link copied!') });
     setTimeout(() => setCopied(false), 1800);
   };
 
@@ -72,9 +74,9 @@ const Profile = () => {
       const img = await makeImageFile();
       if (!img) return;
       downloadDataUrl(img.dataUrl);
-      toast({ title: 'Image downloaded' });
+      toast({ title: t('Image downloaded') });
     } catch {
-      toast({ title: 'Could not download image', variant: 'destructive' });
+      toast({ title: t('Could not download image'), variant: 'destructive' });
     } finally {
       setSharing(false);
     }
@@ -120,15 +122,15 @@ const Profile = () => {
       downloadDataUrl(img.dataUrl);
       if (app === 'whatsapp') {
         openExternal(`https://wa.me/?text=${encodeURIComponent(shareText)}`);
-        toast({ title: 'Image saved — attach it in WhatsApp' });
+        toast({ title: t('Image saved — attach it in WhatsApp') });
       } else if (app === 'kakao') {
         navigator.clipboard?.writeText(shareText).catch(() => {});
-        toast({ title: 'Image saved — attach it in KakaoTalk' });
+        toast({ title: t('Image saved — attach it in KakaoTalk') });
       } else {
-        toast({ title: 'Image saved — open Instagram on your phone to post it' });
+        toast({ title: t('Image saved — open Instagram on your phone to post it') });
       }
     } catch {
-      toast({ title: 'Could not create image', variant: 'destructive' });
+      toast({ title: t('Could not create image'), variant: 'destructive' });
     } finally {
       setSharing(false);
     }
@@ -162,7 +164,7 @@ const Profile = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
             >
-              Loading Profile...
+              {t("Loading Profile...")}
             </motion.h2>
             <div className="flex gap-2">
               {[0, 1, 2].map(i => (
@@ -191,7 +193,7 @@ const Profile = () => {
                 <ArrowLeft className="w-5 h-5" />
               </Button>
               <h1 className="text-2xl font-display tracking-tight text-foreground">
-                Your Taste DNA
+                {t("Your Taste DNA")}
               </h1>
             </div>
           </header>
@@ -224,10 +226,10 @@ const Profile = () => {
                     </motion.div>
                   )}
                   <h2 className="text-3xl font-display font-bold text-foreground mb-2">
-                    {character.name}
+                    {countryName(character.name)}
                   </h2>
                   <p className="text-muted-foreground leading-relaxed max-w-xs mx-auto">
-                    {character.description}
+                    {t(character.description)}
                   </p>
                 </>
               ) : (
@@ -240,17 +242,17 @@ const Profile = () => {
                     🧬
                   </motion.div>
                   <h2 className="text-2xl font-display font-bold text-foreground mb-2">
-                    Discover Your Taste DNA
+                    {t("Discover Your Taste DNA")}
                   </h2>
                   <p className="text-muted-foreground leading-relaxed max-w-xs mx-auto">
-                    Take the 8-question taste quiz to reveal your unique flavor profile!
+                    {t("Take the 8-question taste quiz to reveal your unique flavor profile!")}
                   </p>
                   <Button
                     onClick={() => navigate('/')}
                     size="lg"
                     className="mt-6 w-full h-12 text-base font-medium tracking-wide rounded-full"
                   >
-                    Start the Quiz
+                    {t("Start the Quiz")}
                   </Button>
                 </>
               )}
@@ -265,7 +267,7 @@ const Profile = () => {
                   transition={{ delay: 0.2 }}
                 >
                   <h3 className="text-lg font-display font-semibold text-foreground mb-4">
-                    Taste Spectrum
+                    {t("Taste Spectrum")}
                   </h3>
                   <HexRadarChart scores={uxScores} />
                   <div className="mt-8">
@@ -283,21 +285,21 @@ const Profile = () => {
                   transition={{ delay: 0.3 }}
                 >
                   <h3 className="text-lg font-display font-semibold text-foreground mb-4">
-                    My Dietary Preferences
+                    {t("My Dietary Preferences")}
                   </h3>
                   <div className="space-y-3">
                     {savedEatingStyle && (
                       <div className="flex items-center justify-between py-2 border-b border-border/60">
-                        <span className="text-sm text-muted-foreground">Eating style</span>
+                        <span className="text-sm text-muted-foreground">{t("Eating style")}</span>
                         <span className="text-sm font-medium text-foreground">
-                          {styleLabel[savedEatingStyle]}
+                          {t(styleLabel[savedEatingStyle])}
                         </span>
                       </div>
                     )}
                     {savedBlocked.length > 0 && (
                       <div>
                         <span className="text-sm text-muted-foreground block mb-2">
-                          Ingredients I avoid
+                          {t("Ingredients I avoid")}
                         </span>
                         <div className="flex flex-wrap gap-2">
                           {savedBlocked.map(slug => (
@@ -331,7 +333,7 @@ const Profile = () => {
               disabled={!hasResults}
             >
               <Share2 className="w-5 h-5 mr-2" />
-              Share My Taste DNA
+              {t("Share My Taste DNA")}
             </Button>
 
             <Button
@@ -342,11 +344,11 @@ const Profile = () => {
               disabled={!hasResults}
             >
               <BarChart3 className="w-5 h-5 mr-2" />
-              More Information
+              {t("More Information")}
             </Button>
             {!hasResults && (
               <p className="text-xs text-muted-foreground text-center mt-3">
-                Complete the quiz to share your profile
+                {t("Complete the quiz to share your profile")}
               </p>
             )}
           </motion.div>
@@ -360,7 +362,7 @@ const Profile = () => {
                 className="w-[480px] h-[854px] bg-background text-foreground flex flex-col items-center px-10 pt-8 pb-6 text-center"
               >
                 <h2 className="shrink-0 font-display text-2xl leading-tight tracking-normal mb-5">
-                  In your past life,<br />were you born in {character.name}?
+                  {t("In your past life,")}<br />{t("were you born in {x}?", { x: countryName(character.name) })}
                 </h2>
                 {character.image ? (
                   <img src={character.image} alt={character.name} className="shrink-0 w-[344px] h-[344px] object-cover" />
@@ -368,7 +370,7 @@ const Profile = () => {
                   <div className="shrink-0 w-[344px] h-[344px] flex items-center justify-center text-8xl">{character.emoji}</div>
                 )}
                 <HexRadarChart scores={uxScores} size={350} animated={false} />
-                <p className="mt-auto text-xs tracking-normal text-muted-foreground">taste-profile.lovable.app</p>
+                <p className="mt-auto text-xs tracking-normal text-muted-foreground">{t("taste-profile.lovable.app")}</p>
               </div>
             </div>
           )}
@@ -377,7 +379,7 @@ const Profile = () => {
           <Dialog open={shareOpen} onOpenChange={setShareOpen}>
             <DialogContent className="sm:max-w-sm rounded-2xl">
               <DialogHeader>
-                <DialogTitle className="font-display">Share your Taste DNA</DialogTitle>
+                <DialogTitle className="font-display">{t("Share your Taste DNA")}</DialogTitle>
               </DialogHeader>
               <div className="grid grid-cols-1 gap-3 pt-2">
                 <Button
@@ -387,7 +389,7 @@ const Profile = () => {
                   className="flex items-center justify-center gap-2 rounded-xl p-4 transition-opacity hover:opacity-90 disabled:opacity-50"
                 >
                   <span className="text-lg font-bold">K</span>
-                  <span className="text-sm font-medium">KakaoTalk</span>
+                  <span className="text-sm font-medium">{t("KakaoTalk")}</span>
                 </Button>
                 <Button
                   variant="outline"
@@ -396,7 +398,7 @@ const Profile = () => {
                   className="flex items-center justify-center gap-2 rounded-xl p-4"
                 >
                   <MessageCircle className="w-5 h-5" />
-                  <span className="text-sm font-medium">WhatsApp</span>
+                  <span className="text-sm font-medium">{t("WhatsApp")}</span>
                 </Button>
                 <Button
                   variant="outline"
@@ -405,7 +407,7 @@ const Profile = () => {
                   className="flex items-center justify-center gap-2 rounded-xl p-4"
                 >
                   <Share2 className="w-5 h-5" />
-                  <span className="text-sm font-medium">Post to Instagram</span>
+                  <span className="text-sm font-medium">{t("Post to Instagram")}</span>
                 </Button>
                 <Button
                   variant="ghost"
@@ -413,7 +415,7 @@ const Profile = () => {
                   onClick={handleDownloadImage}
                   className="flex items-center justify-center gap-2 text-sm text-muted-foreground pt-1"
                 >
-                  <Download className="w-4 h-4" /> Download image
+                  <Download className="w-4 h-4" /> {t("Download image")}
                 </Button>
               </div>
             </DialogContent>
@@ -423,7 +425,7 @@ const Profile = () => {
           <Dialog open={infoOpen} onOpenChange={setInfoOpen}>
             <DialogContent className="sm:max-w-md rounded-2xl max-h-[85vh] overflow-y-auto">
               <DialogHeader>
-                <DialogTitle className="font-display">How you compare</DialogTitle>
+                <DialogTitle className="font-display">{t("How you compare")}</DialogTitle>
               </DialogHeader>
               {uxScores && <TasteComparison scores={uxScores} />}
             </DialogContent>

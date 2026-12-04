@@ -1,3 +1,4 @@
+import { useT } from '@/lib/i18n';
 import { motion } from 'framer-motion';
 
 interface SwipeCardProps {
@@ -8,6 +9,7 @@ interface SwipeCardProps {
 }
 
 const SwipeCard = ({ optionA, optionB, onChoose, isTop }: SwipeCardProps) => {
+  const t = useT();
   const handleChooseA = () => {
     if (!isTop) return;
     onChoose('A');
@@ -28,7 +30,7 @@ const SwipeCard = ({ optionA, optionB, onChoose, isTop }: SwipeCardProps) => {
       <div className="relative overflow-hidden rounded-2xl card-shadow bg-card">
         <div className="bg-accent/30 px-4 py-3 text-center">
           <span className="text-sm font-medium text-primary uppercase tracking-wider">
-            Tap your preference
+            {t("Tap your preference")}
           </span>
         </div>
 
@@ -59,7 +61,7 @@ const SwipeCard = ({ optionA, optionB, onChoose, isTop }: SwipeCardProps) => {
           {/* VS Badge */}
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none">
             <div className="bg-card border-2 border-primary rounded-full w-12 h-12 flex items-center justify-center shadow-lg">
-              <span className="font-display font-bold text-primary text-sm">VS</span>
+              <span className="font-display font-bold text-primary text-sm">{t("VS")}</span>
             </div>
           </div>
 

@@ -12,6 +12,7 @@ import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 import Explore from "./pages/Explore";
 import VenueDetail from "./pages/VenueDetail";
+import { LanguageToggle } from "@/lib/i18n";
 
 const queryClient = new QueryClient();
 
@@ -21,6 +22,7 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
+        <LanguageToggle />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/categories" element={<CategorySelect />} />

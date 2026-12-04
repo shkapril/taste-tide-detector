@@ -1,7 +1,8 @@
+import { translate } from '@/lib/i18n';
 import { tasteKeys, type TasteKey } from '@/data/venues';
 import { readStored, type RecommendationPreferences } from '@/lib/recommendations';
 
-export const tasteLabel = (key: string) => (key === 'rich' ? 'Rich & buttery' : key.charAt(0).toUpperCase() + key.slice(1));
+export const tasteLabel = (key: string) => translate(key === 'rich' ? 'Rich & buttery' : key.charAt(0).toUpperCase() + key.slice(1));
 
 /** Reads the on-device quiz result: scores, completed tastes and dietary preferences. */
 export function readTasteProfile() {

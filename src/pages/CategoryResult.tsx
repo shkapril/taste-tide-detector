@@ -1,3 +1,4 @@
+import { useT } from '@/lib/i18n';
 import { useLocation, useNavigate, Navigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
@@ -16,7 +17,9 @@ interface LocationState {
   blockedIngredients?: string[];
 }
 
-const AnalyzingScreen = () => (
+const AnalyzingScreen = () => {
+  const t = useT();
+  return (
   <motion.div
     className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden pb-[30vh]"
     style={{ background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)' }}
@@ -44,7 +47,7 @@ const AnalyzingScreen = () => (
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
       >
-        Analyzing...
+        {t("Analyzing...")}
       </motion.h2>
       <div className="flex gap-2">
         {[0, 1, 2].map(i => (
@@ -59,8 +62,10 @@ const AnalyzingScreen = () => (
     </div>
   </motion.div>
 );
+};
 
 const CategoryResult = () => {
+  const t = useT();
   const location = useLocation();
   const navigate = useNavigate();
   const state = location.state as LocationState | null;
@@ -97,7 +102,7 @@ const CategoryResult = () => {
               animate={{ opacity: 1, scale: 1 }}
               className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-2"
             >
-              <span className="text-sm font-medium">{labels.label} Result</span>
+              <span className="text-sm font-medium">{t("{x} Result", { x: t(labels.label) })}</span>
             </motion.div>
           </header>
 
@@ -117,10 +122,10 @@ const CategoryResult = () => {
                   {profile.emoji}
                 </motion.div>
                 <h2 className="text-2xl font-display font-bold text-foreground mb-2">
-                  {profile.label}
+                  {t(profile.label)}
                 </h2>
                 <p className="text-muted-foreground leading-relaxed max-w-sm mx-auto mb-4">
-                  {profile.description}
+                  {t(profile.description)}
                 </p>
 
                 {/* Score bar */}
@@ -151,8 +156,8 @@ const CategoryResult = () => {
               transition={{ delay: 0.6 }}
             >
               {allDone
-                ? 'All quizzes complete! View your full Taste DNA.'
-                : `${completed.length} of 7 categories complete`}
+                ? t('All quizzes complete! View your full Taste DNA.')
+                : t('{n} of 7 categories complete', { n: completed.length })}
             </motion.p>
           </div>
 
@@ -168,7 +173,7 @@ const CategoryResult = () => {
                 className="w-full h-14 text-lg font-medium"
                 size="lg"
               >
-                🧬 See My Taste DNA
+                {t("🧬 See My Taste DNA")}
               </Button>
             ) : (
               <Button
@@ -176,7 +181,7 @@ const CategoryResult = () => {
                 className="w-full h-14 text-lg font-medium"
                 size="lg"
               >
-                Next Category
+                {t("Next Category")}
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             )}
@@ -186,7 +191,7 @@ const CategoryResult = () => {
               className="w-full h-12"
             >
               <RotateCcw className="w-4 h-4 mr-2" />
-              Retake {labels.label} Quiz
+              {t("Retake {x} Quiz", { x: t(labels.label) })}
             </Button>
           </motion.div>
         </motion.div>

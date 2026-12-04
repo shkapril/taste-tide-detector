@@ -1,3 +1,4 @@
+import { useT } from '@/lib/i18n';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Heart, MapPin, Search } from 'lucide-react';
@@ -12,6 +13,7 @@ const cities: City[] = ['Seoul', 'London'];
 const kinds = ['All', 'Restaurant', 'Café'];
 
 export default function Explore() {
+  const t = useT();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const city: City = params.get('city') === 'London' ? 'London' : 'Seoul';
@@ -38,12 +40,12 @@ export default function Explore() {
     <main className="min-h-screen bg-secondary/40">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-16 flex flex-col gap-7">
         <nav className="flex justify-between items-center">
-          <Button variant="ghost" onClick={() => navigate('/results')}><ArrowLeft /> My taste</Button>
-          <Button variant="ghost" aria-pressed={savedOnly} onClick={() => setParam('saved', savedOnly ? null : '1')} className={savedOnly ? 'text-primary bg-background' : ''}><Heart className={savedOnly ? 'fill-current' : ''} /> Saved · {saved.length}</Button>
+          <Button variant="ghost" onClick={() => navigate('/results')}><ArrowLeft /> {t("My taste")}</Button>
+          <Button variant="ghost" aria-pressed={savedOnly} onClick={() => setParam('saved', savedOnly ? null : '1')} className={savedOnly ? 'text-primary bg-background' : ''}><Heart className={savedOnly ? 'fill-current' : ''} /> {t("Saved")} · {saved.length}</Button>
         </nav>
         <header>
-          <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground">Taste Match · Explore</p>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold mt-1">Places that fit your palate</h1>
+          <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{t("Taste Match · Explore")}</p>
+          <h1 className="font-display text-3xl sm:text-4xl font-bold mt-1">{t("Places that fit your palate")}</h1>
         </header>
 
         <section aria-label="Your taste profile" className="flex flex-col gap-5">
@@ -52,10 +54,10 @@ export default function Explore() {
             <div className="flex flex-col gap-3 min-w-0">
               <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground">Your taste profile · {completed.length}/7 tastes</p>
               {topTastes.length ? (
-                <p className="text-lg">You lean <strong className="text-primary">{topTastes.map(k => tasteLabel(k).toLowerCase()).join(', ')}</strong>.</p>
-              ) : <p className="text-muted-foreground">No taste results yet — take a quiz to rank places by your palate.</p>}
-              {prefs.eatingStyle && <p className="text-sm text-muted-foreground capitalize">Eating style: {prefs.eatingStyle}{prefs.blockedIngredients?.length ? ` · avoiding ${prefs.blockedIngredients.length} ingredients` : ''}</p>}
-              <Button variant="link" className="self-start px-0" onClick={() => navigate('/categories')}>{completed.length === 7 ? 'Update my taste' : 'Complete my taste profile'}<ArrowUpRight /></Button>
+                <p className="text-lg">{t("You lean")} <strong className="text-primary">{topTastes.map(k => tasteLabel(k).toLowerCase()).join(', ')}</strong>.</p>
+              ) : <p className="text-muted-foreground">{t("No taste results yet — take a quiz to rank places by your palate.")}</p>}
+              {prefs.eatingStyle && <p className="text-sm text-muted-foreground capitalize">{t('Eating style')}: {t(prefs.eatingStyle === 'all-good' ? 'All Good' : prefs.eatingStyle.charAt(0).toUpperCase() + prefs.eatingStyle.slice(1))}{prefs.blockedIngredients?.length ? t(' · avoiding {n} ingredients', { n: prefs.blockedIngredients.length }) : ''}</p>}
+              <Button variant="link" className="self-start px-0" onClick={() => navigate('/categories')}>{t(completed.length === 7 ? 'Update my taste' : 'Complete my taste profile')}<ArrowUpRight /></Button>
             </div>
           </div>
           {topDishes.length > 0 && (
@@ -84,19 +86,19 @@ export default function Explore() {
         <div className="grid md:grid-cols-[240px_1fr] gap-6 items-start">
           <aside aria-label="Filters" className="bg-card border-2 border-border rounded-xl p-4 flex flex-col gap-5 md:sticky md:top-3">
             <label className="flex flex-col gap-2">
-              <span className="text-sm font-semibold">Search</span>
+              <span className="text-sm font-semibold">{t("Search")}</span>
               <span className="flex items-center gap-2 border border-border rounded-md px-2">
                 <Search className="w-4 h-4 text-muted-foreground" />
-                <input aria-label="Search places or menus" placeholder="Place, area or menu…" value={query} onChange={e => setParam('q', e.target.value || null)} className="w-full bg-transparent text-sm outline-none py-2" />
+                <input aria-label="Search places or menus" placeholder={t("Place, area or menu…")} value={query} onChange={e => setParam('q', e.target.value || null)} className="w-full bg-transparent text-sm outline-none py-2" />
               </span>
             </label>
             <div className="flex flex-col gap-2">
-              <span className="text-sm font-semibold">Type</span>
+              <span className="text-sm font-semibold">{t("Type")}</span>
               <div role="group" aria-label="Venue type" className="flex flex-wrap gap-1.5">
-                {kinds.map(value => <button key={value} aria-pressed={kind === value} onClick={() => setParam('type', value === 'All' ? null : value)} className={`text-xs font-medium px-3 py-1.5 rounded-full ${kind === value ? 'bg-primary text-primary-foreground' : 'bg-secondary'}`}>{value === 'Restaurant' ? 'Restaurants' : value === 'Café' ? 'Cafés' : 'All'}</button>)}
+                {kinds.map(value => <button key={value} aria-pressed={kind === value} onClick={() => setParam('type', value === 'All' ? null : value)} className={`text-xs font-medium px-3 py-1.5 rounded-full ${kind === value ? 'bg-primary text-primary-foreground' : 'bg-secondary'}`}>{t(value === 'Restaurant' ? 'Restaurants' : value === 'Café' ? 'Cafés' : 'All')}</button>)}
               </div>
             </div>
-            <p className="text-xs text-muted-foreground">Dishes with ingredients you avoid are already hidden.</p>
+            <p className="text-xs text-muted-foreground">{t("Dishes with ingredients you avoid are already hidden.")}</p>
           </aside>
 
           <section aria-label="Places" className="flex flex-col gap-3">
@@ -107,35 +109,35 @@ export default function Explore() {
                 <article key={venue.id} className="bg-card border-2 border-border rounded-xl p-4 grid grid-cols-[56px_1fr] sm:grid-cols-[64px_1fr_auto] gap-4 items-center">
                   <div className="flex flex-col items-center">
                     <span className={`font-display text-2xl font-bold tabular-nums ${match !== null && match >= 80 ? 'text-primary' : ''}`}>{match ?? '–'}</span>
-                    <span className="text-[10px] tracking-widest text-muted-foreground">MATCH</span>
+                    <span className="text-[10px] tracking-widest text-muted-foreground">{t("MATCH")}</span>
                   </div>
                   <div className="min-w-0 flex flex-col gap-1">
                     <h3 className="text-lg font-medium"><Link to={`/explore/${venue.id}`} className="hover:text-primary">{venue.name}</Link></h3>
-                    <p className="text-sm text-muted-foreground flex flex-wrap gap-x-3"><span>{venue.cuisine ?? venue.kind}</span><span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{venue.area}</span>{venue.designation && <span className="text-xs font-medium px-2 rounded-full bg-accent/40 text-foreground">{venue.designation}</span>}{menus.length > 1 && <span>{menus.length} menus fit you</span>}</p>
+                    <p className="text-sm text-muted-foreground flex flex-wrap gap-x-3"><span>{venue.cuisine ?? venue.kind}</span><span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{venue.area}</span>{venue.designation && <span className="text-xs font-medium px-2 rounded-full bg-accent/40 text-foreground">{venue.designation}</span>}{menus.length > 1 && <span>{t("{n} menus fit you", { n: menus.length })}</span>}</p>
                     <p className="text-xs font-semibold text-primary">{venue.estimated ? `Matched on ${menu.name} · cuisine estimate` : `Best pick: ${menu.name}`}</p>
                     <TasteStrip taste={menu.taste} highlight={topTastes} />
                   </div>
                   <div className="col-span-2 sm:col-span-1 flex gap-2 sm:justify-end">
                     <Button size="icon" variant="ghost" aria-label={`${isSaved ? 'Unsave' : 'Save'} ${venue.name}`} aria-pressed={isSaved} onClick={() => save(venue.id)} className="text-primary"><Heart className={isSaved ? 'fill-current' : ''} /></Button>
-                    <Button asChild variant="outline"><Link to={`/explore/${venue.id}`}>Details</Link></Button>
+                    <Button asChild variant="outline"><Link to={`/explore/${venue.id}`}>{t("Details")}</Link></Button>
                   </div>
                 </article>
               );
             })}
             {!visible.length && (
               <div className="p-8 text-center border-2 border-dashed border-border rounded-xl bg-card">
-                <h3 className="font-display text-xl">No matching places here yet</h3>
-                <p className="text-muted-foreground text-sm mt-2">{savedOnly ? 'No saved places match these filters.' : 'Try another city or fewer filters.'}</p>
-                <Button variant="link" onClick={() => setParams(city === 'London' ? { city } : {}, { replace: true })}>Clear filters</Button>
+                <h3 className="font-display text-xl">{t("No matching places here yet")}</h3>
+                <p className="text-muted-foreground text-sm mt-2">{t(savedOnly ? 'No saved places match these filters.' : 'Try another city or fewer filters.')}</p>
+                <Button variant="link" onClick={() => setParams(city === 'London' ? { city } : {}, { replace: true })}>{t("Clear filters")}</Button>
               </div>
             )}
           </section>
         </div>
 
         <footer className="text-xs text-muted-foreground space-y-1.5 max-w-[70ch]">
-          <p>Matches compare your completed tastes with estimated menu taste profiles, not customer ratings. Places marked “cuisine estimate” have no digitised menu yet, so they are matched on dishes typical of their cuisine.</p>
-          <p>Ingredient lists are estimates, not certified allergen information. Confirm ingredients and cross-contact with the venue before ordering.</p>
-          <p>Likes are saved on this device only.</p>
+          <p>{t("Matches compare your completed tastes with estimated menu taste profiles, not customer ratings. Places marked “cuisine estimate” have no digitised menu yet, so they are matched on dishes typical of their cuisine.")}</p>
+          <p>{t("Ingredient lists are estimates, not certified allergen information. Confirm ingredients and cross-contact with the venue before ordering.")}</p>
+          <p>{t("Likes are saved on this device only.")}</p>
         </footer>
       </div>
     </main>

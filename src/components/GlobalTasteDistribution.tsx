@@ -1,3 +1,4 @@
+import { useT } from '@/lib/i18n';
 import { motion } from 'framer-motion';
 import { getTastePercentiles } from '@/lib/tastePercentiles';
 import { useGlobalStats, MIN_SAMPLE } from '@/lib/globalStats';
@@ -15,6 +16,7 @@ const pdf = (x: number, mean: number, sd: number) =>
   Math.exp(-0.5 * ((x - mean) / sd) ** 2);
 
 const GlobalTasteDistribution = ({ scores, keys }: Props) => {
+  const t = useT();
   const live = useGlobalStats();
   const rows = getTastePercentiles(scores, live, MIN_SAMPLE).filter(r => keys.includes(r.key));
   if (rows.length === 0) return null;
@@ -45,7 +47,7 @@ const GlobalTasteDistribution = ({ scores, keys }: Props) => {
               <span className="text-lg">{r.emoji}</span>
               <span className="font-medium text-foreground">{r.label}</span>
               <span className="ml-auto text-sm font-semibold text-primary">
-                {r.percentile >= 50 ? `Top ${top}%` : `Bottom ${r.percentile}%`}
+                {r.percentile >= 50 ? t('Top {n}%', { n: top }) : t('Bottom {n}%', { n: r.percentile })}
               </span>
             </div>
             <svg viewBox={`0 0 ${W} ${H + 14}`} className="w-full">
@@ -58,13 +60,13 @@ const GlobalTasteDistribution = ({ scores, keys }: Props) => {
             <p className="text-xs text-muted-foreground mt-1">
               You: {r.score.toFixed(1)} · Global average: {d.mean.toFixed(1)} — {r.blurb}
               <br />
-              {r.isLive ? `Based on ${r.n} real participants` : `Sample curve until ${MIN_SAMPLE}+ people finish this quiz (${r.n} so far)`}
+              {r.isLive ? t('Based on {n} real participants', { n: r.n }) : t('Sample curve until {min}+ people finish this quiz ({n} so far)', { min: MIN_SAMPLE, n: r.n })}
             </p>
           </motion.div>
         );
       })}
       <p className="text-[11px] text-muted-foreground text-center">
-        Shaded curve = how quiz takers worldwide are distributed. Line = you.
+        {t("Shaded curve = how quiz takers worldwide are distributed. Line = you.")}
       </p>
     </div>
   );

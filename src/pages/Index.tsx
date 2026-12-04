@@ -1,3 +1,4 @@
+import { useT } from '@/lib/i18n';
 import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -10,6 +11,7 @@ import redVelvetCakeImg from '@/assets/red_velvet_cake.png.asset.json';
 import basilTomatoSpaghettiImg from '@/assets/basil_tomato_spaghetti.png.asset.json';
 
 const Index = () => {
+  const t = useT();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -119,7 +121,7 @@ const Index = () => {
                         initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
                         whileTap={{ scale: 0.97 }}>
                         <h1 className="text-lg sm:text-2xl md:text-4xl font-display text-foreground leading-tight tracking-tight">
-                          What's Your<span className="block italic text-primary">Taste Level?</span>
+                          {t("What's Your")}<span className="block italic text-primary">{t("Taste Level?")}</span>
                         </h1>
                       </motion.button>
                     ))}
@@ -128,16 +130,16 @@ const Index = () => {
               })()}
 
               <p className="text-muted-foreground text-base max-w-xs mx-auto leading-relaxed tracking-wide text-center mb-8">
-                Click through food and find out your true taste preference
+                {t("Click through food and find out your true taste preference")}
               </p>
 
               <div className="text-center mb-16">
                 <Button onClick={() => setStep(1)} size="lg"
                   className="h-14 px-10 text-lg font-display tracking-wide rounded-full shadow-sm hover:shadow-md transition-all duration-300">
-                  Discover Your Taste
+                  {t("Discover Your Taste")}
                   <ArrowRight className="w-4 h-4 ml-3" />
                 </Button>
-                <p className="text-xs text-muted-foreground mt-4 tracking-widest uppercase">2 min • 8 questions</p>
+                <p className="text-xs text-muted-foreground mt-4 tracking-widest uppercase">{t("2 min • 8 questions")}</p>
               </div>
             </div>
 
@@ -145,7 +147,7 @@ const Index = () => {
             {/* Footer */}
             <footer className="px-8 pb-10 text-center">
               <p className="text-xs text-muted-foreground/60 tracking-widest uppercase">
-                Join thousands discovering their taste
+                {t("Join thousands discovering their taste")}
               </p>
             </footer>
           </motion.div>
