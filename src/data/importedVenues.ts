@@ -4,7 +4,7 @@
 import type { Venue, VenueMenu } from './venues';
 
 type Profile = Omit<VenueMenu, 'name' | 'estimated'>;
-const profiles: Record<string, Profile & { label: string }> = {
+export const profiles: Record<string, Profile & { label: string }> = {
   bbq: { label: "Korean grill", taste: {"sweet": 5, "sour": 1, "rich": 7, "bitter": 1, "salty": 6, "spicy": 2, "umami": 8}, ingredients: ["beef", "pork", "soy_sauce", "soybean", "sesame", "garlic", "sugar"], allergens: ["meat", "soy", "seeds"], diet: "all-good" },
   soup: { label: "Korean soup", taste: {"sweet": 1, "sour": 1, "rich": 6, "bitter": 0, "salty": 6, "spicy": 2, "umami": 9}, ingredients: ["beef", "pork", "chicken", "garlic", "onion", "scallion", "rice"], allergens: ["meat"], diet: "all-good" },
   stew: { label: "Spicy Korean seafood stew", taste: {"sweet": 2, "sour": 2, "rich": 5, "bitter": 1, "salty": 7, "spicy": 8, "umami": 8}, ingredients: ["fish", "shrimp", "crab", "octopus", "chili_pepper", "garlic", "soybean", "soy_sauce"], allergens: ["fish", "shellfish", "soy"], diet: "all-good" },

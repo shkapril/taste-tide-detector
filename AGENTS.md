@@ -8,3 +8,6 @@
 - Profile image export uses a fixed, offscreen character-and-radar canvas with static chart rendering and decoded images; this keeps private details out and capture independent of viewport and animation timing.
 - Imported venues (src/data/importedVenues.ts, generated from the cultural-cravings project) carry real names/addresses/sources but only one cuisine-level estimated menu flagged `estimated`; UI must label these as cuisine estimates and keep them out of "dishes matched to you", so typical-cuisine guesses are never shown as a venue's real menu.
 - UI language (EN/KO) uses src/lib/i18n.tsx: wrap English UI text in t()/translate() and add Korean in src/lib/i18nKo.ts keyed by the English text; missing keys fall back to English so new copy never breaks. Country names go through countryName() because some collide with ingredient names.
+
+- Supported cities, the default city and city URL helpers live in src/data/venues.ts (cities, cityFromParam, cityQuery); Explore, VenueDetail and tests read them so a new city is added in one place.
+- Singapore venues (src/data/singaporeVenues.ts) come from SFA SAFE grade A/B records and NEA hawker centres (data.gov.sg); like other imports they carry cuisine-level estimated menus only.

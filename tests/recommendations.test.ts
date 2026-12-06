@@ -1,14 +1,22 @@
 import { describe, test, expect } from 'bun:test';
-import { venues } from '../src/data/venues';
+import { venues, cityFromParam, cityQuery } from '../src/data/venues';
 import { matchTaste, menuAllowed, recommend, toggleSaved } from '../src/lib/recommendations';
 const plant = venues[0].menus[0];
 const latte = venues[1].menus[0];
 describe('real venue recommendations', () => {
-  test('starts with Seoul and London only', () => {
-    expect([...new Set(venues.map(v => v.city))].sort()).toEqual(['London', 'Seoul']);
+  test('covers Seoul, London and Singapore', () => {
+    expect([...new Set(venues.map(v => v.city))].sort()).toEqual(['London', 'Seoul', 'Singapore']);
+    expect(venues.filter(v => v.kind === 'Hawker centre').length).toBeGreaterThanOrEqual(118);
+    expect(venues.filter(v => v.city === 'Singapore' && v.kind !== 'Hawker centre').every(v => /^SFA Grade [AB]$/.test(v.designation ?? ''))).toBe(true);
     expect(venues.filter(v => v.city === 'Seoul').length).toBeGreaterThan(100);
     expect(venues.filter(v => v.city === 'London').length).toBeGreaterThanOrEqual(11);
     expect(new Set(venues.map(v => v.id)).size).toBe(venues.length);
+  });
+  test('city links round-trip and fall back to Seoul', () => {
+    expect(cityFromParam('Singapore')).toBe('Singapore');
+    expect(cityFromParam('Paris')).toBe('Seoul');
+    expect(cityQuery('Seoul')).toBe('');
+    expect(cityQuery('Singapore')).toBe('?city=Singapore');
   });
   test('partial scores only compare completed categories', () => {
     expect(matchTaste(plant, { sweet: 3, sour: 10 }, ['sweet'])).toBe(100);

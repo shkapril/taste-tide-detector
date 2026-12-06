@@ -151,6 +151,7 @@ export const ko: Record<string, string> = {
   All: '전체',
   Restaurants: '식당',
   'Cafés': '카페',
+  'Hawker centres': '호커 센터',
   'Dishes with ingredients you avoid are already hidden.': '피하는 재료가 든 메뉴는 이미 숨겨져 있어요.',
   MATCH: '일치',
   'BEST MATCH': '최고 일치',

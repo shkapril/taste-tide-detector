@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Heart, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { venues, tasteKeys } from '@/data/venues';
+import { venues, tasteKeys, cityQuery } from '@/data/venues';
 import { matchTaste, menuAllowed, toggleSaved } from '@/lib/recommendations';
 import { readSaved, readTasteProfile, tasteLabel } from '@/lib/tasteProfile';
 import TasteRadar from '@/components/explore/TasteRadar';
@@ -39,7 +39,7 @@ export default function VenueDetail() {
     <main className="min-h-screen bg-secondary/40">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-16 flex flex-col gap-6">
         <nav className="flex justify-between items-center">
-          <Button asChild variant="ghost"><Link to={`/explore${venue.city === 'London' ? '?city=London' : ''}`}><ArrowLeft /> {t("All places")}</Link></Button>
+          <Button asChild variant="ghost"><Link to={`/explore${cityQuery(venue.city)}`}><ArrowLeft /> {t("All places")}</Link></Button>
           <Button variant="ghost" aria-pressed={isSaved} onClick={save} className="text-primary"><Heart className={isSaved ? 'fill-current' : ''} />{t(isSaved ? 'Saved' : 'Save place')}</Button>
         </nav>
         <header className="flex flex-wrap items-end justify-between gap-4">

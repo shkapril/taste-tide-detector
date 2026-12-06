@@ -1,6 +1,10 @@
 export const tasteKeys = ['sweet', 'sour', 'rich', 'bitter', 'salty', 'spicy', 'umami'] as const;
 export type TasteKey = typeof tasteKeys[number];
-export type City = 'Seoul' | 'London';
+export type City = 'Seoul' | 'London' | 'Singapore';
+export const cities: City[] = ['Seoul', 'London', 'Singapore'];
+export const defaultCity: City = 'Seoul';
+export const cityFromParam = (value: string | null): City => cities.includes(value as City) ? value as City : defaultCity;
+export const cityQuery = (city: City) => city === defaultCity ? '' : `?city=${city}`;
 export interface VenueMenu {
   name: string;
   taste: Record<TasteKey, number>;
@@ -15,7 +19,7 @@ export interface Venue {
   name: string;
   city: City;
   area: string;
-  kind: 'Restaurant' | 'Café';
+  kind: 'Restaurant' | 'Café' | 'Hawker centre';
   address: string;
   source: string;
   checkedAt: string;
@@ -30,6 +34,7 @@ const taste = (sweet: number, sour: number, rich: number, bitter: number, salty:
 // Venue/menu names come from the linked sources. Taste and ingredient profiles are
 // editorial estimates, not measured scores or restaurant-certified allergen lists.
 import { importedVenues } from './importedVenues';
+import { singaporeVenues } from './singaporeVenues';
 const menuVenues: Venue[] = [
   {
     id: 'plant-itaewon', name: 'PLANT Itaewon', city: 'Seoul', area: 'Itaewon', kind: 'Restaurant',
@@ -78,4 +83,4 @@ const menuVenues: Venue[] = [
   },
 ];
 
-export const venues: Venue[] = [...menuVenues, ...importedVenues];
+export const venues: Venue[] = [...menuVenues, ...importedVenues, ...singaporeVenues];

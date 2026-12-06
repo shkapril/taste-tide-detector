@@ -3,20 +3,19 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Heart, MapPin, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { venues, tasteKeys, type City, type TasteKey } from '@/data/venues';
+import { venues, tasteKeys, cities, cityFromParam, defaultCity, type City, type TasteKey } from '@/data/venues';
 import { recommend, toggleSaved } from '@/lib/recommendations';
 import { readSaved, readTasteProfile, tasteLabel } from '@/lib/tasteProfile';
 import TasteRadar from '@/components/explore/TasteRadar';
 import TasteStrip from '@/components/explore/TasteStrip';
 
-const cities: City[] = ['Seoul', 'London'];
-const kinds = ['All', 'Restaurant', 'Café'];
+const kinds = ['All', 'Restaurant', 'Café', 'Hawker centre'];
 
 export default function Explore() {
   const t = useT();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
-  const city: City = params.get('city') === 'London' ? 'London' : 'Seoul';
+  const city: City = cityFromParam(params.get('city'));
   const kind = kinds.includes(params.get('type') ?? '') ? params.get('type')! : 'All';
   const query = params.get('q') ?? '';
   const savedOnly = params.get('saved') === '1';
@@ -82,7 +81,7 @@ export default function Explore() {
 
         <div role="tablist" aria-label="City" className="flex gap-1 border-b border-border">
           {cities.map(value => (
-            <button key={value} role="tab" aria-selected={city === value} onClick={() => setParam('city', value === 'Seoul' ? null : value)} className={`px-4 py-2.5 font-display text-lg border-b-[3px] -mb-px ${city === value ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>
+            <button key={value} role="tab" aria-selected={city === value} onClick={() => setParam('city', value === defaultCity ? null : value)} className={`px-4 py-2.5 font-display text-lg border-b-[3px] -mb-px ${city === value ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>
               {value}
             </button>
           ))}
@@ -100,7 +99,7 @@ export default function Explore() {
             <div className="flex flex-col gap-2">
               <span className="text-sm font-semibold">{t("Type")}</span>
               <div role="group" aria-label="Venue type" className="flex flex-wrap gap-1.5">
-                {kinds.map(value => <button key={value} aria-pressed={kind === value} onClick={() => setParam('type', value === 'All' ? null : value)} className={`text-xs font-medium px-3 py-1.5 rounded-full ${kind === value ? 'bg-primary text-primary-foreground' : 'bg-secondary'}`}>{t(value === 'Restaurant' ? 'Restaurants' : value === 'Café' ? 'Cafés' : 'All')}</button>)}
+                {kinds.map(value => <button key={value} aria-pressed={kind === value} onClick={() => setParam('type', value === 'All' ? null : value)} className={`text-xs font-medium px-3 py-1.5 rounded-full ${kind === value ? 'bg-primary text-primary-foreground' : 'bg-secondary'}`}>{t(value === 'Restaurant' ? 'Restaurants' : value === 'Café' ? 'Cafés' : value === 'Hawker centre' ? 'Hawker centres' : 'All')}</button>)}
               </div>
             </div>
             <div className="flex flex-col gap-3">
@@ -143,7 +142,7 @@ export default function Explore() {
               <div className="p-8 text-center border-2 border-dashed border-border rounded-xl bg-card">
                 <h3 className="font-display text-xl">{t("No matching places here yet")}</h3>
                 <p className="text-muted-foreground text-sm mt-2">{t(savedOnly ? 'No saved places match these filters.' : 'Try another city or fewer filters.')}</p>
-                <Button variant="link" onClick={() => setParams(city === 'London' ? { city } : {}, { replace: true })}>{t("Clear filters")}</Button>
+                <Button variant="link" onClick={() => setParams(city === defaultCity ? {} : { city }, { replace: true })}>{t("Clear filters")}</Button>
               </div>
             )}
           </section>
