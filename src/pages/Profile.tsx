@@ -1,4 +1,5 @@
 import { useT, countryName } from '@/lib/i18n';
+import { openExternal } from '@/lib/external';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -81,8 +82,6 @@ const Profile = () => {
       setSharing(false);
     }
   };
-
-  const openExternal = (url: string) => window.open(url, '_blank', 'noopener,noreferrer');
 
   const [sharing, setSharing] = useState(false);
   const fileName = `taste-dna-${character?.name?.replace(/\s+/g, '-').toLowerCase() || 'profile'}.png`;
