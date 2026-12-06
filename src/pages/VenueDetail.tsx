@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 import { venues, tasteKeys } from '@/data/venues';
 import { matchTaste, menuAllowed, toggleSaved } from '@/lib/recommendations';
 import { readSaved, readTasteProfile, tasteLabel } from '@/lib/tasteProfile';
-import { openExternalClick } from '@/lib/external';
 import TasteRadar from '@/components/explore/TasteRadar';
 
 export default function VenueDetail() {
@@ -53,8 +52,8 @@ export default function VenueDetail() {
           {best?.match != null && <div className="text-right"><span className="font-display text-5xl font-bold text-primary tabular-nums">{best.match}%</span><p className="text-xs tracking-widest text-muted-foreground">{t("BEST MATCH")}</p></div>}
         </header>
         <div className="flex gap-2">
-          <Button asChild><a target="_blank" rel="noopener noreferrer" href={mapUrl} onClick={openExternalClick(mapUrl)}>{t("Open map")}<ArrowUpRight /></a></Button>
-          <Button asChild variant="outline"><a href={venue.source} target="_blank" rel="noopener noreferrer" onClick={openExternalClick(venue.source)}>{t(venue.estimated ? 'Listing source' : 'Official menu')}<ArrowUpRight /></a></Button>
+          <Button asChild><a target="_blank" rel="noopener noreferrer" href={mapUrl}>{t("Open map")}<ArrowUpRight /></a></Button>
+          <Button asChild variant="outline"><a href={venue.source} target="_blank" rel="noopener noreferrer">{t(venue.estimated ? 'Listing source' : 'Official menu')}<ArrowUpRight /></a></Button>
         </div>
 
         <section aria-label="Menus" className="flex flex-col gap-4">
