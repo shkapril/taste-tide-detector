@@ -6,8 +6,11 @@ import type { MouseEvent } from 'react';
  * never silently does nothing.
  */
 export function openExternal(url: string) {
-  const opened = window.open(url, '_blank', 'noopener,noreferrer');
-  if (!opened) window.location.href = url;
+  // 'noopener' makes window.open always return null, so open first and then
+  // cut the opener link; only fall back when the popup was truly blocked.
+  const opened = window.open(url, '_blank');
+  if (opened) opened.opener = null;
+  else window.location.href = url;
 }
 
 /**
