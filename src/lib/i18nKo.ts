@@ -202,4 +202,6 @@ export const ko: Record<string, string> = {
   'Thai garlic chili sauce — sweet heat': '태국 마늘 고추 소스 — 달콤한 매운맛',
   'Truffle-scented oil — musky, earthy': '트러플 향 오일 — 은은하고 흙 향',
   'Wild Italian mushroom — earthy, nutty': '이탈리아 야생 버섯 — 흙 향과 견과 향',
+  "I'm in the mood for ...": '오늘 끌리는 맛은 ...',
+  'Reset to my taste profile': '내 입맛 프로필로 되돌리기',
 };

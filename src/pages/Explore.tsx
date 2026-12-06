@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Heart, MapPin, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { venues, type City } from '@/data/venues';
+import { venues, tasteKeys, type City, type TasteKey } from '@/data/venues';
 import { recommend, toggleSaved } from '@/lib/recommendations';
 import { readSaved, readTasteProfile, tasteLabel } from '@/lib/tasteProfile';
 import TasteRadar from '@/components/explore/TasteRadar';
@@ -24,7 +24,12 @@ export default function Explore() {
 
   const [saved, setSaved] = useState<string[]>(readSaved);
   const { scores, completed, prefs } = useMemo(readTasteProfile, []);
-  const results = useMemo(() => recommend(venues, prefs, scores, completed), [prefs, scores, completed]);
+  const profileMood = useMemo(() => Object.fromEntries(tasteKeys.map(k => [k, Math.round(Math.min(10, Math.max(0, scores[k] ?? 5)))])) as Record<TasteKey, number>, [scores]);
+  const [mood, setMood] = useState<Record<TasteKey, number>>(profileMood);
+  const moodChanged = tasteKeys.some(k => mood[k] !== profileMood[k]);
+  // Mood sliders start at the user's quiz result; untouched sliders on an incomplete profile only rank, never hide.
+  const moodKeys = moodChanged ? [...tasteKeys] : completed;
+  const results = useMemo(() => recommend(venues, prefs, mood, moodKeys), [prefs, mood, moodKeys.join()]);
   const inCity = results.filter(r => r.venue.city === city);
   const visible = inCity.filter(({ venue, menus }) => (kind === 'All' || venue.kind === kind) && (!savedOnly || saved.includes(venue.id)) && `${venue.name} ${venue.localName ?? ''} ${venue.cuisine ?? ''} ${venue.area} ${menus.map(m => m.menu.name).join(' ')}`.toLowerCase().includes(query.toLowerCase()));
   const topTastes = [...completed].sort((a, b) => (scores[b] ?? 0) - (scores[a] ?? 0)).slice(0, 3);
@@ -98,11 +103,21 @@ export default function Explore() {
                 {kinds.map(value => <button key={value} aria-pressed={kind === value} onClick={() => setParam('type', value === 'All' ? null : value)} className={`text-xs font-medium px-3 py-1.5 rounded-full ${kind === value ? 'bg-primary text-primary-foreground' : 'bg-secondary'}`}>{t(value === 'Restaurant' ? 'Restaurants' : value === 'Café' ? 'Cafés' : 'All')}</button>)}
               </div>
             </div>
+            <div className="flex flex-col gap-3">
+              <span className="text-sm font-bold">{t("I'm in the mood for ...")}</span>
+              {tasteKeys.map(k => (
+                <label key={k} className="flex flex-col gap-1">
+                  <span className="flex justify-between text-xs"><span>{tasteLabel(k)}</span><span className="tabular-nums text-muted-foreground">{mood[k]}</span></span>
+                  <input type="range" min={0} max={10} step={1} value={mood[k]} aria-label={tasteLabel(k)} onChange={e => setMood(prev => ({ ...prev, [k]: Number(e.target.value) }))} className="accent-primary w-full" />
+                </label>
+              ))}
+              {moodChanged && <button onClick={() => setMood(profileMood)} className="self-start text-xs font-medium text-primary underline">{t("Reset to my taste profile")}</button>}
+            </div>
             <p className="text-xs text-muted-foreground">{t("Dishes with ingredients you avoid are already hidden.")}</p>
           </aside>
 
           <section aria-label="Places" className="flex flex-col gap-3">
-            <p className="text-sm text-muted-foreground">{visible.length} places · {completed.length ? 'sorted by taste match' : 'curated selection'}</p>
+            <p className="text-sm text-muted-foreground">{visible.length} places · {moodKeys.length ? 'sorted by taste match' : 'curated selection'}</p>
             {visible.map(({ venue, menu, match, menus }) => {
               const isSaved = saved.includes(venue.id);
               return (
