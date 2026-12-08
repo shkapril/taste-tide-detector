@@ -4,7 +4,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, Heart, MapPin, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { venues, tasteKeys, cities, cityFromParam, defaultCity, type City, type TasteKey } from '@/data/venues';
-import { recommend, toggleSaved } from '@/lib/recommendations';
+import { recommend, searchPlaces, toggleSaved } from '@/lib/recommendations';
 import { readSaved, readTasteProfile, tasteLabel } from '@/lib/tasteProfile';
 import TasteRadar from '@/components/explore/TasteRadar';
 import TasteStrip from '@/components/explore/TasteStrip';
@@ -28,8 +28,7 @@ export default function Explore() {
   // Mood sliders start at the user's quiz result; untouched sliders on an incomplete profile only rank, never hide.
   const moodKeys = moodChanged ? [...tasteKeys] : completed;
   const results = useMemo(() => recommend(venues, prefs, mood, moodKeys), [prefs, mood, moodKeys.join()]);
-  const inCity = results.filter(r => r.venue.city === city);
-  const visible = inCity.filter(({ venue, menus }) => (kind === 'All' || venue.kind === kind) && (!savedOnly || saved.includes(venue.id)) && `${venue.name} ${venue.localName ?? ''} ${venue.cuisine ?? ''} ${venue.area} ${menus.map(m => m.menu.name).join(' ')}`.toLowerCase().includes(query.toLowerCase()));
+  const { rows: visible, nameSearch } = searchPlaces(venues, results, { city, kind, savedOnly, saved, query });
   const topTastes = [...completed].sort((a, b) => (scores[b] ?? 0) - (scores[a] ?? 0)).slice(0, 3);
   const topDishes = results.filter(r => r.venue.city === city && r.match !== null && !r.venue.estimated).slice(0, 4);
 
@@ -122,6 +121,7 @@ export default function Explore() {
           </aside>
 
           <section aria-label="Places" className="flex flex-col gap-3">
+            {nameSearch && <p className="text-sm text-muted-foreground">{t('Name search shows places across cities, types and saved filters. Dietary restrictions still apply to menu matches.')}</p>}
             <p className="text-sm text-muted-foreground">{visible.length} places · {moodKeys.length ? 'sorted by taste match' : 'curated selection'}</p>
             {visible.map(({ venue, menu, match, menus }) => {
               const isSaved = saved.includes(venue.id);
@@ -134,8 +134,11 @@ export default function Explore() {
                   <div className="min-w-0 flex flex-col gap-1">
                     <h3 className="text-lg font-medium"><Link to={`/explore/${venue.id}`} className="hover:text-primary">{venue.name}</Link></h3>
                     <p className="text-sm text-muted-foreground flex flex-wrap gap-x-3"><span>{venue.cuisine ?? venue.kind}</span><span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{venue.area}</span>{venue.designation && <span className="text-xs font-medium px-2 rounded-full bg-accent/40 text-foreground">{venue.designation}</span>}{menus.length > 1 && <span>{t("{n} menus fit you", { n: menus.length })}</span>}</p>
-                    <p className="text-xs font-semibold text-primary">{venue.estimated ? `Matched on ${menu.name} · cuisine estimate` : `Best pick: ${menu.name}`}</p>
-                    <TasteStrip taste={menu.taste} highlight={topTastes} />
+                    {nameSearch && <p className="text-xs text-muted-foreground">{venue.city}</p>}
+                    {menu ? <>
+                      <p className="text-xs font-semibold text-primary">{venue.estimated ? `Matched on ${menu.name} · cuisine estimate` : `Best pick: ${menu.name}`}</p>
+                      <TasteStrip taste={menu.taste} highlight={topTastes} />
+                    </> : <p className="text-xs font-medium text-destructive">{t('No menus fit your dietary preferences. Check ingredients with the venue.')}</p>}
                   </div>
                   <div className="col-span-2 sm:col-span-1 flex gap-2 sm:justify-end">
                     <Button size="icon" variant="ghost" aria-label={`${isSaved ? 'Unsave' : 'Save'} ${venue.name}`} aria-pressed={isSaved} onClick={() => save(venue.id)} className="text-primary"><Heart className={isSaved ? 'fill-current' : ''} /></Button>

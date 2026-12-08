@@ -1,5 +1,7 @@
 /** Korean UI strings keyed by the English source text. Missing keys fall back to English. */
 export const ko: Record<string, string> = {
+  'Name search shows places across cities, types and saved filters. Dietary restrictions still apply to menu matches.': '이름 검색은 도시·종류·찜 필터와 관계없이 장소를 표시합니다. 메뉴 추천에는 식이 제한이 계속 적용됩니다.',
+  'No menus fit your dietary preferences. Check ingredients with the venue.': '식이 선호에 맞는 메뉴가 없어요. 매장에 재료를 확인하세요.',
   'Save your profile': '내 프로필 저장',
   'Continue with Google': 'Google로 계속하기',
   'No sign-in needed for the quiz. Sign in only to save your profile across devices.': '퀴즈는 로그인 없이 이용할 수 있어요. 다른 기기에서도 프로필을 보려면 로그인하세요.',

@@ -1,9 +1,29 @@
 import { describe, test, expect } from 'bun:test';
 import { venues, cityFromParam, cityQuery } from '../src/data/venues';
-import { matchTaste, menuAllowed, recommend, toggleSaved } from '../src/lib/recommendations';
+import { matchTaste, menuAllowed, recommend, searchPlaces, toggleSaved } from '../src/lib/recommendations';
 const plant = venues[0].menus[0];
 const latte = venues[1].menus[0];
 describe('real venue recommendations', () => {
+  test('venue name search bypasses city, type and saved filters', () => {
+    const ranked = recommend(venues, {}, {}, []);
+    const result = searchPlaces(venues, ranked, { city: 'London', kind: 'Café', savedOnly: true, saved: [], query: '  PLANT Itaewon  ' });
+    expect(result.nameSearch).toBe(true);
+    expect(result.rows.some(r => r.venue.id === 'plant-itaewon')).toBe(true);
+  });
+  test('name search shows an excluded venue without recommending its avoided dishes', () => {
+    const ranked = recommend(venues, { blockedIngredients: ['peanut', 'gluten'] }, {}, []);
+    const result = searchPlaces(venues, ranked, { city: 'London', kind: 'Café', savedOnly: true, saved: [], query: 'PLANT Itaewon' });
+    const plantResult = result.rows.find(r => r.venue.id === 'plant-itaewon');
+    expect(plantResult).toBeDefined();
+    expect(plantResult?.menu).toBeNull();
+    expect(plantResult?.match).toBeNull();
+    expect(plantResult?.menus).toEqual([]);
+  });
+  test('empty search continues to respect browsing filters', () => {
+    const result = searchPlaces(venues, recommend(venues, {}, {}, []), { city: 'London', kind: 'Café', savedOnly: true, saved: [], query: '' });
+    expect(result.nameSearch).toBe(false);
+    expect(result.rows).toEqual([]);
+  });
   test('covers Seoul, London and Singapore', () => {
     expect([...new Set(venues.map(v => v.city))].sort()).toEqual(['London', 'Seoul', 'Singapore']);
     expect(venues.filter(v => v.kind === 'Hawker centre').length).toBeGreaterThanOrEqual(118);
