@@ -142,7 +142,7 @@ const Profile = () => {
       {isAnalyzing ? (
         <motion.div
           key="analyzing"
-          className="min-h-screen flex flex-col items-center justify-end relative overflow-hidden"
+          className="fixed inset-0 h-[100dvh] flex flex-col items-center justify-end overflow-hidden md:relative md:inset-auto md:h-auto md:min-h-screen"
           style={{ background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)' }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -152,7 +152,7 @@ const Profile = () => {
           <motion.img
             src={chefImage}
             alt="Chef analyzing"
-            className="w-full max-w-md object-contain drop-shadow-2xl"
+            className="absolute -inset-[10px] w-[calc(100%+20px)] max-w-none h-[calc(100%+20px)] object-cover md:relative md:inset-auto md:w-full md:h-auto md:max-w-md md:object-contain drop-shadow-2xl"
             animate={{ y: [0, -8, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
           />

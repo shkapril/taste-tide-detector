@@ -21,7 +21,7 @@ const AnalyzingScreen = () => {
   const t = useT();
   return (
   <motion.div
-    className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden pb-[30vh]"
+    className="fixed inset-0 h-[100dvh] flex flex-col items-center justify-center overflow-hidden md:relative md:inset-auto md:h-auto md:min-h-screen md:pb-[30vh]"
     style={{ background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)' }}
     initial={{ opacity: 0 }}
     animate={{ opacity: 1 }}
@@ -29,7 +29,7 @@ const AnalyzingScreen = () => {
     transition={{ duration: 0.4 }}
   >
     <motion.picture
-      className="flex items-center justify-center"
+      className="absolute -inset-[10px] flex items-center justify-center md:static"
       animate={{ y: [0, -8, 0] }}
       transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
     >
@@ -37,7 +37,7 @@ const AnalyzingScreen = () => {
       <img
         src={chefImage}
         alt="Chef analyzing"
-        className="w-full max-w-md md:max-w-3xl max-h-[70vh] object-contain drop-shadow-2xl"
+        className="w-full h-full object-cover md:h-auto md:max-w-3xl md:max-h-[70vh] md:object-contain drop-shadow-2xl"
       />
     </motion.picture>
     <div className="absolute top-[12%] left-0 right-0 flex flex-col items-center">
