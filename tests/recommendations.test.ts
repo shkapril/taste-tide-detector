@@ -4,6 +4,15 @@ import { matchTaste, menuAllowed, paginate, recommend, searchPlaces, toggleSaved
 const plant = venues[0].menus[0];
 const latte = venues[1].menus[0];
 describe('real venue recommendations', () => {
+  test('London covers all 33 boroughs with FSA hygiene 3+ listings only and unique ids', () => {
+    const london = venues.filter(v => v.city === 'London');
+    const fsa = london.filter(v => v.id.startsWith('fsa-'));
+    expect(fsa.length).toBeGreaterThan(25000);
+    expect(new Set(fsa.map(v => v.area)).size).toBeGreaterThanOrEqual(33);
+    expect(fsa.every(v => /^FSA hygiene (5|4|3 · good (hygienic food handling|cleanliness))$/.test(v.designation ?? ''))).toBe(true);
+    expect(fsa.every(v => v.estimated && v.menus.length === 1 && v.menus[0].estimated)).toBe(true);
+    expect(new Set(venues.map(v => v.id)).size).toBe(venues.length);
+  });
   test('places are shown ten per page and later ones need the next page', () => {
     const rows = Array.from({ length: 23 }, (_, i) => i);
     expect(paginate(rows, 1)).toEqual({ page: 1, pages: 3, rows: rows.slice(0, 10) });

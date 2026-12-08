@@ -28,7 +28,7 @@ export default function Explore() {
   // Mood sliders start at the user's quiz result; untouched sliders on an incomplete profile only rank, never hide.
   const moodKeys = moodChanged ? [...tasteKeys] : completed;
   const results = useMemo(() => recommend(venues, prefs, mood, moodKeys), [prefs, mood, moodKeys.join()]);
-  const { rows: visible, nameSearch } = searchPlaces(venues, results, { city, kind, savedOnly, saved, query });
+  const { rows: visible, nameSearch } = useMemo(() => searchPlaces(venues, results, { city, kind, savedOnly, saved, query }), [results, city, kind, savedOnly, saved, query]);
   // Only one page of cards is rendered; any filter or mood change returns to page 1.
   const { rows: shown, page, pages } = paginate(visible, Number(params.get('page')));
   const listRef = useRef<HTMLElement>(null);

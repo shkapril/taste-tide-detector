@@ -4,5 +4,6 @@
 - [x] Add a restaurant recommendation link below the landing quiz button and verify existing taste results are reused.
 
 - [x] Make restaurant name searches bypass city/type/saved filters, retaining dietary exclusions and warnings; verified on desktop/mobile with passing tests.
-- [ ] Show restaurants 10 per page with previous/next page controls.
-- [ ] Fix quiz buffering: shrink oversized food photos and keep restaurant data out of the quiz screens.
+- [x] Show restaurants 10 per page with previous/next page controls.
+- [x] Fix quiz buffering: shrink oversized food photos and keep restaurant data out of the quiz screens. Old full-size CDN photos (*.png.asset.json and the earlier large *.webp pointers no longer imported) stay until the app is republished, then delete them with lovable-assets delete.
+- [x] Import every London food business meeting the FSA hygiene rule (all 33 boroughs, 29,525 added). Open: waiting on the user's choice for places whose cuisine the name does not reveal (currently business-type estimate).

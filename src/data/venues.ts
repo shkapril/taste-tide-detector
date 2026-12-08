@@ -35,6 +35,7 @@ const taste = (sweet: number, sour: number, rich: number, bitter: number, salty:
 // editorial estimates, not measured scores or restaurant-certified allergen lists.
 import { importedVenues } from './importedVenues';
 import { singaporeVenues } from './singaporeVenues';
+import { londonFsaVenues } from './londonFsaVenues';
 const menuVenues: Venue[] = [
   {
     id: 'plant-itaewon', name: 'PLANT Itaewon', city: 'Seoul', area: 'Itaewon', kind: 'Restaurant',
@@ -83,4 +84,4 @@ const menuVenues: Venue[] = [
   },
 ];
 
-export const venues: Venue[] = [...menuVenues, ...importedVenues, ...singaporeVenues];
+export const venues: Venue[] = [...menuVenues, ...importedVenues, ...londonFsaVenues, ...singaporeVenues];

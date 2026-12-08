@@ -10,10 +10,10 @@ import japanImg from '@/assets/Japan.webp';
 import belgiumImg from '@/assets/Belgium.webp';
 import italyImg from '@/assets/Italy.webp';
 import franceImg from '@/assets/France.webp';
-import mexicoImg from '@/assets/mexico_character.webp.asset.json';
-import spainImg from '@/assets/spain_character.webp.asset.json';
-import indonesiaImg from '@/assets/indonesia_character.png.asset.json';
-import thailandImg from '@/assets/thailand_character.png.asset.json';
+import mexicoImg from '@/assets/mexico_character_800.webp.asset.json';
+import spainImg from '@/assets/spain_character_800.webp.asset.json';
+import indonesiaImg from '@/assets/indonesia_character_800.webp.asset.json';
+import thailandImg from '@/assets/thailand_character_800.webp.asset.json';
 import philippinesImg from '@/assets/philippines_character.webp.asset.json';
 
 export interface TasteCharacter {

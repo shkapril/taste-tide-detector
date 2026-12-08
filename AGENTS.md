@@ -14,3 +14,7 @@
 - Chef loading screens use a mobile dynamic-viewport frame and cover-fit portrait with a small image overscan to prevent floating animation exposing edges; desktop sizing remains independent.
 - Optional Google accounts use AccountProvider without route guards; ProfileAccount saves/loads a whitelisted profile snapshot, confirming overwrites to protect existing device/account results. Never transfer auth tokens or anonymous stats session IDs.
 - Venue-name lookup uses searchPlaces to bypass browsing filters across cities; excluded menus retain null match and dietary warnings, so search never makes them recommendations.
+- London-wide FSA listings live in src/data/londonFsaVenues.ts, regenerated only by scripts/import-london-fsa.py (rows stored as a JSON string, ids fsa-<FHRSID>); hand edits are lost on re-import and stable ids keep saved places and links working.
+- Explore and VenueDetail are lazy routes and nothing outside them may import src/data/venues at runtime, so the large venue catalog never loads on quiz screens.
+- The places list renders one page from paginate() (PLACES_PER_PAGE) with the page in the `page` URL param, reset by any filter or mood change; rendering every match froze the screen.
+- App photos are stored as WebP no larger than 800px (chef loading art 1400px); multi-megabyte originals made quiz cards stall on mobile.
