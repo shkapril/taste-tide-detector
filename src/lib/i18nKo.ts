@@ -1,5 +1,6 @@
 /** Korean UI strings keyed by the English source text. Missing keys fall back to English. */
 export const ko: Record<string, string> = {
+  'My taste profile': '내 입맛 프로필',
   // Landing & setup
   "What's Your": '나의 입맛',
   'Taste Level?': '레벨은?',

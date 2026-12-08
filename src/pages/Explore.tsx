@@ -1,7 +1,7 @@
 import { useT } from '@/lib/i18n';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, Heart, MapPin, Search } from 'lucide-react';
+import { ArrowUpRight, Heart, MapPin, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { venues, tasteKeys, cities, cityFromParam, defaultCity, type City, type TasteKey } from '@/data/venues';
 import { recommend, toggleSaved } from '@/lib/recommendations';
@@ -43,7 +43,9 @@ export default function Explore() {
     <main className="min-h-screen bg-secondary/40">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-16 flex flex-col gap-7">
         <nav className="flex justify-between items-center">
-          <Button variant="ghost" onClick={() => navigate('/results')}><ArrowLeft /> {t("My taste")}</Button>
+          <Button asChild variant="ghost" size="icon" className="h-11 w-11 rounded-full text-2xl" aria-label={t("My taste profile")} title={t("My taste profile")}>
+            <Link to="/results"><span aria-hidden="true">🧬</span></Link>
+          </Button>
           <Button variant="ghost" aria-pressed={savedOnly} onClick={() => setParam('saved', savedOnly ? null : '1')} className={savedOnly ? 'text-primary bg-background' : ''}><Heart className={savedOnly ? 'fill-current' : ''} /> {t("Saved")} · {saved.length}</Button>
         </nav>
         <header>

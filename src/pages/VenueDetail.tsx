@@ -40,7 +40,12 @@ export default function VenueDetail() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-16 flex flex-col gap-6">
         <nav className="flex justify-between items-center">
           <Button asChild variant="ghost"><Link to={`/explore${cityQuery(venue.city)}`}><ArrowLeft /> {t("All places")}</Link></Button>
-          <Button variant="ghost" aria-pressed={isSaved} onClick={save} className="text-primary"><Heart className={isSaved ? 'fill-current' : ''} />{t(isSaved ? 'Saved' : 'Save place')}</Button>
+          <div className="flex items-center gap-1">
+            <Button asChild variant="ghost" size="icon" className="h-11 w-11 rounded-full text-2xl" aria-label={t("My taste profile")} title={t("My taste profile")}>
+              <Link to="/results"><span aria-hidden="true">🧬</span></Link>
+            </Button>
+            <Button variant="ghost" aria-pressed={isSaved} onClick={save} className="text-primary"><Heart className={isSaved ? 'fill-current' : ''} />{t(isSaved ? 'Saved' : 'Save place')}</Button>
+          </div>
         </nav>
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
