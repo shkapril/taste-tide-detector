@@ -13,12 +13,14 @@ import NotFound from "./pages/NotFound";
 import Explore from "./pages/Explore";
 import VenueDetail from "./pages/VenueDetail";
 import { LanguageToggle } from "@/lib/i18n";
+import { AccountProvider } from "@/components/AccountProvider";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <BrowserRouter>
+      <AccountProvider>
       <TooltipProvider>
         <Toaster />
         <Sonner />
@@ -35,6 +37,7 @@ const App = () => (
           <Route path="*" element={<NotFound />} />
         </Routes>
       </TooltipProvider>
+      </AccountProvider>
     </BrowserRouter>
   </QueryClientProvider>
 );

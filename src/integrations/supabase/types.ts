@@ -14,6 +14,31 @@ export type Database = {
   }
   public: {
     Tables: {
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          display_name: string | null
+          id: string
+          taste_data: Json | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          avatar_url?: string | null
+          display_name?: string | null
+          id: string
+          taste_data?: Json | null
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          display_name?: string | null
+          id?: string
+          taste_data?: Json | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       quiz_results: {
         Row: {
           category: string

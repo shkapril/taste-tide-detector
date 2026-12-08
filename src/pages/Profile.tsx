@@ -16,11 +16,13 @@ import { ingredientLabel } from '@/data/foodIngredients';
 import chefImage from '@/assets/chef.png';
 import type { TasteVector7 } from '@/data/foodDataset';
 import type { EatingStyle } from '@/data/allergens';
+import ProfileAccount from '@/components/ProfileAccount';
 
 const Profile = () => {
   const t = useT();
   const [isAnalyzing, setIsAnalyzing] = useState(true);
   const navigate = useNavigate();
+  const [, refreshProfile] = useState(0);
 
   useEffect(() => { window.scrollTo(0, 0); }, []);
   useEffect(() => {
@@ -198,6 +200,7 @@ const Profile = () => {
           </header>
 
           <div className="flex-1 px-6 py-4 space-y-6">
+            <ProfileAccount onRestore={() => refreshProfile(value => value + 1)} />
             <div className="bg-background space-y-6 rounded-2xl">
               {/* Character Card */}
               <motion.div
