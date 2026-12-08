@@ -1,6 +1,6 @@
 import { useT } from '@/lib/i18n';
 import { useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -139,6 +139,11 @@ const Index = () => {
                   {t("Discover Your Taste")}
                   <ArrowRight className="w-4 h-4 ml-3" />
                 </Button>
+                <div className="mt-3">
+                  <Button asChild variant="outline" size="lg" className="h-auto min-h-14 max-w-full px-6 py-3 text-base font-display tracking-wide rounded-full whitespace-normal">
+                    <Link to="/explore">{t('Find Restaurants for My Taste')}</Link>
+                  </Button>
+                </div>
                 <p className="text-xs text-muted-foreground mt-4 tracking-widest uppercase">{t("2 min • 8 questions")}</p>
               </div>
             </div>
