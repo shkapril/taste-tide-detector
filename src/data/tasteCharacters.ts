@@ -1,20 +1,20 @@
 import type { TasteVector7 } from './foodDataset';
-import turkeyCatImg from '@/assets/Turkey_cat.png';
-import vietnamImg from '@/assets/vietnam-water_buffalo_V.png';
-import koreaImg from '@/assets/tiger_korea.png';
-import indiaImg from '@/assets/India-chinchilla.png';
-import greeceImg from '@/assets/greece_character.png';
-import usImg from '@/assets/US_bear2.png';
-import chinaImg from '@/assets/china_panda.png';
-import japanImg from '@/assets/Japan.png';
-import belgiumImg from '@/assets/Belgium.png';
-import italyImg from '@/assets/Italy.png';
-import franceImg from '@/assets/France.png';
+import turkeyCatImg from '@/assets/Turkey_cat.webp';
+import vietnamImg from '@/assets/vietnam-water_buffalo_V.webp';
+import koreaImg from '@/assets/tiger_korea.webp';
+import indiaImg from '@/assets/India-chinchilla.webp';
+import greeceImg from '@/assets/greece_character.webp';
+import usImg from '@/assets/US_bear2.webp';
+import chinaImg from '@/assets/china_panda.webp';
+import japanImg from '@/assets/Japan.webp';
+import belgiumImg from '@/assets/Belgium.webp';
+import italyImg from '@/assets/Italy.webp';
+import franceImg from '@/assets/France.webp';
 import mexicoImg from '@/assets/mexico_character.webp.asset.json';
 import spainImg from '@/assets/spain_character.webp.asset.json';
 import indonesiaImg from '@/assets/indonesia_character.png.asset.json';
 import thailandImg from '@/assets/thailand_character.png.asset.json';
-import philippinesImg from '@/assets/philippines_character.png.asset.json';
+import philippinesImg from '@/assets/philippines_character.webp.asset.json';
 
 export interface TasteCharacter {
   name: string;

@@ -227,4 +227,8 @@ export const ko: Record<string, string> = {
   'Wild Italian mushroom — earthy, nutty': '이탈리아 야생 버섯 — 흙 향과 견과 향',
   "I'm in the mood for ...": '오늘 끌리는 맛은 ...',
   'Reset to my taste profile': '내 입맛 프로필로 되돌리기',
+  'Previous': '이전',
+  'Next': '다음',
+  'Pages': '페이지 이동',
+  'Page {page} of {pages}': '{page} / {pages} 페이지',
 };

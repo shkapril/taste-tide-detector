@@ -7,8 +7,8 @@ import { Button } from '@/components/ui/button';
 import { EatingStyleSelection, IngredientSelection } from '@/components/AllergySelection';
 import { Allergen, EatingStyle } from '@/data/allergens';
 import { defaultAvoidancesForStyle } from '@/data/foodIngredients';
-import redVelvetCakeImg from '@/assets/red_velvet_cake.png.asset.json';
-import basilTomatoSpaghettiImg from '@/assets/basil_tomato_spaghetti.png.asset.json';
+import redVelvetCakeImg from '@/assets/red_velvet_cake.webp.asset.json';
+import basilTomatoSpaghettiImg from '@/assets/basil_tomato_spaghetti.webp.asset.json';
 
 const Index = () => {
   const t = useT();
@@ -99,9 +99,9 @@ const Index = () => {
               {(() => {
                 const imgs = [
                   ['https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&h=400&fit=crop','Donuts'],
-                  ['/images/steak.png','Grilled steak'],
+                  ['/images/steak.webp','Grilled steak'],
                   ['https://images.unsplash.com/photo-1569864358642-9d1684040f43?w=400&h=400&fit=crop','Macarons'],
-                  ['/images/aglio_e_olio.png','Aglio e Olio'],
+                  ['/images/aglio_e_olio.webp','Aglio e Olio'],
                   ['https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=400&fit=crop','Chocolate cake'],
                   ['https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=400&h=400&fit=crop','Chocolate'],
                   [redVelvetCakeImg.url, 'Red velvet cake'],

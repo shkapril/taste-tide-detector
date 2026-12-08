@@ -57,3 +57,11 @@ export function searchPlaces(places: Venue[], ranked: ReturnType<typeof recommen
   }
   return { nameSearch: false, rows: ranked.filter(({ venue, menus }) => venue.city === filters.city && (filters.kind === 'All' || venue.kind === filters.kind) && (!filters.savedOnly || filters.saved.includes(venue.id)) && `${venue.name} ${venue.localName ?? ''} ${venue.cuisine ?? ''} ${venue.area} ${menus.map(m => m.menu.name).join(' ')}`.toLowerCase().includes(q)) };
 }
+
+export const PLACES_PER_PAGE = 10;
+/** Splits a ranked list into pages, clamping an out-of-range or invalid page to the nearest real one. */
+export function paginate<T>(rows: T[], page: number, size = PLACES_PER_PAGE) {
+  const pages = Math.max(1, Math.ceil(rows.length / size));
+  const current = Math.min(pages, Math.max(1, Math.floor(page) || 1));
+  return { page: current, pages, rows: rows.slice((current - 1) * size, current * size) };
+}

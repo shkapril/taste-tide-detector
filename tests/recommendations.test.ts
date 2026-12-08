@@ -1,9 +1,17 @@
 import { describe, test, expect } from 'bun:test';
 import { venues, cityFromParam, cityQuery } from '../src/data/venues';
-import { matchTaste, menuAllowed, recommend, searchPlaces, toggleSaved } from '../src/lib/recommendations';
+import { matchTaste, menuAllowed, paginate, recommend, searchPlaces, toggleSaved } from '../src/lib/recommendations';
 const plant = venues[0].menus[0];
 const latte = venues[1].menus[0];
 describe('real venue recommendations', () => {
+  test('places are shown ten per page and later ones need the next page', () => {
+    const rows = Array.from({ length: 23 }, (_, i) => i);
+    expect(paginate(rows, 1)).toEqual({ page: 1, pages: 3, rows: rows.slice(0, 10) });
+    expect(paginate(rows, 3).rows).toEqual([20, 21, 22]);
+    expect(paginate(rows, 99).page).toBe(3);
+    expect(paginate(rows, NaN).page).toBe(1);
+    expect(paginate([], 2)).toEqual({ page: 1, pages: 1, rows: [] });
+  });
   test('venue name search bypasses city, type and saved filters', () => {
     const ranked = recommend(venues, {}, {}, []);
     const result = searchPlaces(venues, ranked, { city: 'London', kind: 'Café', savedOnly: true, saved: [], query: '  PLANT Itaewon  ' });

@@ -13,7 +13,7 @@ import HexRadarChart from '@/components/HexRadarChart';
 import TasteComparison from '@/components/TasteComparison';
 import { getCharacter } from '@/data/tasteCharacters';
 import { ingredientLabel } from '@/data/foodIngredients';
-import chefImage from '@/assets/chef.png';
+import chefImage from '@/assets/chef.webp';
 import type { TasteVector7 } from '@/data/foodDataset';
 import type { EatingStyle } from '@/data/allergens';
 import ProfileAccount from '@/components/ProfileAccount';

@@ -1,10 +1,10 @@
 import { useT } from '@/lib/i18n';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, Heart, MapPin, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { venues, tasteKeys, cities, cityFromParam, defaultCity, type City, type TasteKey } from '@/data/venues';
-import { recommend, searchPlaces, toggleSaved } from '@/lib/recommendations';
+import { paginate, recommend, searchPlaces, toggleSaved } from '@/lib/recommendations';
 import { readSaved, readTasteProfile, tasteLabel } from '@/lib/tasteProfile';
 import TasteRadar from '@/components/explore/TasteRadar';
 import TasteStrip from '@/components/explore/TasteStrip';
@@ -18,7 +18,7 @@ export default function Explore() {
   const kind = kinds.includes(params.get('type') ?? '') ? params.get('type')! : 'All';
   const query = params.get('q') ?? '';
   const savedOnly = params.get('saved') === '1';
-  const setParam = (key: string, value: string | null) => setParams(prev => { const next = new URLSearchParams(prev); if (value) next.set(key, value); else next.delete(key); return next; }, { replace: true });
+  const setParam = (key: string, value: string | null) => setParams(prev => { const next = new URLSearchParams(prev); if (value) next.set(key, value); else next.delete(key); next.delete('page'); return next; }, { replace: true });
 
   const [saved, setSaved] = useState<string[]>(readSaved);
   const { scores, completed, prefs } = useMemo(readTasteProfile, []);
@@ -29,6 +29,14 @@ export default function Explore() {
   const moodKeys = moodChanged ? [...tasteKeys] : completed;
   const results = useMemo(() => recommend(venues, prefs, mood, moodKeys), [prefs, mood, moodKeys.join()]);
   const { rows: visible, nameSearch } = searchPlaces(venues, results, { city, kind, savedOnly, saved, query });
+  // Only one page of cards is rendered; any filter or mood change returns to page 1.
+  const { rows: shown, page, pages } = paginate(visible, Number(params.get('page')));
+  const listRef = useRef<HTMLElement>(null);
+  const goToPage = (value: number) => {
+    setParams(prev => { const next = new URLSearchParams(prev); if (value > 1) next.set('page', String(value)); else next.delete('page'); return next; });
+    listRef.current?.scrollIntoView({ block: 'start' });
+  };
+  const changeMood = (next: Record<TasteKey, number>) => { setMood(next); if (params.has('page')) setParam('page', null); };
   const topTastes = [...completed].sort((a, b) => (scores[b] ?? 0) - (scores[a] ?? 0)).slice(0, 3);
   const topDishes = results.filter(r => r.venue.city === city && r.match !== null && !r.venue.estimated).slice(0, 4);
 
@@ -85,6 +93,7 @@ export default function Explore() {
               const next = new URLSearchParams(prev);
               if (value === defaultCity) next.delete('city'); else next.set('city', value);
               if (value !== 'Singapore' && next.get('type') === 'Hawker centre') next.delete('type');
+              next.delete('page');
               return next;
             }, { replace: true })} className={`px-4 py-2.5 font-display text-lg border-b-[3px] -mb-px ${city === value ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>
               {value}
@@ -112,18 +121,18 @@ export default function Explore() {
               {tasteKeys.map(k => (
                 <label key={k} className="flex flex-col gap-1">
                   <span className="flex justify-between text-xs"><span>{tasteLabel(k)}</span><span className="tabular-nums text-muted-foreground">{mood[k]}</span></span>
-                  <input type="range" min={0} max={10} step={1} value={mood[k]} aria-label={tasteLabel(k)} onChange={e => setMood(prev => ({ ...prev, [k]: Number(e.target.value) }))} className="accent-primary w-full" />
+                  <input type="range" min={0} max={10} step={1} value={mood[k]} aria-label={tasteLabel(k)} onChange={e => changeMood({ ...mood, [k]: Number(e.target.value) })} className="accent-primary w-full" />
                 </label>
               ))}
-              {moodChanged && <button onClick={() => setMood(profileMood)} className="self-start text-xs font-medium text-primary underline">{t("Reset to my taste profile")}</button>}
+              {moodChanged && <button onClick={() => changeMood(profileMood)} className="self-start text-xs font-medium text-primary underline">{t("Reset to my taste profile")}</button>}
             </div>
             <p className="text-xs text-muted-foreground">{t("Dishes with ingredients you avoid are already hidden.")}</p>
           </aside>
 
-          <section aria-label="Places" className="flex flex-col gap-3">
+          <section ref={listRef} aria-label="Places" className="flex flex-col gap-3 scroll-mt-3">
             {nameSearch && <p className="text-sm text-muted-foreground">{t('Name search shows places across cities, types and saved filters. Dietary restrictions still apply to menu matches.')}</p>}
             <p className="text-sm text-muted-foreground">{visible.length} places · {moodKeys.length ? 'sorted by taste match' : 'curated selection'}</p>
-            {visible.map(({ venue, menu, match, menus }) => {
+            {shown.map(({ venue, menu, match, menus }) => {
               const isSaved = saved.includes(venue.id);
               return (
                 <article key={venue.id} className="bg-card border-2 border-border rounded-xl p-4 grid grid-cols-[56px_1fr] sm:grid-cols-[64px_1fr_auto] gap-4 items-center">
@@ -147,6 +156,13 @@ export default function Explore() {
                 </article>
               );
             })}
+            {pages > 1 && (
+              <nav aria-label={t('Pages')} className="flex items-center justify-between gap-3 pt-2">
+                <Button variant="outline" disabled={page <= 1} onClick={() => goToPage(page - 1)}>{t('Previous')}</Button>
+                <span className="text-sm text-muted-foreground tabular-nums" aria-live="polite">{t('Page {page} of {pages}', { page, pages })}</span>
+                <Button variant="outline" disabled={page >= pages} onClick={() => goToPage(page + 1)}>{t('Next')}</Button>
+              </nav>
+            )}
             {!visible.length && (
               <div className="p-8 text-center border-2 border-dashed border-border rounded-xl bg-card">
                 <h3 className="font-display text-xl">{t("No matching places here yet")}</h3>
