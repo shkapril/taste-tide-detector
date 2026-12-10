@@ -1,5 +1,7 @@
 # Open tasks
 
+- [x] Exclude 95 more London listings inside confirmed delivery-only facilities (Deliveroo Editions, Encore Kitchens, Cloud iX, Deliveroo sites); unconfirmed sites kept.
+
 - [x] Exclude explicitly labelled delivery kitchens from London browsing/search/saved/detail while retaining dine-in multi-brand venues; 40 tests pass and browser checks confirm BDK exclusion, Enso retention and ten-card mobile list.
 
 - [x] Hide repeated estimated-menu matching text on restaurant cards; preserve real menu recommendations, taste bars and dietary safeguards; EN/KO desktop/mobile checks passed.
