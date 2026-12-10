@@ -17,6 +17,7 @@
 - Optional Google accounts use AccountProvider without route guards; ProfileAccount saves/loads a whitelisted profile snapshot, confirming overwrites to protect existing device/account results. Never transfer auth tokens or anonymous stats session IDs.
 - Venue-name lookup uses searchPlaces to bypass browsing filters across cities; excluded menus retain null match and dietary warnings, so search never makes them recommendations.
 - London-wide FSA listings live in src/data/londonFsaVenues.ts, regenerated only by scripts/import-london-fsa.py (rows stored as a JSON string, ids fsa-<FHRSID>); hand edits are lost on re-import and stable ids keep saved places and links working.
+- Exclude explicit delivery-kitchen labels in the London city module via deliveryKitchens.ts so browsing, search, saved results and detail lookup agree after reimports; long multi-brand names alone are not evidence of delivery-only operation.
 - Venue rows load per city through src/data/cityVenues.ts (loadCityVenues, loadAllVenues, loadVenueById) with TanStack Query; never import src/data/cities/* or the generated venue files statically, so visitors download only the cities they open. All cities load only for a typed search. Explore and VenueDetail stay lazy routes.
 - The places list renders one page from paginate() (PLACES_PER_PAGE) with the page in the `page` URL param, reset by any filter or mood change; rendering every match froze the screen.
 - App photos are stored as WebP no larger than 800px (chef loading art 1400px); multi-megabyte originals made quiz cards stall on mobile.
