@@ -1,5 +1,7 @@
 # Open tasks
 
+- [x] Hide repeated estimated-menu matching text on restaurant cards; preserve real menu recommendations, taste bars and dietary safeguards; EN/KO desktop/mobile checks passed.
+
 - [x] Simplify city selection to Seoul/London/Singapore/Shanghai/New York tabs and a More cities dropdown; EN/KO desktop/mobile selection, refresh, keyboard dismissal and no upcoming venue downloads verified; 37 tests pass.
 
 - [x] Add optional Google sign-in and private profile save/restore; guest access and test-account save/load verified. Google's account-selection flow requires the user's own browser check.

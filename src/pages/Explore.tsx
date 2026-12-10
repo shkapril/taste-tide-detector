@@ -197,7 +197,7 @@ export default function Explore() {
                     <p className="text-sm text-muted-foreground flex flex-wrap gap-x-3"><span>{cuisineName(venue.cuisine ?? venue.kind, lang)}</span><span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{areaName(venue.area, lang)}</span>{venue.designation && <span className="text-xs font-medium px-2 rounded-full bg-accent/40 text-foreground">{designationName(venue.designation, lang)}</span>}{menus.length > 1 && <span>{t("{n} menus fit you", { n: menus.length })}</span>}</p>
                     {nameSearch && <p className="text-xs text-muted-foreground">{cityName(venue.city, lang)}</p>}
                     {menu ? <>
-                      <p className="text-xs font-semibold text-primary">{t(venue.estimated ? 'Matched on {menu} · cuisine estimate' : 'Best pick: {menu}', { menu: menuName(menu.name, lang) })}</p>
+                      {!venue.estimated && <p className="text-xs font-semibold text-primary">{t('Best pick: {menu}', { menu: menuName(menu.name, lang) })}</p>}
                       <TasteStrip taste={menu.taste} highlight={topTastes} />
                     </> : <p className="text-xs font-medium text-destructive">{t('No menus fit your dietary preferences. Check ingredients with the venue.')}</p>}
                   </div>
