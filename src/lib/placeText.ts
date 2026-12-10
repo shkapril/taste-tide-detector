@@ -4,7 +4,7 @@ import type { Lang } from '@/lib/i18n';
 // It lives apart from i18nKo.ts so it downloads only with the restaurant screens.
 // Venue names are not translated here: see venueNames.ts.
 
-const cityKo: Record<string, string> = { Seoul: '서울', London: '런던', Singapore: '싱가포르' };
+const cityKo: Record<string, string> = { Seoul: '서울', London: '런던', Singapore: '싱가포르', Tokyo: '도쿄', Bangkok: '방콕', Paris: '파리', Barcelona: '바르셀로나', Rome: '로마' };
 
 const areaKo: Record<string, string> = {
   // Seoul

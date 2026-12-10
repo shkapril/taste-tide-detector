@@ -6,7 +6,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, Heart, MapPin, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useQuery } from '@tanstack/react-query';
-import { tasteKeys, cities, cityFromParam, defaultCity, type City, type TasteKey, type Venue } from '@/data/venues';
+import { tasteKeys, exploreCities, exploreCityFromParam, isAvailableCity, cityFromParam, defaultCity, type City, type TasteKey, type Venue } from '@/data/venues';
 import { loadAllVenues, loadCityVenues } from '@/data/cityVenues';
 import { paginate, recommend, searchPlaces, toggleSaved } from '@/lib/recommendations';
 import { readSaved, readTasteProfile, tasteLabel } from '@/lib/tasteProfile';
@@ -20,6 +20,8 @@ export default function Explore() {
   const lang = useLang();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
+  const selectedCity = exploreCityFromParam(params.get('city'));
+  const comingSoon = !isAvailableCity(selectedCity);
   const city: City = cityFromParam(params.get('city'));
   const kinds = city === 'Singapore' ? ['All', 'Restaurant', 'Café', 'Hawker centre'] : ['All', 'Restaurant', 'Café'];
   const kind = kinds.includes(params.get('type') ?? '') ? params.get('type')! : 'All';
@@ -28,11 +30,11 @@ export default function Explore() {
   const setParam = (key: string, value: string | null) => setParams(prev => { const next = new URLSearchParams(prev); if (value) next.set(key, value); else next.delete(key); next.delete('page'); return next; }, { replace: true });
 
   // Each city's places download only when that city is opened.
-  const cityPlaces = useQuery({ queryKey: ['venues', city], queryFn: () => loadCityVenues(city), staleTime: Infinity });
+  const cityPlaces = useQuery({ queryKey: ['venues', city], queryFn: () => loadCityVenues(city), staleTime: Infinity, enabled: !comingSoon });
   // A name search looks across every city, so the other cities are fetched only once something is typed.
-  const searching = query.trim().length > 0;
+  const searching = !comingSoon && query.trim().length > 0;
   const allPlaces = useQuery({ queryKey: ['venues', 'all'], queryFn: loadAllVenues, staleTime: Infinity, enabled: searching });
-  const places = (searching && allPlaces.data) || cityPlaces.data || NO_PLACES;
+  const places = comingSoon ? NO_PLACES : (searching && allPlaces.data) || cityPlaces.data || NO_PLACES;
   const loading = cityPlaces.isPending;
 
   const [saved, setSaved] = useState<string[]>(readSaved);
@@ -102,21 +104,28 @@ export default function Explore() {
           )}
         </section>
 
-        <div role="tablist" aria-label="City" className="flex gap-1 border-b border-border">
-          {cities.map(value => (
-            <button key={value} role="tab" aria-selected={city === value} onClick={() => setParams(prev => {
+        <div role="tablist" aria-label="City" className="flex flex-wrap gap-1 border-b border-border">
+          {exploreCities.map(value => (
+            <button key={value} role="tab" aria-selected={selectedCity === value} onClick={() => setParams(prev => {
               const next = new URLSearchParams(prev);
               if (value === defaultCity) next.delete('city'); else next.set('city', value);
               if (value !== 'Singapore' && next.get('type') === 'Hawker centre') next.delete('type');
               next.delete('page');
               return next;
-            }, { replace: true })} className={`px-4 py-2.5 font-display text-lg border-b-[3px] -mb-px ${city === value ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>
+             }, { replace: true })} className={`px-4 py-2.5 font-display text-lg border-b-[3px] -mb-px ${selectedCity === value ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>
               {cityName(value, lang)}
+              {!isAvailableCity(value) && <span className="block font-sans text-[10px] leading-tight text-muted-foreground">{t('Coming soon')}</span>}
             </button>
           ))}
         </div>
 
-        <div className="grid md:grid-cols-[240px_1fr] gap-6 items-start">
+        {comingSoon ? (
+          <section role="status" className="bg-card border-2 border-border rounded-xl px-6 py-14 text-center">
+            <p className="text-xs uppercase tracking-widest text-muted-foreground">{cityName(selectedCity, lang)}</p>
+            <h2 className="font-display text-3xl font-bold mt-2">{t('Coming soon')}</h2>
+            <p className="text-sm text-muted-foreground mt-3">{t('Restaurant recommendations for {city} are coming soon.', { city: cityName(selectedCity, lang) })}</p>
+          </section>
+        ) : <div className="grid md:grid-cols-[240px_1fr] gap-6 items-start">
           <aside aria-label="Filters" className="bg-card border-2 border-border rounded-xl p-4 flex flex-col gap-5 md:sticky md:top-3">
             <label className="flex flex-col gap-2">
               <span className="text-sm font-semibold">{t("Search")}</span>
@@ -194,6 +203,7 @@ export default function Explore() {
           </section>
         </div>
 
+        }
         <footer className="text-xs text-muted-foreground space-y-1.5 max-w-[70ch]">
           <p>{t("Matches compare your completed tastes with estimated menu taste profiles, not customer ratings. Places marked “cuisine estimate” have no digitised menu yet, so they are matched on dishes typical of their cuisine.")}</p>
           <p>{t("Ingredient lists are estimates, not certified allergen information. Confirm ingredients and cross-contact with the venue before ordering.")}</p>

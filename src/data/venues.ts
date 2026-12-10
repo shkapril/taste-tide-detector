@@ -2,6 +2,11 @@ export const tasteKeys = ['sweet', 'sour', 'rich', 'bitter', 'salty', 'spicy', '
 export type TasteKey = typeof tasteKeys[number];
 export type City = 'Seoul' | 'London' | 'Singapore';
 export const cities: City[] = ['Seoul', 'London', 'Singapore'];
+export const upcomingCities = ['Tokyo', 'Bangkok', 'Paris', 'Barcelona', 'Rome'] as const;
+export type ExploreCity = City | typeof upcomingCities[number];
+export const exploreCities: ExploreCity[] = [...cities, ...upcomingCities];
+export const isAvailableCity = (city: ExploreCity): city is City => cities.includes(city as City);
+export const exploreCityFromParam = (value: string | null): ExploreCity => exploreCities.includes(value as ExploreCity) ? value as ExploreCity : defaultCity;
 export const defaultCity: City = 'Seoul';
 export const cityFromParam = (value: string | null): City => cities.includes(value as City) ? value as City : defaultCity;
 export const cityQuery = (city: City) => city === defaultCity ? '' : `?city=${city}`;
