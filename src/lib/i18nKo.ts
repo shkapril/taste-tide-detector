@@ -1,6 +1,7 @@
 /** Korean UI strings keyed by the English source text. Missing keys fall back to English. */
 export const ko: Record<string, string> = {
   'Coming soon': '준비 중',
+  'This package includes {cities}': '이 패키지에 포함된 도시: {cities}',
   'Restaurant recommendations for {city} are coming soon.': '{city}의 식당 추천을 준비 중이에요.',
   'Name search shows places across cities, types and saved filters. Dietary restrictions still apply to menu matches.': '이름 검색은 도시·종류·찜 필터와 관계없이 장소를 표시합니다. 메뉴 추천에는 식이 제한이 계속 적용됩니다.',
   'No menus fit your dietary preferences. Check ingredients with the venue.': '식이 선호에 맞는 메뉴가 없어요. 매장에 재료를 확인하세요.',

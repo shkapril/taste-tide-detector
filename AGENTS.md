@@ -10,6 +10,7 @@
 - UI language (EN/KO) uses src/lib/i18n.tsx: wrap English UI text in t()/translate() and add Korean in src/lib/i18nKo.ts keyed by the English text; missing keys fall back to English so new copy never breaks. Country names go through countryName() because some collide with ingredient names.
 
 - Available cities and URL helpers live in src/data/venues.ts; only data-backed cities need a city module and loader. Keep upcoming Explore tabs separate and disable venue queries for them, so Coming soon never downloads venue data.
+- Keep package tabs and bilingual included-city descriptions in src/data/venues.ts alongside upcoming selections; packages stay non-data-backed so opening them never loads venue rows.
 - Singapore venues (src/data/singaporeVenues.ts) come from SFA SAFE grade A/B records and NEA hawker centres (data.gov.sg); like other imports they carry cuisine-level estimated menus only.
 - Chef loading screens use a mobile dynamic-viewport frame and cover-fit portrait with a small image overscan to prevent floating animation exposing edges; desktop sizing remains independent.
 - Optional Google accounts use AccountProvider without route guards; ProfileAccount saves/loads a whitelisted profile snapshot, confirming overwrites to protect existing device/account results. Never transfer auth tokens or anonymous stats session IDs.

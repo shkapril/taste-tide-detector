@@ -2,9 +2,19 @@ export const tasteKeys = ['sweet', 'sour', 'rich', 'bitter', 'salty', 'spicy', '
 export type TasteKey = typeof tasteKeys[number];
 export type City = 'Seoul' | 'London' | 'Singapore';
 export const cities: City[] = ['Seoul', 'London', 'Singapore'];
-export const upcomingCities = ['Tokyo', 'Bangkok', 'Paris', 'Barcelona', 'Rome'] as const;
-export type ExploreCity = City | typeof upcomingCities[number];
-export const exploreCities: ExploreCity[] = [...cities, ...upcomingCities];
+export const upcomingCities = ['New York', 'Dubai', 'Tokyo', 'Bangkok', 'Paris', 'Barcelona', 'Rome'] as const;
+export const cityPackages = {
+  'Mega City': {
+    en: 'Taipei, Osaka, Bali, Madrid, Lisbon, Istanbul, Los Angeles, Mexico City, Cancun',
+    ko: '타이베이, 오사카, 발리, 마드리드, 리스본, 이스탄불, 로스앤젤레스, 멕시코시티, 칸쿤',
+  },
+  'Gourmet City': {
+    en: 'San Sebastián, Bologna, Naples, Florence, Lyon, Bordeaux, Copenhagen, Porto, Lima, New Orleans, Kyoto, Osaka, Hanoi, Chiang Mai, Taipei, Hong Kong',
+    ko: '산세바스티안, 볼로냐, 나폴리, 피렌체, 리옹, 보르도, 코펜하겐, 포르투, 리마, 뉴올리언스, 교토, 오사카, 하노이, 치앙마이, 타이베이, 홍콩',
+  },
+} as const;
+export type ExploreCity = City | typeof upcomingCities[number] | keyof typeof cityPackages;
+export const exploreCities: ExploreCity[] = [...cities, ...upcomingCities, 'Mega City', 'Gourmet City'];
 export const isAvailableCity = (city: ExploreCity): city is City => cities.includes(city as City);
 export const exploreCityFromParam = (value: string | null): ExploreCity => exploreCities.includes(value as ExploreCity) ? value as ExploreCity : defaultCity;
 export const defaultCity: City = 'Seoul';

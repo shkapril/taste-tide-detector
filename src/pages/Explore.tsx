@@ -6,7 +6,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, Heart, MapPin, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useQuery } from '@tanstack/react-query';
-import { tasteKeys, exploreCities, exploreCityFromParam, isAvailableCity, cityFromParam, defaultCity, type City, type TasteKey, type Venue } from '@/data/venues';
+import { tasteKeys, cityPackages, exploreCities, exploreCityFromParam, isAvailableCity, cityFromParam, defaultCity, type City, type TasteKey, type Venue } from '@/data/venues';
 import { loadAllVenues, loadCityVenues } from '@/data/cityVenues';
 import { paginate, recommend, searchPlaces, toggleSaved } from '@/lib/recommendations';
 import { readSaved, readTasteProfile, tasteLabel } from '@/lib/tasteProfile';
@@ -22,6 +22,7 @@ export default function Explore() {
   const [params, setParams] = useSearchParams();
   const selectedCity = exploreCityFromParam(params.get('city'));
   const comingSoon = !isAvailableCity(selectedCity);
+  const selectedPackage = selectedCity === 'Mega City' || selectedCity === 'Gourmet City' ? cityPackages[selectedCity] : null;
   const city: City = cityFromParam(params.get('city'));
   const kinds = city === 'Singapore' ? ['All', 'Restaurant', 'Café', 'Hawker centre'] : ['All', 'Restaurant', 'Café'];
   const kind = kinds.includes(params.get('type') ?? '') ? params.get('type')! : 'All';
@@ -123,7 +124,7 @@ export default function Explore() {
           <section role="status" className="bg-card border-2 border-border rounded-xl px-6 py-14 text-center">
             <p className="text-xs uppercase tracking-widest text-muted-foreground">{cityName(selectedCity, lang)}</p>
             <h2 className="font-display text-3xl font-bold mt-2">{t('Coming soon')}</h2>
-            <p className="text-sm text-muted-foreground mt-3">{t('Restaurant recommendations for {city} are coming soon.', { city: cityName(selectedCity, lang) })}</p>
+            <p className="text-sm text-muted-foreground mt-3 max-w-2xl mx-auto leading-relaxed">{selectedPackage ? t('This package includes {cities}', { cities: selectedPackage[lang] }) : t('Restaurant recommendations for {city} are coming soon.', { city: cityName(selectedCity, lang) })}</p>
           </section>
         ) : <div className="grid md:grid-cols-[240px_1fr] gap-6 items-start">
           <aside aria-label="Filters" className="bg-card border-2 border-border rounded-xl p-4 flex flex-col gap-5 md:sticky md:top-3">

@@ -13,3 +13,5 @@
 - [x] Korean screens show city, area, category, menu names, badges and ingredients in Korean on the places list and detail; verified on desktop and mobile.
 
 - [x] Add five Coming soon city tabs without venue data; exclude Taipei. Verified EN/KO on desktop/mobile, refresh, no venue downloads and existing Seoul list.
+
+- [x] Add New York/Dubai Coming soon tabs and Mega City/Gourmet City package descriptions after Rome; EN/KO desktop/mobile, refresh, no venue loading and existing Seoul list verified; 37 tests pass.
