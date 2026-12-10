@@ -11,6 +11,7 @@
 
 - Available cities and URL helpers live in src/data/venues.ts; only data-backed cities need a city module and loader. Keep upcoming Explore tabs separate and disable venue queries for them, so Coming soon never downloads venue data.
 - Keep package tabs and bilingual included-city descriptions in src/data/venues.ts alongside upcoming selections; packages stay non-data-backed so opening them never loads venue rows.
+- Keep primary and additional Explore selections in src/data/venues.ts; render additional selections in one dropdown and reuse the URL city handler so pagination and venue-type resets stay consistent.
 - Singapore venues (src/data/singaporeVenues.ts) come from SFA SAFE grade A/B records and NEA hawker centres (data.gov.sg); like other imports they carry cuisine-level estimated menus only.
 - Chef loading screens use a mobile dynamic-viewport frame and cover-fit portrait with a small image overscan to prevent floating animation exposing edges; desktop sizing remains independent.
 - Optional Google accounts use AccountProvider without route guards; ProfileAccount saves/loads a whitelisted profile snapshot, confirming overwrites to protect existing device/account results. Never transfer auth tokens or anonymous stats session IDs.

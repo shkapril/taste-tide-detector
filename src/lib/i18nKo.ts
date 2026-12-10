@@ -1,5 +1,6 @@
 /** Korean UI strings keyed by the English source text. Missing keys fall back to English. */
 export const ko: Record<string, string> = {
+  'More cities': '도시 더보기',
   'Coming soon': '준비 중',
   'This package includes {cities}': '이 패키지에 포함된 도시: {cities}',
   'Restaurant recommendations for {city} are coming soon.': '{city}의 식당 추천을 준비 중이에요.',

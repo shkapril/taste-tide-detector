@@ -3,10 +3,11 @@ import { venueDisplayName } from '@/lib/venueNames';
 import { areaName, cityName, cuisineName, designationName, koreanSearchText, menuName } from '@/lib/placeText';
 import { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowUpRight, Heart, MapPin, Search } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Heart, MapPin, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem } from '@/components/ui/dropdown-menu';
 import { useQuery } from '@tanstack/react-query';
-import { tasteKeys, cityPackages, exploreCities, exploreCityFromParam, isAvailableCity, cityFromParam, defaultCity, type City, type TasteKey, type Venue } from '@/data/venues';
+import { tasteKeys, cityPackages, primaryExploreCities, additionalExploreCities, exploreCityFromParam, isAvailableCity, cityFromParam, defaultCity, type ExploreCity, type City, type TasteKey, type Venue } from '@/data/venues';
 import { loadAllVenues, loadCityVenues } from '@/data/cityVenues';
 import { paginate, recommend, searchPlaces, toggleSaved } from '@/lib/recommendations';
 import { readSaved, readTasteProfile, tasteLabel } from '@/lib/tasteProfile';
@@ -22,6 +23,14 @@ export default function Explore() {
   const [params, setParams] = useSearchParams();
   const selectedCity = exploreCityFromParam(params.get('city'));
   const comingSoon = !isAvailableCity(selectedCity);
+  const additionalSelected = additionalExploreCities.includes(selectedCity);
+  const selectCity = (value: ExploreCity) => setParams(prev => {
+    const next = new URLSearchParams(prev);
+    if (value === defaultCity) next.delete('city'); else next.set('city', value);
+    if (value !== 'Singapore' && next.get('type') === 'Hawker centre') next.delete('type');
+    next.delete('page');
+    return next;
+  }, { replace: true });
   const selectedPackage = selectedCity === 'Mega City' || selectedCity === 'Gourmet City' ? cityPackages[selectedCity] : null;
   const city: City = cityFromParam(params.get('city'));
   const kinds = city === 'Singapore' ? ['All', 'Restaurant', 'Café', 'Hawker centre'] : ['All', 'Restaurant', 'Café'];
@@ -105,19 +114,31 @@ export default function Explore() {
           )}
         </section>
 
-        <div role="tablist" aria-label="City" className="flex flex-wrap gap-1 border-b border-border">
-          {exploreCities.map(value => (
-            <button key={value} role="tab" aria-selected={selectedCity === value} onClick={() => setParams(prev => {
-              const next = new URLSearchParams(prev);
-              if (value === defaultCity) next.delete('city'); else next.set('city', value);
-              if (value !== 'Singapore' && next.get('type') === 'Hawker centre') next.delete('type');
-              next.delete('page');
-              return next;
-             }, { replace: true })} className={`px-4 py-2.5 font-display text-lg border-b-[3px] -mb-px ${selectedCity === value ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>
+        <div className="flex flex-wrap items-end gap-x-2 border-b border-border">
+          <div role="tablist" aria-label="City" className="flex flex-wrap gap-0.5">
+          {primaryExploreCities.map(value => (
+            <button key={value} role="tab" aria-selected={selectedCity === value} onClick={() => selectCity(value)} className={`px-2.5 sm:px-4 py-2.5 font-display text-base sm:text-lg border-b-[3px] -mb-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${selectedCity === value ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>
               {cityName(value, lang)}
               {!isAvailableCity(value) && <span className="block font-sans text-[10px] leading-tight text-muted-foreground">{t('Coming soon')}</span>}
             </button>
           ))}
+          </div>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button aria-label={t('More cities')} className={`flex items-center gap-1.5 px-2.5 py-3 text-sm border-b-[3px] -mb-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${additionalSelected ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>
+                {additionalSelected ? cityName(selectedCity, lang) : t('More cities')}<ChevronDown className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" sideOffset={8} className="w-56 max-h-[min(360px,var(--radix-dropdown-menu-content-available-height))] overflow-y-auto rounded-xl p-1.5">
+              <DropdownMenuRadioGroup value={selectedCity} onValueChange={value => selectCity(value as ExploreCity)}>
+                {additionalExploreCities.map(value => (
+                  <DropdownMenuRadioItem key={value} value={value} className="py-3 cursor-pointer">
+                    <span className="flex w-full items-center justify-between gap-3"><span>{cityName(value, lang)}</span><span className="text-[10px] text-muted-foreground">{t('Coming soon')}</span></span>
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
 
         {comingSoon ? (

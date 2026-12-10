@@ -3,7 +3,7 @@ import { cities, exploreCities, exploreCityFromParam, isAvailableCity, upcomingC
 
 describe('Coming soon city selection', () => {
   test('upcoming cities are selectable but never data-backed', () => {
-    expect(upcomingCities).toEqual(['New York', 'Dubai', 'Tokyo', 'Bangkok', 'Paris', 'Barcelona', 'Rome']);
+    expect(upcomingCities).toEqual(['Shanghai', 'New York', 'Dubai', 'Tokyo', 'Bangkok', 'Paris', 'Barcelona', 'Rome']);
     for (const city of upcomingCities) {
       expect(exploreCities.includes(city)).toBe(true);
       expect(exploreCityFromParam(city)).toBe(city);
