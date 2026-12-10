@@ -1,4 +1,5 @@
-import { useT } from '@/lib/i18n';
+import { useLang, useT } from '@/lib/i18n';
+import { venueDisplayName } from '@/lib/venueNames';
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Heart, MapPin } from 'lucide-react';
@@ -10,6 +11,7 @@ import TasteRadar from '@/components/explore/TasteRadar';
 
 export default function VenueDetail() {
   const t = useT();
+  const lang = useLang();
   const { venueId } = useParams();
   const venue = venues.find(v => v.id === venueId);
   const { scores, completed, prefs } = useMemo(readTasteProfile, []);
@@ -28,7 +30,7 @@ export default function VenueDetail() {
     .sort((a, b) => Number(b.allowed) - Number(a.allowed) || (b.match ?? 0) - (a.match ?? 0));
   const best = menus.find(m => m.allowed);
   const isSaved = saved.includes(venue.id);
-  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${venue.name} ${venue.address}`)}`;
+  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${venue.localName || venue.name} ${venue.address}`)}`;
   function save() {
     const next = toggleSaved(saved, venue!.id);
     setSaved(next);
@@ -50,8 +52,8 @@ export default function VenueDetail() {
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{venue.cuisine ?? venue.kind} · {venue.area}, {venue.city}{venue.designation ? ` · ${venue.designation}` : ''}</p>
-            <h1 className="font-display text-4xl sm:text-5xl font-bold mt-1">{venue.name}</h1>
-            {venue.localName && <p className="text-muted-foreground mt-1">{venue.localName}</p>}
+            <h1 className="font-display text-4xl sm:text-5xl font-bold mt-1">{venueDisplayName(venue, lang)}</h1>
+            {lang === 'ko' && venue.localName && <p className="text-muted-foreground mt-1">{venue.name}</p>}
             <p className="flex items-center gap-1.5 text-sm text-muted-foreground mt-2"><MapPin className="w-4 h-4" />{venue.address}</p>
           </div>
           {best?.match != null && <div className="text-right"><span className="font-display text-5xl font-bold text-primary tabular-nums">{best.match}%</span><p className="text-xs tracking-widest text-muted-foreground">{t("BEST MATCH")}</p></div>}

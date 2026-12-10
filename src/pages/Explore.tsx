@@ -1,4 +1,5 @@
-import { useT } from '@/lib/i18n';
+import { useLang, useT } from '@/lib/i18n';
+import { venueDisplayName } from '@/lib/venueNames';
 import { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, Heart, MapPin, Search } from 'lucide-react';
@@ -11,6 +12,7 @@ import TasteStrip from '@/components/explore/TasteStrip';
 
 export default function Explore() {
   const t = useT();
+  const lang = useLang();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const city: City = cityFromParam(params.get('city'));
@@ -79,7 +81,7 @@ export default function Explore() {
                 {topDishes.map(({ venue, menu, match }) => (
                   <Link key={venue.id} to={`/explore/${venue.id}`} className="snap-start bg-card border border-border rounded-lg p-3 flex flex-col gap-1 hover:border-primary transition-colors">
                     <div className="flex justify-between items-baseline gap-2"><b className="font-display font-medium">{menu.name}</b><span className="text-sm font-bold text-primary tabular-nums">{match}%</span></div>
-                    <span className="text-xs text-muted-foreground">{venue.name} · {venue.area}</span>
+                    <span className="text-xs text-muted-foreground">{venueDisplayName(venue, lang)} · {venue.area}</span>
                   </Link>
                 ))}
               </div>
@@ -141,7 +143,7 @@ export default function Explore() {
                     <span className="text-[10px] tracking-widest text-muted-foreground">{t("MATCH")}</span>
                   </div>
                   <div className="min-w-0 flex flex-col gap-1">
-                    <h3 className="text-lg font-medium"><Link to={`/explore/${venue.id}`} className="hover:text-primary">{venue.name}</Link></h3>
+                    <h3 className="text-lg font-medium"><Link to={`/explore/${venue.id}`} className="hover:text-primary">{venueDisplayName(venue, lang)}</Link></h3>
                     <p className="text-sm text-muted-foreground flex flex-wrap gap-x-3"><span>{venue.cuisine ?? venue.kind}</span><span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{venue.area}</span>{venue.designation && <span className="text-xs font-medium px-2 rounded-full bg-accent/40 text-foreground">{venue.designation}</span>}{menus.length > 1 && <span>{t("{n} menus fit you", { n: menus.length })}</span>}</p>
                     {nameSearch && <p className="text-xs text-muted-foreground">{venue.city}</p>}
                     {menu ? <>
@@ -150,7 +152,7 @@ export default function Explore() {
                     </> : <p className="text-xs font-medium text-destructive">{t('No menus fit your dietary preferences. Check ingredients with the venue.')}</p>}
                   </div>
                   <div className="col-span-2 sm:col-span-1 flex gap-2 sm:justify-end">
-                    <Button size="icon" variant="ghost" aria-label={`${isSaved ? 'Unsave' : 'Save'} ${venue.name}`} aria-pressed={isSaved} onClick={() => save(venue.id)} className="text-primary"><Heart className={isSaved ? 'fill-current' : ''} /></Button>
+                    <Button size="icon" variant="ghost" aria-label={`${isSaved ? 'Unsave' : 'Save'} ${venueDisplayName(venue, lang)}`} aria-pressed={isSaved} onClick={() => save(venue.id)} className="text-primary"><Heart className={isSaved ? 'fill-current' : ''} /></Button>
                     <Button asChild variant="outline"><Link to={`/explore/${venue.id}`}>{t("Details")}</Link></Button>
                   </div>
                 </article>

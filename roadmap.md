@@ -6,4 +6,6 @@
 - [x] Make restaurant name searches bypass city/type/saved filters, retaining dietary exclusions and warnings; verified on desktop/mobile with passing tests.
 - [x] Show restaurants 10 per page with previous/next page controls.
 - [x] Fix quiz buffering: shrink oversized food photos and keep restaurant data out of the quiz screens. Old full-size CDN photos (*.png.asset.json and the earlier large *.webp pointers no longer imported) stay until the app is republished, then delete them with lovable-assets delete.
-- [x] Import every London food business meeting the FSA hygiene rule (all 33 boroughs, 29,525 added). Open: waiting on the user's choice for places whose cuisine the name does not reveal (currently business-type estimate).
+- [x] Import every London food business meeting the FSA hygiene rule (all 33 boroughs, 29,525 added). Confirmed: include unknown cuisines using business-type estimates.
+
+- [x] Romanize 11 Hangul-only venue names for English; Korean names, bilingual search and map lookup verified in list/detail; 30 tests pass.

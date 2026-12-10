@@ -18,3 +18,5 @@
 - Explore and VenueDetail are lazy routes and nothing outside them may import src/data/venues at runtime, so the large venue catalog never loads on quiz screens.
 - The places list renders one page from paginate() (PLACES_PER_PAGE) with the page in the `page` URL param, reset by any filter or mood change; rendering every match froze the screen.
 - App photos are stored as WebP no larger than 800px (chef loading art 1400px); multi-megabyte originals made quiz cards stall on mobile.
+
+- Store Revised Romanization of Hangul-only venue names in name and original Hangul in localName; venueDisplayName selects the UI language, while search indexes both and maps retain the source name for accurate lookup. Preserve existing Latin brand names and venue IDs.
