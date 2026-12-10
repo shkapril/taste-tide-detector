@@ -9,13 +9,13 @@
 - Imported venues (src/data/importedVenues.ts, generated from the cultural-cravings project) carry real names/addresses/sources but only one cuisine-level estimated menu flagged `estimated`; UI must label these as cuisine estimates and keep them out of "dishes matched to you", so typical-cuisine guesses are never shown as a venue's real menu.
 - UI language (EN/KO) uses src/lib/i18n.tsx: wrap English UI text in t()/translate() and add Korean in src/lib/i18nKo.ts keyed by the English text; missing keys fall back to English so new copy never breaks. Country names go through countryName() because some collide with ingredient names.
 
-- Supported cities, the default city and city URL helpers live in src/data/venues.ts (cities, cityFromParam, cityQuery); Explore, VenueDetail and tests read them so a new city is added in one place.
+- Supported cities, the default city and city URL helpers live in src/data/venues.ts (cities, cityFromParam, cityQuery); a new city also needs a module in src/data/cities and a loader entry in src/data/cityVenues.ts.
 - Singapore venues (src/data/singaporeVenues.ts) come from SFA SAFE grade A/B records and NEA hawker centres (data.gov.sg); like other imports they carry cuisine-level estimated menus only.
 - Chef loading screens use a mobile dynamic-viewport frame and cover-fit portrait with a small image overscan to prevent floating animation exposing edges; desktop sizing remains independent.
 - Optional Google accounts use AccountProvider without route guards; ProfileAccount saves/loads a whitelisted profile snapshot, confirming overwrites to protect existing device/account results. Never transfer auth tokens or anonymous stats session IDs.
 - Venue-name lookup uses searchPlaces to bypass browsing filters across cities; excluded menus retain null match and dietary warnings, so search never makes them recommendations.
 - London-wide FSA listings live in src/data/londonFsaVenues.ts, regenerated only by scripts/import-london-fsa.py (rows stored as a JSON string, ids fsa-<FHRSID>); hand edits are lost on re-import and stable ids keep saved places and links working.
-- Explore and VenueDetail are lazy routes and nothing outside them may import src/data/venues at runtime, so the large venue catalog never loads on quiz screens.
+- Venue rows load per city through src/data/cityVenues.ts (loadCityVenues, loadAllVenues, loadVenueById) with TanStack Query; never import src/data/cities/* or the generated venue files statically, so visitors download only the cities they open. All cities load only for a typed search. Explore and VenueDetail stay lazy routes.
 - The places list renders one page from paginate() (PLACES_PER_PAGE) with the page in the `page` URL param, reset by any filter or mood change; rendering every match froze the screen.
 - App photos are stored as WebP no larger than 800px (chef loading art 1400px); multi-megabyte originals made quiz cards stall on mobile.
 

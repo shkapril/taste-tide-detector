@@ -4,7 +4,9 @@ import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Heart, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { venues, tasteKeys, cityQuery } from '@/data/venues';
+import { useQuery } from '@tanstack/react-query';
+import { tasteKeys, cityQuery } from '@/data/venues';
+import { loadVenueById } from '@/data/cityVenues';
 import { matchTaste, menuAllowed, toggleSaved } from '@/lib/recommendations';
 import { readSaved, readTasteProfile, tasteLabel } from '@/lib/tasteProfile';
 import TasteRadar from '@/components/explore/TasteRadar';
@@ -13,10 +15,22 @@ export default function VenueDetail() {
   const t = useT();
   const lang = useLang();
   const { venueId } = useParams();
-  const venue = venues.find(v => v.id === venueId);
+  const lookup = useQuery({ queryKey: ['venue', venueId], queryFn: () => loadVenueById(venueId!), staleTime: Infinity, enabled: !!venueId });
+  const venue = lookup.data;
   const { scores, completed, prefs } = useMemo(readTasteProfile, []);
   const [saved, setSaved] = useState<string[]>(readSaved);
 
+  if (venueId && lookup.isPending) {
+    return <main className="min-h-screen flex items-center justify-center p-6"><p role="status" className="text-muted-foreground">{t('Loading place…')}</p></main>;
+  }
+  if (lookup.isError) {
+    return (
+      <main role="alert" className="min-h-screen flex flex-col items-center justify-center gap-3 p-6 text-center">
+        <p>{t("Couldn't load places. Check your connection and try again.")}</p>
+        <Button variant="link" onClick={() => lookup.refetch()}>{t('Try again')}</Button>
+      </main>
+    );
+  }
   if (!venue) {
     return (
       <main className="min-h-screen flex flex-col items-center justify-center gap-3 p-6 text-center">

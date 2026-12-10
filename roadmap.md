@@ -9,3 +9,4 @@
 - [x] Import every London food business meeting the FSA hygiene rule (all 33 boroughs, 29,525 added). Confirmed: include unknown cuisines using business-type estimates.
 
 - [x] Romanize 11 Hangul-only venue names for English; Korean names, bilingual search and map lookup verified in list/detail; 30 tests pass.
+- [x] Load restaurant data one city at a time (other cities only on opening them or typing a search); list, search and detail links verified.

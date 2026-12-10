@@ -33,10 +33,8 @@ export interface Venue {
 const taste = (sweet: number, sour: number, rich: number, bitter: number, salty: number, spicy: number, umami: number) => ({ sweet, sour, rich, bitter, salty, spicy, umami });
 // Venue/menu names come from the linked sources. Taste and ingredient profiles are
 // editorial estimates, not measured scores or restaurant-certified allergen lists.
-import { importedVenues } from './importedVenues';
-import { singaporeVenues } from './singaporeVenues';
-import { londonFsaVenues } from './londonFsaVenues';
-const menuVenues: Venue[] = [
+// Only these hand-checked menus live here; each city's full list is a separate module under ./cities, loaded on demand by ./cityVenues.
+export const menuVenues: Venue[] = [
   {
     id: 'plant-itaewon', name: 'PLANT Itaewon', city: 'Seoul', area: 'Itaewon', kind: 'Restaurant',
     address: '117 Bogwang-ro, 2F, Yongsan-gu, Seoul', source: 'https://plantcafeseoul.com/plant-itaewon-menu/', checkedAt: '2026-12-02',
@@ -83,5 +81,3 @@ const menuVenues: Venue[] = [
     ],
   },
 ];
-
-export const venues: Venue[] = [...menuVenues, ...importedVenues, ...londonFsaVenues, ...singaporeVenues];

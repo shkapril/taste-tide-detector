@@ -1,5 +1,6 @@
 import { describe, test, expect } from 'bun:test';
-import { venues } from '../src/data/venues';
+import { loadAllVenues } from '../src/data/cityVenues';
+const venues = await loadAllVenues();
 import { venueDisplayName } from '../src/lib/venueNames';
 import { recommend, searchPlaces } from '../src/lib/recommendations';
 

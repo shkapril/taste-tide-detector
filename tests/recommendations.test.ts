@@ -1,9 +1,23 @@
 import { describe, test, expect } from 'bun:test';
-import { venues, cityFromParam, cityQuery } from '../src/data/venues';
+import { menuVenues, cities, cityFromParam, cityQuery } from '../src/data/venues';
+import { loadAllVenues, loadCityVenues, loadVenueById } from '../src/data/cityVenues';
+const venues = await loadAllVenues();
 import { matchTaste, menuAllowed, paginate, recommend, searchPlaces, toggleSaved } from '../src/lib/recommendations';
-const plant = venues[0].menus[0];
-const latte = venues[1].menus[0];
+const plant = menuVenues[0].menus[0];
+const latte = menuVenues[1].menus[0];
 describe('real venue recommendations', () => {
+  test('each city loads only its own places and a venue is found from its id alone', async () => {
+    for (const city of cities) {
+      const list = await loadCityVenues(city);
+      expect(list.length).toBeGreaterThan(100);
+      expect(list.every(v => v.city === city)).toBe(true);
+    }
+    expect(menuVenues.every(v => venues.some(x => x.id === v.id))).toBe(true);
+    for (const v of [venues.find(x => x.id === 'mildreds-soho')!, venues.find(x => x.id.startsWith('fsa-'))!, venues.find(x => x.id.startsWith('sg-'))!, venues.find(x => x.id.startsWith('sel-'))!]) {
+      expect(await loadVenueById(v.id)).toBe(v);
+    }
+    expect(await loadVenueById('no-such-place')).toBeNull();
+  });
   test('London covers all 33 boroughs with FSA hygiene 3+ listings only and unique ids', () => {
     const london = venues.filter(v => v.city === 'London');
     const fsa = london.filter(v => v.id.startsWith('fsa-'));
@@ -73,7 +87,7 @@ describe('real venue recommendations', () => {
   test('vegetarian and pescatarian permit plant meals, exclude meat', () => {
     for (const eatingStyle of ['vegetarian', 'pescatarian']) {
       expect(menuAllowed(plant, { eatingStyle })).toBe(true);
-      expect(menuAllowed(venues[3].menus[0], { eatingStyle })).toBe(false);
+      expect(menuAllowed(menuVenues[3].menus[0], { eatingStyle })).toBe(false);
     }
   });
   test('fish allergy hides seafood cuisine estimates', () => {

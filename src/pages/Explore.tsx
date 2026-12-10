@@ -4,11 +4,15 @@ import { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, Heart, MapPin, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { venues, tasteKeys, cities, cityFromParam, defaultCity, type City, type TasteKey } from '@/data/venues';
+import { useQuery } from '@tanstack/react-query';
+import { tasteKeys, cities, cityFromParam, defaultCity, type City, type TasteKey, type Venue } from '@/data/venues';
+import { loadAllVenues, loadCityVenues } from '@/data/cityVenues';
 import { paginate, recommend, searchPlaces, toggleSaved } from '@/lib/recommendations';
 import { readSaved, readTasteProfile, tasteLabel } from '@/lib/tasteProfile';
 import TasteRadar from '@/components/explore/TasteRadar';
 import TasteStrip from '@/components/explore/TasteStrip';
+
+const NO_PLACES: Venue[] = [];
 
 export default function Explore() {
   const t = useT();
@@ -22,6 +26,14 @@ export default function Explore() {
   const savedOnly = params.get('saved') === '1';
   const setParam = (key: string, value: string | null) => setParams(prev => { const next = new URLSearchParams(prev); if (value) next.set(key, value); else next.delete(key); next.delete('page'); return next; }, { replace: true });
 
+  // Each city's places download only when that city is opened.
+  const cityPlaces = useQuery({ queryKey: ['venues', city], queryFn: () => loadCityVenues(city), staleTime: Infinity });
+  // A name search looks across every city, so the other cities are fetched only once something is typed.
+  const searching = query.trim().length > 0;
+  const allPlaces = useQuery({ queryKey: ['venues', 'all'], queryFn: loadAllVenues, staleTime: Infinity, enabled: searching });
+  const places = (searching && allPlaces.data) || cityPlaces.data || NO_PLACES;
+  const loading = cityPlaces.isPending;
+
   const [saved, setSaved] = useState<string[]>(readSaved);
   const { scores, completed, prefs } = useMemo(readTasteProfile, []);
   const profileMood = useMemo(() => Object.fromEntries(tasteKeys.map(k => [k, Math.round(Math.min(10, Math.max(0, scores[k] ?? 5)))])) as Record<TasteKey, number>, [scores]);
@@ -29,8 +41,8 @@ export default function Explore() {
   const moodChanged = tasteKeys.some(k => mood[k] !== profileMood[k]);
   // Mood sliders start at the user's quiz result; untouched sliders on an incomplete profile only rank, never hide.
   const moodKeys = moodChanged ? [...tasteKeys] : completed;
-  const results = useMemo(() => recommend(venues, prefs, mood, moodKeys), [prefs, mood, moodKeys.join()]);
-  const { rows: visible, nameSearch } = useMemo(() => searchPlaces(venues, results, { city, kind, savedOnly, saved, query }), [results, city, kind, savedOnly, saved, query]);
+  const results = useMemo(() => recommend(places, prefs, mood, moodKeys), [places, prefs, mood, moodKeys.join()]);
+  const { rows: visible, nameSearch } = useMemo(() => searchPlaces(places, results, { city, kind, savedOnly, saved, query }), [places, results, city, kind, savedOnly, saved, query]);
   // Only one page of cards is rendered; any filter or mood change returns to page 1.
   const { rows: shown, page, pages } = paginate(visible, Number(params.get('page')));
   const listRef = useRef<HTMLElement>(null);
@@ -133,7 +145,13 @@ export default function Explore() {
 
           <section ref={listRef} aria-label="Places" className="flex flex-col gap-3 scroll-mt-3">
             {nameSearch && <p className="text-sm text-muted-foreground">{t('Name search shows places across cities, types and saved filters. Dietary restrictions still apply to menu matches.')}</p>}
-            <p className="text-sm text-muted-foreground">{visible.length} places · {moodKeys.length ? 'sorted by taste match' : 'curated selection'}</p>
+            {loading ? <p role="status" className="text-sm text-muted-foreground">{t('Loading places…')}</p>
+              : cityPlaces.isError ? (
+                <div role="alert" className="p-8 text-center border-2 border-dashed border-border rounded-xl bg-card">
+                  <p className="text-sm">{t("Couldn't load places. Check your connection and try again.")}</p>
+                  <Button variant="link" onClick={() => cityPlaces.refetch()}>{t('Try again')}</Button>
+                </div>
+              ) : <p className="text-sm text-muted-foreground">{visible.length} places · {moodKeys.length ? 'sorted by taste match' : 'curated selection'}</p>}
             {shown.map(({ venue, menu, match, menus }) => {
               const isSaved = saved.includes(venue.id);
               return (
@@ -165,7 +183,7 @@ export default function Explore() {
                 <Button variant="outline" disabled={page >= pages} onClick={() => goToPage(page + 1)}>{t('Next')}</Button>
               </nav>
             )}
-            {!visible.length && (
+            {!visible.length && !loading && !cityPlaces.isError && (
               <div className="p-8 text-center border-2 border-dashed border-border rounded-xl bg-card">
                 <h3 className="font-display text-xl">{t("No matching places here yet")}</h3>
                 <p className="text-muted-foreground text-sm mt-2">{t(savedOnly ? 'No saved places match these filters.' : 'Try another city or fewer filters.')}</p>
