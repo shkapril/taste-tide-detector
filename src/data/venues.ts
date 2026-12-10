@@ -15,7 +15,7 @@ export const cityPackages = {
 } as const;
 export type ExploreCity = City | typeof upcomingCities[number] | keyof typeof cityPackages;
 export const exploreCities: ExploreCity[] = [...cities, ...upcomingCities, 'Mega City', 'Gourmet City'];
-export const primaryExploreCities: ExploreCity[] = ['Seoul', 'London', 'Singapore', 'Shanghai', 'New York'];
+export const primaryExploreCities: ExploreCity[] = ['Seoul', 'London', 'Singapore', 'New York', 'Paris', 'Dubai'];
 export const additionalExploreCities = exploreCities.filter(city => !primaryExploreCities.includes(city));
 export const isAvailableCity = (city: ExploreCity): city is City => cities.includes(city as City);
 export const exploreCityFromParam = (value: string | null): ExploreCity => exploreCities.includes(value as ExploreCity) ? value as ExploreCity : defaultCity;
