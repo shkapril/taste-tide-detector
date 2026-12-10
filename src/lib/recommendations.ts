@@ -47,7 +47,7 @@ export function toggleSaved(saved: string[], id: string) {
 }
 
 /** Name lookup finds a venue even when browsing filters hide it, never promoting excluded menus. */
-export function searchPlaces(places: Venue[], ranked: ReturnType<typeof recommend>, filters: { city: string; kind: string; savedOnly: boolean; saved: string[]; query: string }) {
+export function searchPlaces(places: Venue[], ranked: ReturnType<typeof recommend>, filters: { city: string; kind: string; savedOnly: boolean; saved: string[]; query: string; text?: (venue: Venue) => string }) {
   const q = filters.query.trim().toLowerCase();
   const names = q ? places.filter(v => `${v.name} ${v.localName ?? ''}`.toLowerCase().includes(q)) : [];
   if (names.length) {
@@ -55,7 +55,7 @@ export function searchPlaces(places: Venue[], ranked: ReturnType<typeof recommen
     const rows = names.map(venue => matches.get(venue.id) ?? { venue, menu: null, match: null, menus: [] });
     return { nameSearch: true, rows: rows.sort((a, b) => (b.match ?? -1) - (a.match ?? -1)) };
   }
-  return { nameSearch: false, rows: ranked.filter(({ venue, menus }) => venue.city === filters.city && (filters.kind === 'All' || venue.kind === filters.kind) && (!filters.savedOnly || filters.saved.includes(venue.id)) && `${venue.name} ${venue.localName ?? ''} ${venue.cuisine ?? ''} ${venue.area} ${menus.map(m => m.menu.name).join(' ')}`.toLowerCase().includes(q)) };
+  return { nameSearch: false, rows: ranked.filter(({ venue, menus }) => venue.city === filters.city && (filters.kind === 'All' || venue.kind === filters.kind) && (!filters.savedOnly || filters.saved.includes(venue.id)) && `${venue.name} ${venue.localName ?? ''} ${venue.cuisine ?? ''} ${venue.area} ${menus.map(m => m.menu.name).join(' ')} ${filters.text?.(venue) ?? ''}`.toLowerCase().includes(q)) };
 }
 
 export const PLACES_PER_PAGE = 10;

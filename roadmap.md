@@ -10,3 +10,4 @@
 
 - [x] Romanize 11 Hangul-only venue names for English; Korean names, bilingual search and map lookup verified in list/detail; 30 tests pass.
 - [x] Load restaurant data one city at a time (other cities only on opening them or typing a search); list, search and detail links verified.
+- [x] Korean screens show city, area, category, menu names, badges and ingredients in Korean on the places list and detail; verified on desktop and mobile.

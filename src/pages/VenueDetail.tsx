@@ -1,5 +1,6 @@
 import { useLang, useT } from '@/lib/i18n';
 import { venueDisplayName } from '@/lib/venueNames';
+import { areaName, cityName, cuisineName, designationName, ingredientName, menuName } from '@/lib/placeText';
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Heart, MapPin } from 'lucide-react';
@@ -65,7 +66,7 @@ export default function VenueDetail() {
         </nav>
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{venue.cuisine ?? venue.kind} · {venue.area}, {venue.city}{venue.designation ? ` · ${venue.designation}` : ''}</p>
+            <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{cuisineName(venue.cuisine ?? venue.kind, lang)} · {areaName(venue.area, lang)}, {cityName(venue.city, lang)}{venue.designation ? ` · ${designationName(venue.designation, lang)}` : ''}</p>
             <h1 className="font-display text-4xl sm:text-5xl font-bold mt-1">{venueDisplayName(venue, lang)}</h1>
             {lang === 'ko' && venue.localName && <p className="text-muted-foreground mt-1">{venue.name}</p>}
             <p className="flex items-center gap-1.5 text-sm text-muted-foreground mt-2"><MapPin className="w-4 h-4" />{venue.address}</p>
@@ -79,7 +80,7 @@ export default function VenueDetail() {
 
         <section aria-label="Menus" className="flex flex-col gap-4">
           <h2 className="font-display text-2xl font-bold">{t(venue.estimated ? 'Typical dishes, matched to you' : 'Menu, matched to you')}</h2>
-          {venue.estimated && <p className="text-sm text-muted-foreground">This place's menu isn't digitised yet. The match below uses dishes typical of {venue.cuisine ?? 'its cuisine'}, so check the real menu before you go.</p>}
+          {venue.estimated && <p className="text-sm text-muted-foreground">{t("This place's menu isn't digitised yet. The match below uses dishes typical of {cuisine}, so check the real menu before you go.", { cuisine: venue.cuisine ? cuisineName(venue.cuisine, lang) : t('its cuisine') })}</p>}
           {menus.map(({ menu, allowed, match }) => (
             <article key={menu.name} className={`bg-card border-2 rounded-xl p-5 grid md:grid-cols-[260px_1fr] gap-6 items-center ${allowed ? 'border-border' : 'border-dashed border-border opacity-70'}`}>
               <div>
@@ -88,8 +89,8 @@ export default function VenueDetail() {
               </div>
               <div className="flex flex-col gap-3 min-w-0">
                 <div className="flex justify-between items-baseline gap-3">
-                  <h3 className="font-display text-2xl">{menu.name}</h3>
-                  {allowed ? match !== null && <span className="text-primary font-bold tabular-nums">{match}% match</span> : <span className="text-xs font-semibold text-primary">{t("Not for you · contains something you avoid")}</span>}
+                  <h3 className="font-display text-2xl">{menuName(menu.name, lang)}</h3>
+                  {allowed ? match !== null && <span className="text-primary font-bold tabular-nums">{t('{n}% match', { n: match })}</span> : <span className="text-xs font-semibold text-primary">{t("Not for you · contains something you avoid")}</span>}
                 </div>
                 <p className="text-xs text-muted-foreground capitalize">{menu.diet === 'all-good' ? t('Contains meat') : t('{x} recipe', { x: t(menu.diet.charAt(0).toUpperCase() + menu.diet.slice(1)) })}</p>
                 <dl className="grid grid-cols-[110px_1fr] gap-x-3 gap-y-1.5 text-sm">
@@ -98,19 +99,19 @@ export default function VenueDetail() {
                       <dt className="text-muted-foreground">{tasteLabel(k)}</dt>
                       <dd className="flex items-center gap-2">
                         <span className="h-2 flex-1 bg-secondary rounded-full overflow-hidden"><span className="block h-full bg-primary" style={{ width: `${menu.taste[k] * 10}%` }} /></span>
-                        <span className="w-16 text-xs tabular-nums text-muted-foreground">{menu.taste[k]}{completed.includes(k) ? ` / you ${scores[k]?.toFixed(1)}` : ''}</span>
+                        <span className="w-16 text-xs tabular-nums text-muted-foreground">{menu.taste[k]}{completed.includes(k) ? t(' / you {n}', { n: scores[k]?.toFixed(1) ?? '' }) : ''}</span>
                       </dd>
                     </div>
                   ))}
                 </dl>
-                <p className="text-xs text-muted-foreground">Likely ingredients: {menu.ingredients.map(v => v.replace(/_/g, ' ')).join(', ')}.</p>
-                {menu.allergens.length > 0 && <p className="text-xs text-primary">Potential allergens: {menu.allergens.join(', ')}.</p>}
+                <p className="text-xs text-muted-foreground">{t('Likely ingredients: {list}.', { list: menu.ingredients.map(v => ingredientName(v, lang)).join(', ') })}</p>
+                {menu.allergens.length > 0 && <p className="text-xs text-primary">{t('Potential allergens: {list}.', { list: menu.allergens.map(v => ingredientName(v, lang)).join(', ') })}</p>}
               </div>
             </article>
           ))}
         </section>
         <footer className="text-xs text-muted-foreground space-y-1.5 max-w-[70ch]">
-          <p>{venue.estimated ? 'Name and address come from the' : 'Menu names come from the'} <a href={venue.source} target="_blank" rel="noopener noreferrer" className="underline">{t("venue source")}</a>, checked {venue.checkedAt}. Taste profiles and ingredients are editorial estimates, not certified allergen information — confirm with the venue before ordering.</p>
+          <p>{t(venue.estimated ? 'Name and address come from the' : 'Menu names come from the')} <a href={venue.source} target="_blank" rel="noopener noreferrer" className="underline">{t("venue source")}</a>{t(', checked {date}. Taste profiles and ingredients are editorial estimates, not certified allergen information — confirm with the venue before ordering.', { date: venue.checkedAt })}</p>
         </footer>
       </div>
     </main>

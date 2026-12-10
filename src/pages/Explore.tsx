@@ -1,5 +1,6 @@
 import { useLang, useT } from '@/lib/i18n';
 import { venueDisplayName } from '@/lib/venueNames';
+import { areaName, cityName, cuisineName, designationName, koreanSearchText, menuName } from '@/lib/placeText';
 import { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, Heart, MapPin, Search } from 'lucide-react';
@@ -42,7 +43,7 @@ export default function Explore() {
   // Mood sliders start at the user's quiz result; untouched sliders on an incomplete profile only rank, never hide.
   const moodKeys = moodChanged ? [...tasteKeys] : completed;
   const results = useMemo(() => recommend(places, prefs, mood, moodKeys), [places, prefs, mood, moodKeys.join()]);
-  const { rows: visible, nameSearch } = useMemo(() => searchPlaces(places, results, { city, kind, savedOnly, saved, query }), [places, results, city, kind, savedOnly, saved, query]);
+  const { rows: visible, nameSearch } = useMemo(() => searchPlaces(places, results, { city, kind, savedOnly, saved, query, text: koreanSearchText }), [places, results, city, kind, savedOnly, saved, query]);
   // Only one page of cards is rendered; any filter or mood change returns to page 1.
   const { rows: shown, page, pages } = paginate(visible, Number(params.get('page')));
   const listRef = useRef<HTMLElement>(null);
@@ -78,7 +79,7 @@ export default function Explore() {
           <div className="bg-card border-2 border-border rounded-xl p-5 grid md:grid-cols-[300px_1fr] gap-6 items-center">
             <TasteRadar scores={scores} completed={completed} />
             <div className="flex flex-col gap-3 min-w-0">
-              <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground">Your taste profile · {completed.length}/7 tastes</p>
+              <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{t('Your taste profile · {n}/7 tastes', { n: completed.length })}</p>
               {topTastes.length ? (
                 <p className="text-lg">{t("You lean")} <strong className="text-primary">{topTastes.map(k => tasteLabel(k).toLowerCase()).join(', ')}</strong>.</p>
               ) : <p className="text-muted-foreground">{t("No taste results yet — take a quiz to rank places by your palate.")}</p>}
@@ -88,12 +89,12 @@ export default function Explore() {
           </div>
           {topDishes.length > 0 && (
             <div>
-              <h2 className="font-display text-xl font-bold mb-3">Dishes matched to you in {city}</h2>
+              <h2 className="font-display text-xl font-bold mb-3">{t('Dishes matched to you in {city}', { city: cityName(city, lang) })}</h2>
               <div className="grid grid-flow-col auto-cols-[minmax(200px,1fr)] gap-3 overflow-x-auto pb-1 snap-x">
                 {topDishes.map(({ venue, menu, match }) => (
                   <Link key={venue.id} to={`/explore/${venue.id}`} className="snap-start bg-card border border-border rounded-lg p-3 flex flex-col gap-1 hover:border-primary transition-colors">
-                    <div className="flex justify-between items-baseline gap-2"><b className="font-display font-medium">{menu.name}</b><span className="text-sm font-bold text-primary tabular-nums">{match}%</span></div>
-                    <span className="text-xs text-muted-foreground">{venueDisplayName(venue, lang)} · {venue.area}</span>
+                    <div className="flex justify-between items-baseline gap-2"><b className="font-display font-medium">{menuName(menu.name, lang)}</b><span className="text-sm font-bold text-primary tabular-nums">{match}%</span></div>
+                    <span className="text-xs text-muted-foreground">{venueDisplayName(venue, lang)} · {areaName(venue.area, lang)}</span>
                   </Link>
                 ))}
               </div>
@@ -110,7 +111,7 @@ export default function Explore() {
               next.delete('page');
               return next;
             }, { replace: true })} className={`px-4 py-2.5 font-display text-lg border-b-[3px] -mb-px ${city === value ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>
-              {value}
+              {cityName(value, lang)}
             </button>
           ))}
         </div>
@@ -151,7 +152,7 @@ export default function Explore() {
                   <p className="text-sm">{t("Couldn't load places. Check your connection and try again.")}</p>
                   <Button variant="link" onClick={() => cityPlaces.refetch()}>{t('Try again')}</Button>
                 </div>
-              ) : <p className="text-sm text-muted-foreground">{visible.length} places · {moodKeys.length ? 'sorted by taste match' : 'curated selection'}</p>}
+              ) : <p className="text-sm text-muted-foreground">{t(moodKeys.length ? '{n} places · sorted by taste match' : '{n} places · curated selection', { n: visible.length })}</p>}
             {shown.map(({ venue, menu, match, menus }) => {
               const isSaved = saved.includes(venue.id);
               return (
@@ -162,10 +163,10 @@ export default function Explore() {
                   </div>
                   <div className="min-w-0 flex flex-col gap-1">
                     <h3 className="text-lg font-medium"><Link to={`/explore/${venue.id}`} className="hover:text-primary">{venueDisplayName(venue, lang)}</Link></h3>
-                    <p className="text-sm text-muted-foreground flex flex-wrap gap-x-3"><span>{venue.cuisine ?? venue.kind}</span><span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{venue.area}</span>{venue.designation && <span className="text-xs font-medium px-2 rounded-full bg-accent/40 text-foreground">{venue.designation}</span>}{menus.length > 1 && <span>{t("{n} menus fit you", { n: menus.length })}</span>}</p>
-                    {nameSearch && <p className="text-xs text-muted-foreground">{venue.city}</p>}
+                    <p className="text-sm text-muted-foreground flex flex-wrap gap-x-3"><span>{cuisineName(venue.cuisine ?? venue.kind, lang)}</span><span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{areaName(venue.area, lang)}</span>{venue.designation && <span className="text-xs font-medium px-2 rounded-full bg-accent/40 text-foreground">{designationName(venue.designation, lang)}</span>}{menus.length > 1 && <span>{t("{n} menus fit you", { n: menus.length })}</span>}</p>
+                    {nameSearch && <p className="text-xs text-muted-foreground">{cityName(venue.city, lang)}</p>}
                     {menu ? <>
-                      <p className="text-xs font-semibold text-primary">{venue.estimated ? `Matched on ${menu.name} · cuisine estimate` : `Best pick: ${menu.name}`}</p>
+                      <p className="text-xs font-semibold text-primary">{t(venue.estimated ? 'Matched on {menu} · cuisine estimate' : 'Best pick: {menu}', { menu: menuName(menu.name, lang) })}</p>
                       <TasteStrip taste={menu.taste} highlight={topTastes} />
                     </> : <p className="text-xs font-medium text-destructive">{t('No menus fit your dietary preferences. Check ingredients with the venue.')}</p>}
                   </div>

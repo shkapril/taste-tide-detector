@@ -19,4 +19,5 @@
 - The places list renders one page from paginate() (PLACES_PER_PAGE) with the page in the `page` URL param, reset by any filter or mood change; rendering every match froze the screen.
 - App photos are stored as WebP no larger than 800px (chef loading art 1400px); multi-megabyte originals made quiz cards stall on mobile.
 
+- Korean text for venue data (city, area, cuisine line, menu names, badges, ingredients) comes from src/lib/placeText.ts helpers, not i18nKo.ts, so it loads only with the restaurant screens; tests/placeText.test.ts fails when a dataset value has no Korean.
 - Store Revised Romanization of Hangul-only venue names in name and original Hangul in localName; venueDisplayName selects the UI language, while search indexes both and maps retain the source name for accurate lookup. Preserve existing Latin brand names and venue IDs.
