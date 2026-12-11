@@ -1,0 +1,50 @@
+import { describe, test, expect } from 'bun:test';
+import type { Venue } from '../src/data/venues';
+import { brandOf, clusterBrands, matchesBrandFilter } from '../src/lib/brands';
+import { loadCityVenues } from '../src/data/cityVenues';
+
+const place = (id: string, name: string, city: Venue['city']): Venue => ({ id, name, city, area: '', kind: 'Restaurant', address: '', source: '', checkedAt: '', menus: [] });
+
+describe('chain brands', () => {
+  test('a home-country brand is iconic or local at home and a global chain abroad', () => {
+    expect(brandOf(place('1', "GAIL's Bakery Southbank", 'London'))).toEqual({ name: "Gail's", tier: 'iconic', country: 'UK' });
+    expect(brandOf(place('2', 'Costa Coffee @ Tesco', 'London'))?.tier).toBe('local');
+    expect(brandOf(place('3', 'Ya Kun Kaya Toast', 'Singapore'))).toEqual({ name: 'Ya Kun Kaya Toast', tier: 'iconic', country: 'SG' });
+    expect(brandOf(place('4', 'Old Chang Kee Boxhall', 'London'))?.tier).toBe('global');
+    expect(brandOf(place('5', 'Pret A Manger', 'Singapore'))?.tier).toBe('global');
+  });
+  test('worldwide chains are global in every city', () => {
+    for (const city of ['London', 'Singapore', 'Seoul'] as const) {
+      expect(brandOf(place(`m-${city}`, "McDonald's Restaurants Ltd", city))?.tier).toBe('global');
+      expect(brandOf(place(`s-${city}`, 'Starbucks Coffee Company', city))?.tier).toBe('global');
+    }
+  });
+  test('look-alike names stay independent', () => {
+    for (const name of ['Costa Verde', "Wendy's Fish Bar", 'Popeyes Fish And Chips', "Leon's Grill", 'Wasabi Tei Japanese Cuisine', 'The Crown', 'Tian Tian Seafood Restaurant']) {
+      expect(brandOf(place(name, name, 'London'))).toBeNull();
+    }
+  });
+  test('one card per chain per city, in list order, with every branch inside', () => {
+    const rows = [place('a', 'Dishoom Kings Cross', 'London'), place('b', 'Luigi', 'London'), place('c', 'Dishoom', 'London'), place('d', 'Subway', 'London'), place('e', 'Subway', 'Singapore')].map(venue => ({ venue }));
+    const cards = clusterBrands(rows);
+    expect(cards.map(c => c.venue.id)).toEqual(['a', 'b', 'd', 'e']);
+    expect(cards[0].branches.map(b => b.venue.id)).toEqual(['a', 'c']);
+    expect(cards[1].brand).toBeNull();
+    expect(cards[1].branches).toHaveLength(1);
+  });
+  test('brand filters separate independents, iconic, local and global chains', () => {
+    const [gails, costa, subway, luigi] = [place('g', "Gail's", 'London'), place('c', 'Costa', 'London'), place('s', 'Subway', 'London'), place('l', 'Luigi', 'London')];
+    expect([gails, costa, subway, luigi].map(v => matchesBrandFilter(v, 'independent'))).toEqual([false, false, false, true]);
+    expect([gails, costa, subway, luigi].map(v => matchesBrandFilter(v, 'iconic'))).toEqual([true, false, false, false]);
+    expect([gails, costa, subway, luigi].map(v => matchesBrandFilter(v, 'local'))).toEqual([false, true, false, false]);
+    expect([gails, costa, subway, luigi].map(v => matchesBrandFilter(v, 'global'))).toEqual([false, false, true, false]);
+    expect([gails, costa, subway, luigi].every(v => matchesBrandFilter(v, 'all'))).toBe(true);
+  });
+  test('London chains fold into far fewer cards than branches', async () => {
+    const london = (await loadCityVenues('London')).map(venue => ({ venue }));
+    const cards = clusterBrands(london);
+    expect(cards.find(c => c.brand?.name === 'Pret A Manger')!.branches.length).toBeGreaterThan(200);
+    expect(cards.filter(c => c.brand?.name === 'Pret A Manger')).toHaveLength(1);
+    expect(london.length - cards.length).toBeGreaterThan(3000);
+  });
+});

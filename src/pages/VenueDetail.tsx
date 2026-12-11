@@ -1,6 +1,7 @@
 import { useLang, useT } from '@/lib/i18n';
 import { venueDisplayName } from '@/lib/venueNames';
-import { areaName, cityName, cuisineName, designationName, ingredientName, menuName } from '@/lib/placeText';
+import { brandOf, countryFlag } from '@/lib/brands';
+import { areaName, brandTierName, cityName, cuisineName, designationName, ingredientName, menuName } from '@/lib/placeText';
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Heart, MapPin } from 'lucide-react';
@@ -45,6 +46,7 @@ export default function VenueDetail() {
     .sort((a, b) => Number(b.allowed) - Number(a.allowed) || (b.match ?? 0) - (a.match ?? 0));
   const best = menus.find(m => m.allowed);
   const isSaved = saved.includes(venue.id);
+  const brand = brandOf(venue);
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${venue.localName || venue.name} ${venue.address}`)}`;
   function save() {
     const next = toggleSaved(saved, venue!.id);
@@ -66,7 +68,7 @@ export default function VenueDetail() {
         </nav>
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{cuisineName(venue.cuisine ?? venue.kind, lang)} · {areaName(venue.area, lang)}, {cityName(venue.city, lang)}{venue.designation ? ` · ${designationName(venue.designation, lang)}` : ''}</p>
+            <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{cuisineName(venue.cuisine ?? venue.kind, lang)} · {areaName(venue.area, lang)}, {cityName(venue.city, lang)}{brand ? ` · ${brand.tier === 'iconic' ? `${countryFlag[brand.country]} ` : ''}${brandTierName(brand.tier, brand.country, lang)}` : ''}{venue.designation ? ` · ${designationName(venue.designation, lang)}` : ''}</p>
             <h1 className="font-display text-4xl sm:text-5xl font-bold mt-1">{venueDisplayName(venue, lang)}</h1>
             {lang === 'ko' && venue.localName && <p className="text-muted-foreground mt-1">{venue.name}</p>}
             <p className="flex items-center gap-1.5 text-sm text-muted-foreground mt-2"><MapPin className="w-4 h-4" />{venue.address}</p>

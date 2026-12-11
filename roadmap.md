@@ -1,5 +1,7 @@
 # Open tasks
 
+- [x] Fold chains into one card per brand per city with expandable branches; UK/SG Iconic Brand, Local chain and Global chain tags plus Brand filter in every city; 47 tests pass, desktop/mobile checked. Open question: hide global chains from the default list?
+
 - [x] Exclude 95 more London listings inside confirmed delivery-only facilities (Deliveroo Editions, Encore Kitchens, Cloud iX, Deliveroo sites); unconfirmed sites kept.
 
 - [x] Exclude explicitly labelled delivery kitchens from London browsing/search/saved/detail while retaining dine-in multi-brand venues; 40 tests pass and browser checks confirm BDK exclusion, Enso retention and ten-card mobile list.
