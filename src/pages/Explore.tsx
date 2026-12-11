@@ -1,7 +1,7 @@
 import { useLang, useT } from '@/lib/i18n';
 import { venueDisplayName } from '@/lib/venueNames';
 import { areaName, brandTierName, cityName, cuisineName, designationName, koreanSearchText, menuName } from '@/lib/placeText';
-import { brandFilterFromParam, brandFilters, brandOf, clusterBrands, matchesBrandFilter } from '@/lib/brands';
+import { brandDisplayName, brandFilterFromParam, brandFilters, brandOf, clusterBrands, matchesBrandFilter } from '@/lib/brands';
 import { foodGroupFromParam, foodGroupOf, foodGroupsIn, priceLabel, priceLevel, priceLevels, priceLevelsFromParam, priceRange, type PriceLevel } from '@/lib/foodFilters';
 import { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
@@ -232,7 +232,7 @@ export default function Explore() {
                     <span className="text-[10px] tracking-widest text-muted-foreground">{t("MATCH")}</span>
                   </div>
                   <div className="min-w-0 flex flex-col gap-1">
-                    <h3 className="text-lg font-medium">{chain ? brand!.name : <Link to={`/explore/${venue.id}`} className="hover:text-primary">{venueDisplayName(venue, lang)}</Link>}</h3>
+                    <h3 className="text-lg font-medium">{chain ? brandDisplayName(brand!, lang) : <Link to={`/explore/${venue.id}`} className="hover:text-primary">{venueDisplayName(venue, lang)}</Link>}</h3>
                     <p className="text-sm text-muted-foreground flex flex-wrap gap-x-3"><span>{cuisineName(venue.cuisine ?? venue.kind, lang)}</span><span title={t("Estimated price range")} className="tracking-wider">{priceLabel(priceLevel(venue), venue.city)}</span>{chain ? <span>{t('{n} branches in {city}', { n: branches.length, city: cityName(venue.city, lang) })}</span> : <><span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{areaName(venue.area, lang)}</span>{venue.designation && <span className="text-xs font-medium px-2 rounded-full bg-accent/40 text-foreground">{designationName(venue.designation, lang)}</span>}</>}{brand && <span className={`text-xs font-medium px-2 rounded-full ${brand.tier === 'iconic' ? 'bg-primary/10 text-primary' : 'bg-secondary text-foreground'}`}>{brandTierName(brand.tier, brand.country, lang)}</span>}{menus.length > 1 && <span>{t("{n} menus fit you", { n: menus.length })}</span>}</p>
                     {nameSearch && !chain && <p className="text-xs text-muted-foreground">{cityName(venue.city, lang)}</p>}
                     {menu ? <>
@@ -245,7 +245,7 @@ export default function Explore() {
                       <Button variant="outline" aria-expanded={open} onClick={() => setOpenBrand(open ? null : chain)}>{t(open ? 'Hide branches' : 'Show branches')}<ChevronDown className={`transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" /></Button>
                     </div>
                     {open && (
-                      <ul aria-label={brand!.name} className="col-span-full max-h-80 overflow-y-auto divide-y divide-border border-t border-border">
+                      <ul aria-label={brandDisplayName(brand!, lang)} className="col-span-full max-h-80 overflow-y-auto divide-y divide-border border-t border-border">
                         {branches.map(({ venue: branch }) => {
                           const branchSaved = saved.includes(branch.id);
                           return (

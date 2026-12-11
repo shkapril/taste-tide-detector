@@ -1,7 +1,10 @@
 # Open tasks
 
+- [x] Seoul cafés and bakeries: 19,590 added from the licence registers; 1,787 worldwide mega-chain branches dropped at import; Korean iconic/local brands registered and folded into one card each. 61 tests pass, Seoul list checked in the browser.
+- [ ] London global chains: show the user the full list with branch counts before removing any; they lean towards keeping smaller ones (Chipotle, Five Guys). Nothing removed yet.
+
 - [x] Import Seoul 모범음식점 (2,698 places, 25 districts, Seoul Open Data Plaza) tagged Exemplary Restaurant / 모범음식점; 58 tests pass, EN/KO checked.
-- [ ] Seoul licence registers (일반음식점·휴게음식점·제과점): key saved as SEOUL_OPENAPI_KEY and scripts/import-seoul-licences.py (fetch → report → build) in place; src/data/seoulLicenceVenues.ts is empty until the user chooses which part of the register to show (full register is too large for the app file).
+- [ ] Seoul 일반음식점 register (about 120,000 trading) is not loaded: too large for the app file; needs the user's choice of scope.
 - [ ] Seoul 위생등급 우수업소 and 서울 미래유산 tags.
 
 - [x] Food type and price (£/₩/$ ×1–4, estimated) filters below the mood sliders; price shown on cards and detail. 54 tests pass; EN/KO, desktop/mobile checked. Waiting on the user's answer about estimated vs confirmed-only prices.

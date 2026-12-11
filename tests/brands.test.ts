@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'bun:test';
 import type { Venue } from '../src/data/venues';
-import { brandOf, clusterBrands, matchesBrandFilter } from '../src/lib/brands';
+import { brandDisplayName, brandOf, clusterBrands, matchesBrandFilter } from '../src/lib/brands';
 import { loadCityVenues } from '../src/data/cityVenues';
 
 const place = (id: string, name: string, city: Venue['city']): Venue => ({ id, name, city, area: '', kind: 'Restaurant', address: '', source: '', checkedAt: '', menus: [] });
@@ -34,6 +34,26 @@ describe('chain brands', () => {
       expect(brandOf(place(`m-${city}`, "McDonald's Restaurants Ltd", city))?.tier).toBe('global');
       expect(brandOf(place(`s-${city}`, 'Starbucks Coffee Company', city))?.tier).toBe('global');
     }
+  });
+  test('Korean brands are matched on the Hangul name and read as iconic or local in Seoul', () => {
+    const seoul = (name: string, localName: string): Venue => ({ ...place(localName, name, 'Seoul'), localName });
+    expect(brandOf(seoul('Reondeonbeigeulmyujieom Anguk', '런던베이글뮤지엄 안국'))).toEqual({ name: 'London Bagel Museum', tier: 'iconic', country: 'KR', localName: '런던베이글뮤지엄' });
+    expect(brandOf(seoul('Megaemjissikeopi Jongnojeom', '메가엠지씨커피 종로점'))?.tier).toBe('local');
+    expect(brandOf(seoul('Paribageteu', '파리 바게트(동대문역점)'))?.name).toBe('Paris Baguette');
+    expect(brandOf(seoul('Timholteun Gangnamjeom', '팀홀튼 강남점'))?.tier).toBe('global');
+    expect(brandDisplayName(brandOf(seoul('Seolbing', '설빙 종각점'))!, 'ko')).toBe('설빙');
+    expect(brandDisplayName(brandOf(seoul('Seolbing', '설빙 종각점'))!, 'en')).toBe('Sulbing');
+    // A romanized Hangul name must not be mistaken for a Latin brand.
+    expect(brandOf(seoul('Wasabi', '와사비'))).toBeNull();
+    expect(brandOf(seoul('Eonieonjip', '어니언집'))).toBeNull();
+  });
+  test('Seoul leaves out worldwide mega chains at import and folds Korean chains into one card', async () => {
+    const seoul = await loadCityVenues('Seoul');
+    expect(seoul.filter(v => /스타벅스|커피빈|던킨|배스킨라빈스|맥도날드|버거킹|서브웨이|써브웨이/.test(v.localName ?? ''))).toHaveLength(0);
+    const cards = clusterBrands(seoul.map(venue => ({ venue })));
+    expect(cards.filter(c => c.brand?.name === 'Ediya Coffee')).toHaveLength(1);
+    expect(cards.find(c => c.brand?.name === 'Ediya Coffee')!.branches.length).toBeGreaterThan(100);
+    expect(cards.find(c => c.brand?.name === 'Taegeukdang')!.brand!.tier).toBe('iconic');
   });
   test('look-alike names stay independent', () => {
     for (const name of ['Costa Verde', "Wendy's Fish Bar", 'Popeyes Fish And Chips', "Leon's Grill", 'Wasabi Tei Japanese Cuisine', 'The Crown', 'Tian Tian Seafood Restaurant']) {
