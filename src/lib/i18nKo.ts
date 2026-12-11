@@ -1,5 +1,12 @@
 /** Korean UI strings keyed by the English source text. Missing keys fall back to English. */
 export const ko: Record<string, string> = {
+  'Details for {place}': '{place} 상세 정보',
+  'Save selected branch: {place}': '선택된 지점 저장: {place}',
+  'Selected branch': '선택된 지점',
+  'Branches': '지점 안내',
+  'Choose a branch to see its own address and menu information.': '지점을 선택하면 해당 지점의 주소와 메뉴 정보를 볼 수 있어요.',
+  'Save {place}': '{place} 저장',
+  'Unsave {place}': '{place} 저장 취소',
   'More cities': '도시 더보기',
   'Coming soon': '준비 중',
   'This package includes {cities}': '이 패키지에 포함된 도시: {cities}',

@@ -1,5 +1,7 @@
 # Open tasks
 
+- [x] Unify all card clicks and move branch browsing into details; London/Seoul EN/KO desktop/mobile, branch saves/map links, keyboard clicks and filter return verified. 64 tests pass.
+
 - [x] Keep cafés and bakeries together as 카페·빵집 / Cafés & bakeries; label pubs 펍·바·호프 / Pubs, bars & hof; shared filtering tests and Seoul/London EN/KO screens verified.
 
 - [x] Keep Heytea as a Global chain: bilingual matching, default-list exclusion, one card per city; London 8 / Seoul 2 branches and Korean search verified in the browser.
