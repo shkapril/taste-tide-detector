@@ -24,18 +24,19 @@ const krIcon = hangul('KR', true), kr = hangul('KR', false), worldKo = hangul(nu
 /** Patterns run against the lower-cased name with accents and apostrophes removed. */
 export const brands: Brand[] = [
   // Multinational chains, or chains away from their home country
-  world("McDonald's", '^mc ?donalds?\\b'), world('Subway', '^subway\\b'), world('KFC', '^(kfc|kentucky fried chicken)\\b'),
-  world('Burger King', '^burger king\\b'), world("Domino's", '^dominos\\b'), world('Pizza Hut', '^pizza hut\\b'),
-  world("Papa John's", '^papa johns?\\b'), world('Starbucks', '^starbucks\\b'), world('Five Guys', '^five guys\\b'),
+  world("McDonald's", '\\bmc ?donalds?\\b'), world('Subway', '\\bsubway\\b'), world('KFC', '\\b(kfc|kentucky fried chicken)\\b'),
+  world('Burger King', '\\bburger king\\b'), world("Domino's", '^dominos\\b'), world('Pizza Hut', '^pizza hut\\b'),
+  world("Papa John's", '^papa johns?\\b'), world('Starbucks', '\\bstarbucks\\b'), world('Five Guys', '^five guys\\b'),
   world('Popeyes', '^popeyes\\b(?! fish)'), world('Wingstop', '^wingstop\\b'), world('Taco Bell', '^taco bell\\b'),
-  world('Chipotle', '^chipotle\\b'), world("Wendy's", '^wendys\\b(?! fish)'), world('Krispy Kreme', '^krispy kreme\\b'),
-  world("Dunkin'", '^dunkin\\b'), world('Shake Shack', '^shake shack\\b'), world('Slim Chickens', '^slim chickens\\b'),
+  world('Chipotle', '^chipotle\\b'), world("Wendy's", '^wendys\\b(?! fish)'), world('Krispy Kreme', '\\bkrispy kreme\\b'),
+  world("Dunkin'", '\\bdunkin\\b'), world('Shake Shack', '^shake shack\\b'), world('Slim Chickens', '^slim chickens\\b'),
   world('Tim Hortons', '^tim hortons\\b'), world('Jollibee', '^jollibee\\b'), world("Nando's", '^nandos\\b'),
   world('Joe & The Juice', '^joe (&|and) the juice\\b'), world('Blank Street', '^blank street\\b'),
   world('Ole & Steen', '^ole (&|and) steen\\b'), world('Amorino', '^amorino\\b'), world('German Doner Kebab', '^german doner kebab\\b'),
   world('Din Tai Fung', '^din tai fung\\b'), world('Luckin Coffee', '^luckin\\b'), world('MOS Burger', '^mos burger\\b'),
   world('Genki Sushi', '^genki sushi\\b'), world('The Coffee Bean & Tea Leaf', '^(the )?coffee bean\\b'),
   world('Haidilao', '^hai ?di ?lao\\b'), world('Häagen-Dazs', '^haagen[ -]?dazs\\b'),
+  world('Baskin Robbins', '^baskin[ -]?robbins\\b'), world('Caffe Pascucci', '\\b(caffe )?pascucci\\b'), world('Gong Cha', '\\bgong ?cha\\b'),
   // United Kingdom
   ukIcon('Dishoom', '^dishoom\\b'), ukIcon("Gail's", '^gails\\b'), ukIcon('Greggs', '^greggs\\b'), ukIcon('Pret A Manger', '^pret\\b'),
   ukIcon('Franco Manca', '^franco manca\\b'), ukIcon('Flat Iron', '^flat iron\\b'), ukIcon('Honest Burgers', '^honest burgers?\\b'),

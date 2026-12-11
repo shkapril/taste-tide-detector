@@ -46,6 +46,8 @@ def load():
 AREA = {'City of London Corporation': 'City of London', 'Kingston-Upon-Thames': 'Kingston upon Thames', 'Richmond-Upon-Thames': 'Richmond upon Thames'}
 # Not places a visitor can eat at.
 EXCLUDE = re.compile(r"\b(canteen|staff|school|academy|college|university|hospital|nursing|care home|day centre|nursery|church|catering|caterers?)\b")
+# Approved worldwide mega chains are left out entirely; smaller foreign chains stay as Global chains.
+EXCLUDED_CHAINS = re.compile(r"(\bstarbucks\b|^(the )?coffee bean\b|\bdunkin\b|^baskin[ -]?robbins\b|\bkrispy kreme\b|\b(caff[eè] )?pascucci\b|\bgong ?cha\b|\bmc ?donalds?\b|\bburger king\b|\bsubway\b|\b(kfc|kentucky fried chicken)\b)")
 # First match wins: specific cuisines before generic café/pub words.
 RULES = [
     ('vegan', r"vegan|plant[- ]based|vegetarian|veggie"),
@@ -106,6 +108,7 @@ def main():
         lines = [x.strip() for x in (e['AddressLine1'], e['AddressLine2'], e['AddressLine3'], e['AddressLine4'], e['PostCode']) if x and x.strip()]
         if not name or not e['PostCode'] or len(lines) < 2: stats['no address'] += 1; continue
         low = name.lower()
+        if EXCLUDED_CHAINS.search(low): stats['excluded worldwide mega chain'] += 1; continue
         if EXCLUDE.search(low): stats['not public'] += 1; continue
         if str(e['FHRSID']) in known: stats['already listed'] += 1; continue
         key = (norm(name), norm(e['PostCode']))

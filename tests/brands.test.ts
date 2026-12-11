@@ -34,6 +34,9 @@ describe('chain brands', () => {
       expect(brandOf(place(`m-${city}`, "McDonald's Restaurants Ltd", city))?.tier).toBe('global');
       expect(brandOf(place(`s-${city}`, 'Starbucks Coffee Company', city))?.tier).toBe('global');
     }
+    expect(brandOf(place('operator', "Kylu Limited t/a McDonald's", 'London'))?.name).toBe("McDonald's");
+    expect(brandOf(place('concession', 'Buzz Cafe - Starbucks', 'London'))?.name).toBe('Starbucks');
+    expect(brandOf(place('independent-coffee', 'Flying Coffee Bean', 'London'))).toBeNull();
   });
   test('Korean brands are matched on the Hangul name and read as iconic or local in Seoul', () => {
     const seoul = (name: string, localName: string): Venue => ({ ...place(localName, name, 'Seoul'), localName });
@@ -54,6 +57,15 @@ describe('chain brands', () => {
     expect(cards.filter(c => c.brand?.name === 'Ediya Coffee')).toHaveLength(1);
     expect(cards.find(c => c.brand?.name === 'Ediya Coffee')!.branches.length).toBeGreaterThan(100);
     expect(cards.find(c => c.brand?.name === 'Taegeukdang')!.brand!.tier).toBe('iconic');
+  });
+  test('London leaves out the approved worldwide mega chains but keeps smaller foreign chains', async () => {
+    const london = await loadCityVenues('London');
+    const excluded = ['Starbucks', 'The Coffee Bean & Tea Leaf', "Dunkin'", 'Baskin Robbins', 'Krispy Kreme', 'Caffe Pascucci', 'Gong Cha', "McDonald's", 'Burger King', 'Subway', 'KFC'];
+    for (const name of excluded) expect(london.some(v => brandOf(v)?.name === name)).toBe(false);
+    // Operator prefixes and station/forecourt suffixes must not leave a mega-chain branch searchable.
+    expect(london.some(v => /mc ?donalds?|starbucks|subway/i.test(v.name))).toBe(false);
+    expect(london.some(v => brandOf(v)?.name === 'Chipotle')).toBe(true);
+    expect(london.some(v => brandOf(v)?.name === 'Five Guys')).toBe(true);
   });
   test('look-alike names stay independent', () => {
     for (const name of ['Costa Verde', "Wendy's Fish Bar", 'Popeyes Fish And Chips', "Leon's Grill", 'Wasabi Tei Japanese Cuisine', 'The Crown', 'Tian Tian Seafood Restaurant']) {
@@ -82,6 +94,6 @@ describe('chain brands', () => {
     const cards = clusterBrands(london);
     expect(cards.find(c => c.brand?.name === 'Pret A Manger')!.branches.length).toBeGreaterThan(200);
     expect(cards.filter(c => c.brand?.name === 'Pret A Manger')).toHaveLength(1);
-    expect(london.length - cards.length).toBeGreaterThan(3000);
+    expect(london.length - cards.length).toBeGreaterThan(2000);
   });
 });

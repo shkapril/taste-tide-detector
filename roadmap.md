@@ -1,7 +1,7 @@
 # Open tasks
 
 - [x] Seoul cafés and bakeries: 19,590 added from the licence registers; 1,787 worldwide mega-chain branches dropped at import; Korean iconic/local brands registered and folded into one card each. 61 tests pass, Seoul list checked in the browser.
-- [ ] London global chains: show the user the full list with branch counts before removing any; they lean towards keeping smaller ones (Chipotle, Five Guys). Nothing removed yet.
+- [x] London worldwide mega chains: remove the 11 approved brands everywhere (792 branches), including operator-prefixed branches; keep smaller foreign chains such as Chipotle and Five Guys and preserve exclusions on FSA reimport.
 
 - [x] Import Seoul 모범음식점 (2,698 places, 25 districts, Seoul Open Data Plaza) tagged Exemplary Restaurant / 모범음식점; 58 tests pass, EN/KO checked.
 - [ ] Seoul 일반음식점 register (about 120,000 trading) is not loaded: too large for the app file; needs the user's choice of scope.
