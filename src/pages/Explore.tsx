@@ -1,4 +1,5 @@
-import { useLang, useT } from '@/lib/i18n';
+import { countryName, useLang, useT } from '@/lib/i18n';
+import { cardFromParam, cardMood, cardSlug, cardTopTastes, myTasteCard, tasteCards } from '@/lib/tasteCards';
 import { venueDisplayName } from '@/lib/venueNames';
 import { areaName, brandTierName, cityName, cuisineName, designationName, koreanSearchText, menuName } from '@/lib/placeText';
 import { brandDisplayName, brandFilterFromParam, brandFilters, brandOf, clusterBrands, matchesBrandFilter } from '@/lib/brands';
@@ -58,10 +59,17 @@ export default function Explore() {
   const [saved, setSaved] = useState<string[]>(readSaved);
   const { scores, completed, prefs } = useMemo(readTasteProfile, []);
   const profileMood = useMemo(() => Object.fromEntries(tasteKeys.map(k => [k, Math.round(Math.min(10, Math.max(0, scores[k] ?? 5)))])) as Record<TasteKey, number>, [scores]);
-  const [mood, setMood] = useState<Record<TasteKey, number>>(profileMood);
-  const moodChanged = tasteKeys.some(k => mood[k] !== profileMood[k]);
+  // A taste card from the URL ranks places by that card's palate instead of the user's own result.
+  const card = cardFromParam(params.get('card'));
+  const myCard = useMemo(() => myTasteCard(scores, completed), [scores, completed]);
+  const baseMood = useMemo(() => (card ? cardMood(card) : profileMood), [card, profileMood]);
+  const [moodOverride, setMoodOverride] = useState<Record<TasteKey, number> | null>(null);
+  const mood = moodOverride ?? baseMood;
+  const moodChanged = tasteKeys.some(k => mood[k] !== baseMood[k]);
   // Mood sliders start at the user's quiz result; untouched sliders on an incomplete profile only rank, never hide.
-  const moodKeys = moodChanged ? [...tasteKeys] : completed;
+  const moodKeys = card || moodChanged ? [...tasteKeys] : completed;
+  const cardSelect = useRef<HTMLSelectElement>(null);
+  const selectCard = (value: string | null) => { setMoodOverride(null); setParam('card', value); };
   const results = useMemo(() => recommend(places, prefs, mood, moodKeys), [places, prefs, mood, moodKeys.join()]);
   const { rows: visible, nameSearch } = useMemo(() => searchPlaces(places, results, { city, kind, savedOnly, saved, query, text: koreanSearchText }), [places, results, city, kind, savedOnly, saved, query]);
   // Only one page of cards is rendered; any filter or mood change returns to page 1.
@@ -79,8 +87,9 @@ export default function Explore() {
     setParams(prev => { const next = new URLSearchParams(prev); if (value > 1) next.set('page', String(value)); else next.delete('page'); return next; });
     listRef.current?.scrollIntoView({ block: 'start' });
   };
-  const changeMood = (next: Record<TasteKey, number>) => { setMood(next); if (params.has('page')) setParam('page', null); };
-  const topTastes = [...completed].sort((a, b) => (scores[b] ?? 0) - (scores[a] ?? 0)).slice(0, 3);
+  const changeMood = (next: Record<TasteKey, number> | null) => { setMoodOverride(next); if (params.has('page')) setParam('page', null); };
+  const topTastes = card ? cardTopTastes(card) : [...completed].sort((a, b) => (scores[b] ?? 0) - (scores[a] ?? 0)).slice(0, 3);
+  const shownCard = card ?? myCard;
   const topDishes = results.filter(r => r.venue.city === city && r.match !== null && !r.venue.estimated).slice(0, 4);
 
   function save(id: string) {
@@ -105,19 +114,30 @@ export default function Explore() {
 
         <section aria-label="Your taste profile" className="flex flex-col gap-5">
           <div className="bg-card border-2 border-border rounded-xl p-5 grid md:grid-cols-[300px_1fr] gap-6 items-center">
-            <TasteRadar scores={scores} completed={completed} />
+            {card ? <TasteRadar scores={baseMood} completed={[...tasteKeys]} compare={myCard ? profileMood : undefined} /> : <TasteRadar scores={scores} completed={completed} />}
             <div className="flex flex-col gap-3 min-w-0">
-              <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{t('Your taste profile · {n}/7 tastes', { n: completed.length })}</p>
-              {topTastes.length ? (
-                <p className="text-lg">{t("You lean")} <strong className="text-primary">{topTastes.map(k => tasteLabel(k).toLowerCase()).join(', ')}</strong>.</p>
+              <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{card ? t(card === myCard ? 'Your taste card' : 'Browsing with another taste card') : t('Your taste profile · {n}/7 tastes', { n: completed.length })}</p>
+              {shownCard && <>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold"><span aria-hidden="true">{shownCard.emoji}</span> {countryName(shownCard.name, lang)}</h2>
+                <p className="text-sm text-muted-foreground">{t(shownCard.description)}</p>
+              </>}
+              {card ? (
+                <p className="text-sm">{t('Places below are ranked for the {card} taste card.', { card: countryName(card.name, lang) })}{myCard && card !== myCard ? ` ${t('The dashed outline is your own taste.')}` : ''}</p>
+              ) : topTastes.length ? (
+                <p className={shownCard ? 'text-sm' : 'text-lg'}>{t("You lean")} <strong className="text-primary">{topTastes.map(k => tasteLabel(k).toLowerCase()).join(', ')}</strong>.</p>
               ) : <p className="text-muted-foreground">{t("No taste results yet — take a quiz to rank places by your palate.")}</p>}
+              {!card && !myCard && completed.length > 0 && <p className="text-sm text-muted-foreground">{t('Finish all 7 tastes to get your own taste card.')}</p>}
               {prefs.eatingStyle && <p className="text-sm text-muted-foreground capitalize">{t('Eating style')}: {t(prefs.eatingStyle === 'all-good' ? 'All Good' : prefs.eatingStyle.charAt(0).toUpperCase() + prefs.eatingStyle.slice(1))}{prefs.blockedIngredients?.length ? t(' · avoiding {n} ingredients', { n: prefs.blockedIngredients.length }) : ''}</p>}
-              <Button variant="link" className="self-start px-0" onClick={() => navigate('/categories')}>{t(completed.length === 7 ? 'Update my taste' : 'Complete my taste profile')}<ArrowUpRight /></Button>
+              <div className="flex flex-wrap gap-x-5 gap-y-1">
+                {card ? <Button variant="link" className="px-0" onClick={() => selectCard(null)}>{t('Back to my taste')}</Button>
+                  : <Button variant="link" className="px-0" onClick={() => navigate('/categories')}>{t(completed.length === 7 ? 'Update my taste' : 'Complete my taste profile')}<ArrowUpRight /></Button>}
+                {!comingSoon && <Button variant="link" className="px-0" onClick={() => { cardSelect.current?.scrollIntoView({ block: 'center' }); cardSelect.current?.focus(); }}>{t('Find places for another taste card')}</Button>}
+              </div>
             </div>
           </div>
           {topDishes.length > 0 && (
             <div>
-              <h2 className="font-display text-xl font-bold mb-3">{t('Dishes matched to you in {city}', { city: cityName(city, lang) })}</h2>
+              <h2 className="font-display text-xl font-bold mb-3">{card ? t('Dishes matched to the {card} taste card in {city}', { card: countryName(card.name, lang), city: cityName(city, lang) }) : t('Dishes matched to you in {city}', { city: cityName(city, lang) })}</h2>
               <div className="grid grid-flow-col auto-cols-[minmax(200px,1fr)] gap-3 overflow-x-auto pb-1 snap-x">
                 {topDishes.map(({ venue, menu, match }) => (
                   <Link key={venue.id} to={`/explore/${venue.id}`} className="snap-start bg-card border border-border rounded-lg p-3 flex flex-col gap-1 hover:border-primary transition-colors">
@@ -166,6 +186,14 @@ export default function Explore() {
         ) : <div className="grid md:grid-cols-[240px_1fr] gap-6 items-start">
           <aside aria-label="Filters" className="bg-card border-2 border-border rounded-xl p-4 flex flex-col gap-5 md:sticky md:top-3">
             <label className="flex flex-col gap-2">
+              <span className="text-sm font-semibold">{t("Taste card")}</span>
+              <select ref={cardSelect} aria-label={t("Taste card")} value={card ? cardSlug(card) : ''} onChange={e => selectCard(e.target.value || null)} className={`w-full bg-transparent border rounded-md px-2 py-2 text-sm ${card ? 'border-primary text-primary font-medium' : 'border-border'}`}>
+                <option value="">{myCard ? `${myCard.emoji} ${t('My taste')} · ${countryName(myCard.name, lang)}` : t('My taste')}</option>
+                {tasteCards.map(c => <option key={c.name} value={cardSlug(c)}>{c.emoji} {countryName(c.name, lang)}{c === myCard ? ` · ${t('my card')}` : ''}</option>)}
+              </select>
+              <span className="text-xs text-muted-foreground">{t("See places that fit a friend's taste card.")}</span>
+            </label>
+            <label className="flex flex-col gap-2">
               <span className="text-sm font-semibold">{t("Search")}</span>
               <span className="flex items-center gap-2 border border-border rounded-md px-2">
                 <Search className="w-4 h-4 text-muted-foreground" />
@@ -192,7 +220,7 @@ export default function Explore() {
                   <input type="range" min={0} max={10} step={1} value={mood[k]} aria-label={tasteLabel(k)} onChange={e => changeMood({ ...mood, [k]: Number(e.target.value) })} className="accent-primary w-full" />
                 </label>
               ))}
-              {moodChanged && <button onClick={() => changeMood(profileMood)} className="self-start text-xs font-medium text-primary underline">{t("Reset to my taste profile")}</button>}
+              {moodChanged && <button onClick={() => changeMood(null)} className="self-start text-xs font-medium text-primary underline">{t(card ? 'Reset to this taste card' : 'Reset to my taste profile')}</button>}
             </div>
             <label className="flex flex-col gap-2">
               <span className="text-sm font-semibold">{t("Food type")}</span>

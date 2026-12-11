@@ -42,3 +42,5 @@
 - [x] Add five Coming soon city tabs without venue data; exclude Taipei. Verified EN/KO on desktop/mobile, refresh, no venue downloads and existing Seoul list.
 
 - [x] Add New York/Dubai Coming soon tabs and Mega City/Gourmet City package descriptions after Rome; EN/KO desktop/mobile, refresh, no venue loading and existing Seoul list verified; 37 tests pass.
+- [x] Show own taste card on Explore and add a 16-card Taste card filter (URL `card`); EN desktop/mobile verified.
+- [ ] Same-card popularity: count likes per taste card (needs likes stored in Lovable Cloud; waits on the owner's go-ahead).
