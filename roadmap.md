@@ -1,6 +1,6 @@
 # Open tasks
 
-- [x] Fold chains into one card per brand per city with expandable branches; UK/SG Iconic Brand, Local chain and Global chain tags plus Brand filter in every city; 47 tests pass, desktop/mobile checked. Open question: hide global chains from the default list?
+- [x] Fold chains into one card per brand per city with expandable branches; UK/SG Iconic Brand, Local chain and Global chain tags plus Brand filter in every city; 47 tests pass, desktop/mobile checked. Global chains hidden from the default list (shown via filter, name search, Saved).
 
 - [x] Exclude 95 more London listings inside confirmed delivery-only facilities (Deliveroo Editions, Encore Kitchens, Cloud iX, Deliveroo sites); unconfirmed sites kept.
 

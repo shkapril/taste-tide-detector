@@ -38,7 +38,8 @@ describe('chain brands', () => {
     expect([gails, costa, subway, luigi].map(v => matchesBrandFilter(v, 'iconic'))).toEqual([true, false, false, false]);
     expect([gails, costa, subway, luigi].map(v => matchesBrandFilter(v, 'local'))).toEqual([false, true, false, false]);
     expect([gails, costa, subway, luigi].map(v => matchesBrandFilter(v, 'global'))).toEqual([false, false, true, false]);
-    expect([gails, costa, subway, luigi].every(v => matchesBrandFilter(v, 'all'))).toBe(true);
+    // The default list hides global chains; they show only under their own filter.
+    expect([gails, costa, subway, luigi].map(v => matchesBrandFilter(v, 'all'))).toEqual([true, true, false, true]);
   });
   test('London chains fold into far fewer cards than branches', async () => {
     const london = (await loadCityVenues('London')).map(venue => ({ venue }));

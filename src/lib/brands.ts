@@ -87,9 +87,10 @@ export function brandOf(venue: Venue): VenueBrand | null {
 export type BrandFilter = 'all' | 'independent' | BrandTier;
 export const brandFilters: BrandFilter[] = ['all', 'independent', 'iconic', 'local', 'global'];
 export const brandFilterFromParam = (value: string | null): BrandFilter => brandFilters.includes(value as BrandFilter) ? value as BrandFilter : 'all';
+/** "all" is the default browsing list: it leaves out global chains, which appear only under their own filter. */
 export function matchesBrandFilter(venue: Venue, filter: BrandFilter): boolean {
-  if (filter === 'all') return true;
   const b = brandOf(venue);
+  if (filter === 'all') return b?.tier !== 'global';
   return filter === 'independent' ? !b : b?.tier === filter;
 }
 

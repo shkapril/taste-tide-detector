@@ -62,7 +62,8 @@ export default function Explore() {
   // Only one page of cards is rendered; any filter or mood change returns to page 1.
   // A chain shows as one card with its branches folded inside; saved places stay separate because each was saved on its own.
   const cards = useMemo(() => {
-    const rows = nameSearch || brandFilter === 'all' ? visible : visible.filter(r => matchesBrandFilter(r.venue, brandFilter));
+    // Name searches and the saved list always show global chains; otherwise they appear only under their own filter.
+    const rows = nameSearch || (savedOnly && brandFilter === 'all') ? visible : visible.filter(r => matchesBrandFilter(r.venue, brandFilter));
     return savedOnly && !nameSearch ? rows.map(r => ({ ...r, brand: brandOf(r.venue), branches: [r] })) : clusterBrands(rows);
   }, [visible, nameSearch, brandFilter, savedOnly]);
   const { rows: shown, page, pages } = paginate(cards, Number(params.get('page')));
