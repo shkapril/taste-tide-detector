@@ -1,5 +1,8 @@
 # Open tasks
 
+- [x] Import Seoul 모범음식점 (2,698 places, 25 districts, Seoul Open Data Plaza) tagged Exemplary Restaurant / 모범음식점; 58 tests pass, EN/KO checked.
+- [ ] Seoul 위생등급 우수업소 and 서울 미래유산 tags, and the full 일반음식점·휴게음식점·제과점 licence list: the licence list needs a Seoul Open Data API key from the user (the key-free sample returns 5 rows).
+
 - [x] Food type and price (£/₩/$ ×1–4, estimated) filters below the mood sliders; price shown on cards and detail. 54 tests pass; EN/KO, desktop/mobile checked. Waiting on the user's answer about estimated vs confirmed-only prices.
 
 - [x] Country-free Iconic / 아이코닉 labels; Noxy Brothers, Hagen Espresso Bar, Redemption Roasters, Saint Espresso, Rosslyn Coffee and Arome Bakery registered. 49 tests pass; EN/KO, detail and mobile grouping checked.

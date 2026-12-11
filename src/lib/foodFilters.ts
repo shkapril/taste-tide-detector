@@ -7,13 +7,13 @@ import { brandOf, cityCountry, type Country } from './brands';
  */
 export interface FoodGroup { id: string; en: string; ko: string; cuisines: string[] }
 export const foodGroups: FoodGroup[] = [
-  { id: 'korean', en: 'Korean', ko: '한식', cuisines: ['Korean', 'Korean table', 'Korean soup', 'Korean grill', 'Korean duck', 'Korean noodles & dumplings', 'Spicy Korean seafood stew', 'Korean Beef Ribs', 'Korean Beef BBQ', "Korean Table d'hôte", 'Modern Korean', 'New Korean', 'Hanwoo Omakase', 'Jokbal & bossam'] },
+  { id: 'korean', en: 'Korean', ko: '한식', cuisines: ['Korean', 'Korean table', 'Korean soup', 'Korean grill', 'Korean duck', 'Korean noodles & dumplings', 'Spicy Korean seafood stew', 'Korean Beef Ribs', 'Korean Beef BBQ', "Korean Table d'hôte", 'Modern Korean', 'New Korean', 'Hanwoo Omakase', 'Jokbal & bossam', 'Korean street food', 'Shabu-shabu', 'Korean chicken', 'Grilled eel & fish'] },
   { id: 'japanese', en: 'Japanese', ko: '일식', cuisines: ['Japanese', 'Japanese noodles', 'Japanese seafood', 'Japanese Kaiseki', 'Modern Japanese', 'Sushi', 'Pork cutlet'] },
   { id: 'chinese', en: 'Chinese', ko: '중식', cuisines: ['Chinese', 'Beijing Chinese', 'Cantonese & dim sum', 'Xiao long bao', 'Taiwanese dumplings', 'Dim sum', 'Dim sum & dumplings'] },
   { id: 'southeast-asian', en: 'Southeast Asian', ko: '동남아 요리', cuisines: ['Thai', 'Vietnamese', 'Malay & Indonesian', 'Peranakan', 'Laksa', 'Bak kut teh', 'Hainanese chicken rice', 'Chilli crab & seafood', 'Hawker classics'] },
   { id: 'indian', en: 'Indian', ko: '인도 요리', cuisines: ['Indian'] },
   { id: 'italian', en: 'Italian & pizza', ko: '이탈리안·피자', cuisines: ['Italian', 'Italian (Venetian)', 'Pizza', 'Neapolitan Pizza'] },
-  { id: 'european', en: 'European', ko: '유럽 요리', cuisines: ['French', 'Modern European', 'Spanish tapas', 'Greek', 'Contemporary', 'Innovative Cuisine'] },
+  { id: 'european', en: 'European', ko: '유럽 요리', cuisines: ['French', 'Modern European', 'Spanish tapas', 'Greek', 'Contemporary', 'Innovative Cuisine', 'Western'] },
   { id: 'middle-eastern', en: 'Middle Eastern & Turkish', ko: '중동·터키 요리', cuisines: ['Middle Eastern', 'Turkish', 'Turkish grill'] },
   { id: 'latin-caribbean', en: 'Mexican & Caribbean', ko: '멕시코·카리브 요리', cuisines: ['Mexican', 'Caribbean'] },
   { id: 'african', en: 'African', ko: '아프리카 요리', cuisines: ['West African', 'Ethiopian'] },
@@ -24,7 +24,7 @@ export const foodGroups: FoodGroup[] = [
   { id: 'plant-based', en: 'Plant-based', ko: '채식·비건', cuisines: ['Plant-based', 'Vegetarian'] },
 ];
 /** Cuisine lines that say nothing about the food, so they sit under no food type. */
-export const unsortedCuisines = ['Restaurant', 'Mixed menu'];
+export const unsortedCuisines = ['Restaurant', 'Mixed menu', 'Buffet'];
 
 const groupByCuisine = new Map(foodGroups.flatMap(g => g.cuisines.map(c => [c, g.id] as const)));
 /** The first part of the cuisine line names the food; hawker centres add stall counts after it. */
@@ -59,7 +59,7 @@ export function priceRange(level: PriceLevel, city: City): string {
 export const priceLevelsFromParam = (value: string | null): PriceLevel[] =>
   priceLevels.filter(level => (value ?? '').split(',').includes(String(level)));
 
-const cheap = new Set(['Café', 'Coffee house', 'Bakery', 'Kaya toast & kopi', 'Takeaway', 'Fried & grilled chicken', 'Sandwiches & salads', 'Fish & chips', 'Dessert', 'Dessert & patisserie', 'Kueh & cakes', 'Korean soup', 'Korean noodles & dumplings', 'Korean table', 'Pork cutlet', 'Hainanese chicken rice', 'Laksa', 'Hawker classics']);
+const cheap = new Set(['Korean street food', 'Café', 'Coffee house', 'Bakery', 'Kaya toast & kopi', 'Takeaway', 'Fried & grilled chicken', 'Sandwiches & salads', 'Fish & chips', 'Dessert', 'Dessert & patisserie', 'Kueh & cakes', 'Korean soup', 'Korean noodles & dumplings', 'Korean table', 'Pork cutlet', 'Hainanese chicken rice', 'Laksa', 'Hawker classics']);
 const upscale = new Set(['French', 'Modern European', 'Italian (Venetian)', 'Spanish tapas', 'Contemporary', 'Sushi', 'Japanese seafood', 'Korean Beef Ribs', 'Korean Beef BBQ', "Korean Table d'hôte", 'Modern Korean', 'New Korean', 'Beijing Chinese', 'Chilli crab & seafood']);
 const fine = new Set(['Japanese Kaiseki', 'Modern Japanese', 'Hanwoo Omakase', 'Innovative Cuisine']);
 /** Chains whose prices differ from what their food type suggests. */

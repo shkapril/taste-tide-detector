@@ -70,7 +70,8 @@ const cuisineKo: Record<string, string> = {
   Vegetarian: '채식', 'Chilli crab & seafood': '칠리 크랩·해산물', 'Bak kut teh': '바쿠테', 'Malay & Indonesian': '말레이·인도네시아 요리',
   'Taiwanese dumplings': '대만식 만두', Laksa: '락사', 'Dim sum': '딤섬', 'Dim sum & dumplings': '딤섬·만두',
   'Kueh & cakes': '쿠에·케이크', 'Tea salon': '티 살롱', Peranakan: '페라나칸 요리', 'Mixed menu': '다양한 메뉴',
-  'Hawker classics': '호커 대표 메뉴',
+  'Hawker classics': '호커 대표 메뉴', 'Korean street food': '분식', 'Shabu-shabu': '샤브샤브', 'Korean chicken': '닭요리',
+  'Grilled eel & fish': '장어·생선구이', Western: '양식', Buffet: '뷔페',
 };
 
 const hawkerFoodKo: Record<string, string> = {
@@ -88,7 +89,7 @@ const menuKo: Record<string, string> = {
 };
 
 const designationKo: Record<string, string> = {
-  'Blue Ribbon 3': '블루리본 3개', 'Baeknyeon-gage': '백년가게', 'FSA hygiene 5': 'FSA 위생등급 5', 'FSA hygiene 4': 'FSA 위생등급 4',
+  'Blue Ribbon 3': '블루리본 3개', 'Exemplary Restaurant': '모범음식점', 'Baeknyeon-gage': '백년가게', 'FSA hygiene 5': 'FSA 위생등급 5', 'FSA hygiene 4': 'FSA 위생등급 4',
   'FSA hygiene 3 · good hygienic food handling': 'FSA 위생등급 3 · 위생적 취급 우수',
   'FSA hygiene 3 · good cleanliness': 'FSA 위생등급 3 · 청결도 우수',
   'SFA Grade A': 'SFA A등급', 'SFA Grade B': 'SFA B등급', 'NEA hawker centre': 'NEA 호커 센터',
