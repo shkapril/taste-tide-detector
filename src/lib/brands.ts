@@ -40,6 +40,10 @@ export const brands: Brand[] = [
   ukIcon('Pizza Pilgrims', '^pizza pilgrims\\b'), ukIcon('The Ivy', '^the ivy\\b'), ukIcon('Wahaca', '^wahaca\\b'),
   ukIcon('Kricket', '^kricket\\b'), ukIcon('Blacklock', '^blacklock\\b'), ukIcon('Leon', '^leon\\b'), ukIcon('itsu', '^itsu\\b'),
   ukIcon('Hotel Chocolat', '^hotel chocolat\\b'),
+  // Boutique cafe/bakery signatures: match curated brands, not generic cafe names.
+  ukIcon('Noxy Brothers', '^noxy brothers\\b'), ukIcon('Hagen Espresso Bar', '^hagen espresso bars?\\b'),
+  ukIcon('Redemption Roasters', '^redemption roasters\\b'), ukIcon('Saint Espresso', '^saint espresso\\b'),
+  ukIcon('Rosslyn Coffee', '^rosslyn coffee\\b'), ukIcon('Arome Bakery', '^arome bakery\\b'),
   uk('Costa Coffee', '^costa\\b(?! (verde|azul|del|brava|rica)\\b)'), uk('Caffè Nero', '^caffe nero\\b'), uk("Morley's", '^morleys\\b'), uk("Pepe's Piri Piri", '^pepes\\b'),
   uk('Black Sheep Coffee', '^black sheep coffee\\b'), uk('Benugo', '^benugo\\b'), uk('Wasabi', '^wasabi\\b(?! tei)'),
   uk("Sam's Chicken", '^sams chicken\\b'), uk('Chicken Cottage', '^chicken cottage\\b'), uk('Fireaway', '^fireaway\\b'),

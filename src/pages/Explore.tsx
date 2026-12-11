@@ -1,7 +1,7 @@
 import { useLang, useT } from '@/lib/i18n';
 import { venueDisplayName } from '@/lib/venueNames';
 import { areaName, brandTierName, cityName, cuisineName, designationName, koreanSearchText, menuName } from '@/lib/placeText';
-import { brandFilterFromParam, brandFilters, brandOf, clusterBrands, cityCountry, countryFlag, matchesBrandFilter } from '@/lib/brands';
+import { brandFilterFromParam, brandFilters, brandOf, clusterBrands, matchesBrandFilter } from '@/lib/brands';
 import { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Heart, MapPin, Search } from 'lucide-react';
@@ -174,7 +174,7 @@ export default function Explore() {
             <div className="flex flex-col gap-2">
               <span className="text-sm font-semibold">{t("Brand")}</span>
               <div role="group" aria-label="Brand type" className="flex flex-wrap gap-1.5">
-                {brandFilters.map(value => <button key={value} aria-pressed={brandFilter === value} onClick={() => setParam('brand', value === 'all' ? null : value)} className={`text-xs font-medium px-3 py-1.5 rounded-full ${brandFilter === value ? 'bg-primary text-primary-foreground' : 'bg-secondary'}`}>{value === 'iconic' ? `${countryFlag[cityCountry[city]]} ` : ''}{t(value === 'all' ? 'All' : value === 'independent' ? 'Independent' : value === 'iconic' ? 'Iconic' : value === 'local' ? 'Local chains' : 'Global chains')}</button>)}
+                {brandFilters.map(value => <button key={value} aria-pressed={brandFilter === value} onClick={() => setParam('brand', value === 'all' ? null : value)} className={`text-xs font-medium px-3 py-1.5 rounded-full ${brandFilter === value ? 'bg-primary text-primary-foreground' : 'bg-secondary'}`}>{t(value === 'all' ? 'All' : value === 'independent' ? 'Independent' : value === 'iconic' ? 'Iconic' : value === 'local' ? 'Local chains' : 'Global chains')}</button>)}
               </div>
             </div>
             <div className="flex flex-col gap-3">
@@ -211,7 +211,7 @@ export default function Explore() {
                   </div>
                   <div className="min-w-0 flex flex-col gap-1">
                     <h3 className="text-lg font-medium">{chain ? brand!.name : <Link to={`/explore/${venue.id}`} className="hover:text-primary">{venueDisplayName(venue, lang)}</Link>}</h3>
-                    <p className="text-sm text-muted-foreground flex flex-wrap gap-x-3"><span>{cuisineName(venue.cuisine ?? venue.kind, lang)}</span>{chain ? <span>{t('{n} branches in {city}', { n: branches.length, city: cityName(venue.city, lang) })}</span> : <><span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{areaName(venue.area, lang)}</span>{venue.designation && <span className="text-xs font-medium px-2 rounded-full bg-accent/40 text-foreground">{designationName(venue.designation, lang)}</span>}</>}{brand && <span className={`text-xs font-medium px-2 rounded-full ${brand.tier === 'iconic' ? 'bg-primary/10 text-primary' : 'bg-secondary text-foreground'}`}>{brand.tier === 'iconic' ? `${countryFlag[brand.country]} ` : ''}{brandTierName(brand.tier, brand.country, lang)}</span>}{menus.length > 1 && <span>{t("{n} menus fit you", { n: menus.length })}</span>}</p>
+                    <p className="text-sm text-muted-foreground flex flex-wrap gap-x-3"><span>{cuisineName(venue.cuisine ?? venue.kind, lang)}</span>{chain ? <span>{t('{n} branches in {city}', { n: branches.length, city: cityName(venue.city, lang) })}</span> : <><span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{areaName(venue.area, lang)}</span>{venue.designation && <span className="text-xs font-medium px-2 rounded-full bg-accent/40 text-foreground">{designationName(venue.designation, lang)}</span>}</>}{brand && <span className={`text-xs font-medium px-2 rounded-full ${brand.tier === 'iconic' ? 'bg-primary/10 text-primary' : 'bg-secondary text-foreground'}`}>{brandTierName(brand.tier, brand.country, lang)}</span>}{menus.length > 1 && <span>{t("{n} menus fit you", { n: menus.length })}</span>}</p>
                     {nameSearch && !chain && <p className="text-xs text-muted-foreground">{cityName(venue.city, lang)}</p>}
                     {menu ? <>
                       {!venue.estimated && <p className="text-xs font-semibold text-primary">{t('Best pick: {menu}', { menu: menuName(menu.name, lang) })}</p>}

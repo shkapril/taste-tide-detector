@@ -140,10 +140,9 @@ export function menuName(name: string, lang: Lang): string {
 export const designationName = (designation: string, lang: Lang) => pick(designationKo, designation, lang);
 export const ingredientName = (slug: string, lang: Lang) => lang === 'ko' ? ingredientKo[slug] ?? slug.replace(/_/g, ' ') : slug.replace(/_/g, ' ');
 
-const countryKo: Record<string, string> = { UK: '영국', SG: '싱가포르', KR: '한국' };
-/** Badge text for a chain: iconic brands carry their home country, e.g. "UK Iconic Brand". */
-export const brandTierName = (tier: 'iconic' | 'local' | 'global', country: string, lang: Lang) =>
-  tier === 'iconic' ? (lang === 'ko' ? `${countryKo[country] ?? country} 대표 브랜드` : `${country} Iconic Brand`)
+/** Keep signature-brand badges country-free across cities. */
+export const brandTierName = (tier: 'iconic' | 'local' | 'global', _country: string, lang: Lang) =>
+  tier === 'iconic' ? (lang === 'ko' ? '아이코닉' : 'Iconic')
     : tier === 'local' ? (lang === 'ko' ? '현지 체인' : 'Local chain') : (lang === 'ko' ? '글로벌 체인' : 'Global chain');
 
 /** Korean area and category words for a venue, so Korean search terms find it too. */

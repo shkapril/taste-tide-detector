@@ -256,7 +256,7 @@ export const ko: Record<string, string> = {
   'Page {page} of {pages}': '{page} / {pages} 페이지',
   'Brand': '브랜드',
   'Independent': '개별 맛집',
-  'Iconic': '대표 브랜드',
+  'Iconic': '아이코닉',
   'Local chains': '현지 체인',
   'Global chains': '글로벌 체인',
   '{n} branches in {city}': '{city} {n}개 지점',

@@ -6,6 +6,22 @@ import { loadCityVenues } from '../src/data/cityVenues';
 const place = (id: string, name: string, city: Venue['city']): Venue => ({ id, name, city, area: '', kind: 'Restaurant', address: '', source: '', checkedAt: '', menus: [] });
 
 describe('chain brands', () => {
+  test('curated boutique cafe and bakery brands are iconic without a branch minimum', () => {
+    for (const name of ['Noxy Brothers - Spitalfields', 'Hagen Espresso Bar', 'HAGEN ESPRESSO BARS', 'Redemption Roasters', 'Saint Espresso', 'Rosslyn Coffee', 'Arôme Bakery']) {
+      expect(brandOf(place(name, name, 'London'))?.tier).toBe('iconic');
+      expect(matchesBrandFilter(place(name, name, 'London'), 'iconic')).toBe(true);
+    }
+    expect(brandOf(place('unrelated', 'Arome Cafe', 'London'))).toBeNull();
+  });
+  test('London boutique branches fold into one iconic card while keeping branch IDs', async () => {
+    const london = await loadCityVenues('London');
+    const noxy = london.filter(v => brandOf(v)?.name === 'Noxy Brothers');
+    expect(noxy).toHaveLength(4);
+    const cards = clusterBrands(noxy.map(venue => ({ venue })));
+    expect(cards).toHaveLength(1);
+    expect(cards[0].brand?.tier).toBe('iconic');
+    expect(cards[0].branches.map(b => b.venue.id)).toEqual(noxy.map(v => v.id));
+  });
   test('a home-country brand is iconic or local at home and a global chain abroad', () => {
     expect(brandOf(place('1', "GAIL's Bakery Southbank", 'London'))).toEqual({ name: "Gail's", tier: 'iconic', country: 'UK' });
     expect(brandOf(place('2', 'Costa Coffee @ Tesco', 'London'))?.tier).toBe('local');

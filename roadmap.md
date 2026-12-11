@@ -1,5 +1,7 @@
 # Open tasks
 
+- [x] Country-free Iconic / 아이코닉 labels; Noxy Brothers, Hagen Espresso Bar, Redemption Roasters, Saint Espresso, Rosslyn Coffee and Arome Bakery registered. 49 tests pass; EN/KO, detail and mobile grouping checked.
+
 - [x] Fold chains into one card per brand per city with expandable branches; UK/SG Iconic Brand, Local chain and Global chain tags plus Brand filter in every city; 47 tests pass, desktop/mobile checked. Global chains hidden from the default list (shown via filter, name search, Saved).
 
 - [x] Exclude 95 more London listings inside confirmed delivery-only facilities (Deliveroo Editions, Encore Kitchens, Cloud iX, Deliveroo sites); unconfirmed sites kept.
