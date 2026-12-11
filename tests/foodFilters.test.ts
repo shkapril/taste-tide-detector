@@ -28,6 +28,13 @@ describe('price filter', () => {
 });
 
 describe('food type filter', () => {
+  test('cafés and bakeries share one food filter in every city', () => {
+    for (const city of ['London', 'Seoul', 'Singapore'] as const) {
+      const venues = [place({ city, cuisine: 'Café' }), place({ city, cuisine: 'Bakery' })];
+      expect(venues.map(foodGroupOf)).toEqual(['cafe', 'cafe']);
+      expect(foodGroupsIn(venues).map(g => g.id)).toEqual(['cafe']);
+    }
+  });
   test('every cuisine in the data belongs to a food type, apart from lines that name no food', async () => {
     const venues = await loadAllVenues();
     const unsorted = new Set(venues.filter(v => foodGroupOf(v) === null).map(v => v.cuisine ?? v.kind));

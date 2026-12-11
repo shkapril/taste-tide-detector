@@ -18,8 +18,8 @@ export const foodGroups: FoodGroup[] = [
   { id: 'latin-caribbean', en: 'Mexican & Caribbean', ko: '멕시코·카리브 요리', cuisines: ['Mexican', 'Caribbean'] },
   { id: 'african', en: 'African', ko: '아프리카 요리', cuisines: ['West African', 'Ethiopian'] },
   { id: 'fast-food', en: 'Burgers, chicken & takeaway', ko: '버거·치킨·테이크아웃', cuisines: ['Burgers & grill', 'Burger & grill', 'Fried & grilled chicken', 'Fish & chips', 'Sandwiches & salads', 'Takeaway'] },
-  { id: 'pub', en: 'Pubs & bars', ko: '펍·바', cuisines: ['Pub & bar', 'British pub'] },
-  { id: 'cafe', en: 'Cafés & bakeries', ko: '카페·베이커리', cuisines: ['Café', 'Coffee house', 'Bakery', 'Tea salon', 'Kaya toast & kopi'] },
+  { id: 'pub', en: 'Pubs, bars & hof', ko: '펍·바·호프', cuisines: ['Pub & bar', 'British pub'] },
+  { id: 'cafe', en: 'Cafés & bakeries', ko: '카페·빵집', cuisines: ['Café', 'Coffee house', 'Bakery', 'Tea salon', 'Kaya toast & kopi'] },
   { id: 'dessert', en: 'Desserts', ko: '디저트', cuisines: ['Dessert & patisserie', 'Dessert', 'Chocolate shop', 'Chocolate', 'Kueh & cakes'] },
   { id: 'plant-based', en: 'Plant-based', ko: '채식·비건', cuisines: ['Plant-based', 'Vegetarian'] },
 ];
