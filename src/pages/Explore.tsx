@@ -2,6 +2,7 @@ import { useLang, useT } from '@/lib/i18n';
 import { venueDisplayName } from '@/lib/venueNames';
 import { areaName, brandTierName, cityName, cuisineName, designationName, koreanSearchText, menuName } from '@/lib/placeText';
 import { brandFilterFromParam, brandFilters, brandOf, clusterBrands, matchesBrandFilter } from '@/lib/brands';
+import { foodGroupFromParam, foodGroupOf, foodGroupsIn, priceLabel, priceLevel, priceLevels, priceLevelsFromParam, priceRange, type PriceLevel } from '@/lib/foodFilters';
 import { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Heart, MapPin, Search } from 'lucide-react';
@@ -29,6 +30,7 @@ export default function Explore() {
     const next = new URLSearchParams(prev);
     if (value === defaultCity) next.delete('city'); else next.set('city', value);
     if (value !== 'Singapore' && next.get('type') === 'Hawker centre') next.delete('type');
+    next.delete('food');
     next.delete('page');
     return next;
   }, { replace: true });
@@ -39,6 +41,8 @@ export default function Explore() {
   const query = params.get('q') ?? '';
   const savedOnly = params.get('saved') === '1';
   const brandFilter = brandFilterFromParam(params.get('brand'));
+  const food = foodGroupFromParam(params.get('food'));
+  const prices = priceLevelsFromParam(params.get('price'));
   const [openBrand, setOpenBrand] = useState<string | null>(null);
   const setParam = (key: string, value: string | null) => setParams(prev => { const next = new URLSearchParams(prev); if (value) next.set(key, value); else next.delete(key); next.delete('page'); return next; }, { replace: true });
 
@@ -49,6 +53,8 @@ export default function Explore() {
   const allPlaces = useQuery({ queryKey: ['venues', 'all'], queryFn: loadAllVenues, staleTime: Infinity, enabled: searching });
   const places = comingSoon ? NO_PLACES : (searching && allPlaces.data) || cityPlaces.data || NO_PLACES;
   const loading = cityPlaces.isPending;
+  const foodOptions = useMemo(() => foodGroupsIn(cityPlaces.data ?? NO_PLACES), [cityPlaces.data]);
+  const togglePrice = (level: PriceLevel) => setParam('price', (prices.includes(level) ? prices.filter(p => p !== level) : [...prices, level].sort()).join(',') || null);
 
   const [saved, setSaved] = useState<string[]>(readSaved);
   const { scores, completed, prefs } = useMemo(readTasteProfile, []);
@@ -63,9 +69,11 @@ export default function Explore() {
   // A chain shows as one card with its branches folded inside; saved places stay separate because each was saved on its own.
   const cards = useMemo(() => {
     // Name searches and the saved list always show global chains; otherwise they appear only under their own filter.
-    const rows = nameSearch || (savedOnly && brandFilter === 'all') ? visible : visible.filter(r => matchesBrandFilter(r.venue, brandFilter));
+    // Food type and price narrow browsing and the saved list; a name search still finds a place whatever is selected.
+    const rows = nameSearch ? visible : visible.filter(r => ((savedOnly && brandFilter === 'all') || matchesBrandFilter(r.venue, brandFilter))
+      && (!food || foodGroupOf(r.venue) === food) && (!prices.length || prices.includes(priceLevel(r.venue))));
     return savedOnly && !nameSearch ? rows.map(r => ({ ...r, brand: brandOf(r.venue), branches: [r] })) : clusterBrands(rows);
-  }, [visible, nameSearch, brandFilter, savedOnly]);
+  }, [visible, nameSearch, brandFilter, savedOnly, food, prices.join()]);
   const { rows: shown, page, pages } = paginate(cards, Number(params.get('page')));
   const listRef = useRef<HTMLElement>(null);
   const goToPage = (value: number) => {
@@ -187,6 +195,20 @@ export default function Explore() {
               ))}
               {moodChanged && <button onClick={() => changeMood(profileMood)} className="self-start text-xs font-medium text-primary underline">{t("Reset to my taste profile")}</button>}
             </div>
+            <label className="flex flex-col gap-2">
+              <span className="text-sm font-semibold">{t("Food type")}</span>
+              <select aria-label={t("Food type")} value={food ?? ''} onChange={e => setParam('food', e.target.value || null)} className="w-full bg-transparent border border-border rounded-md px-2 py-2 text-sm">
+                <option value="">{t("All food types")}</option>
+                {foodOptions.map(group => <option key={group.id} value={group.id}>{group[lang]}</option>)}
+              </select>
+            </label>
+            <div className="flex flex-col gap-2">
+              <span className="text-sm font-semibold">{t("Price")}</span>
+              <div role="group" aria-label={t("Price")} className="flex flex-wrap gap-1.5">
+                {priceLevels.map(level => <button key={level} aria-pressed={prices.includes(level)} title={priceRange(level, city)} onClick={() => togglePrice(level)} className={`text-xs font-medium px-3 py-1.5 rounded-full tracking-wider ${prices.includes(level) ? 'bg-primary text-primary-foreground' : 'bg-secondary'}`}>{priceLabel(level, city)}</button>)}
+              </div>
+              <span className="text-xs text-muted-foreground">{t("Estimated per person, based on food type.")}</span>
+            </div>
             <p className="text-xs text-muted-foreground">{t("Dishes with ingredients you avoid are already hidden.")}</p>
           </aside>
 
@@ -211,7 +233,7 @@ export default function Explore() {
                   </div>
                   <div className="min-w-0 flex flex-col gap-1">
                     <h3 className="text-lg font-medium">{chain ? brand!.name : <Link to={`/explore/${venue.id}`} className="hover:text-primary">{venueDisplayName(venue, lang)}</Link>}</h3>
-                    <p className="text-sm text-muted-foreground flex flex-wrap gap-x-3"><span>{cuisineName(venue.cuisine ?? venue.kind, lang)}</span>{chain ? <span>{t('{n} branches in {city}', { n: branches.length, city: cityName(venue.city, lang) })}</span> : <><span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{areaName(venue.area, lang)}</span>{venue.designation && <span className="text-xs font-medium px-2 rounded-full bg-accent/40 text-foreground">{designationName(venue.designation, lang)}</span>}</>}{brand && <span className={`text-xs font-medium px-2 rounded-full ${brand.tier === 'iconic' ? 'bg-primary/10 text-primary' : 'bg-secondary text-foreground'}`}>{brandTierName(brand.tier, brand.country, lang)}</span>}{menus.length > 1 && <span>{t("{n} menus fit you", { n: menus.length })}</span>}</p>
+                    <p className="text-sm text-muted-foreground flex flex-wrap gap-x-3"><span>{cuisineName(venue.cuisine ?? venue.kind, lang)}</span><span title={t("Estimated price range")} className="tracking-wider">{priceLabel(priceLevel(venue), venue.city)}</span>{chain ? <span>{t('{n} branches in {city}', { n: branches.length, city: cityName(venue.city, lang) })}</span> : <><span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{areaName(venue.area, lang)}</span>{venue.designation && <span className="text-xs font-medium px-2 rounded-full bg-accent/40 text-foreground">{designationName(venue.designation, lang)}</span>}</>}{brand && <span className={`text-xs font-medium px-2 rounded-full ${brand.tier === 'iconic' ? 'bg-primary/10 text-primary' : 'bg-secondary text-foreground'}`}>{brandTierName(brand.tier, brand.country, lang)}</span>}{menus.length > 1 && <span>{t("{n} menus fit you", { n: menus.length })}</span>}</p>
                     {nameSearch && !chain && <p className="text-xs text-muted-foreground">{cityName(venue.city, lang)}</p>}
                     {menu ? <>
                       {!venue.estimated && <p className="text-xs font-semibold text-primary">{t('Best pick: {menu}', { menu: menuName(menu.name, lang) })}</p>}
@@ -269,6 +291,7 @@ export default function Explore() {
         <footer className="text-xs text-muted-foreground space-y-1.5 max-w-[70ch]">
           <p>{t("Matches compare your completed tastes with estimated menu taste profiles, not customer ratings. Places marked “cuisine estimate” have no digitised menu yet, so they are matched on dishes typical of their cuisine.")}</p>
           <p>{t("Ingredient lists are estimates, not certified allergen information. Confirm ingredients and cross-contact with the venue before ordering.")}</p>
+          <p>{t("Price ranges are estimates based on food type, not a venue's actual prices.")}</p>
           <p>{t("Likes are saved on this device only.")}</p>
         </footer>
       </div>

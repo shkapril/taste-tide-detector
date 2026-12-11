@@ -1,5 +1,7 @@
 # Open tasks
 
+- [x] Food type and price (£/₩/$ ×1–4, estimated) filters below the mood sliders; price shown on cards and detail. 54 tests pass; EN/KO, desktop/mobile checked. Waiting on the user's answer about estimated vs confirmed-only prices.
+
 - [x] Country-free Iconic / 아이코닉 labels; Noxy Brothers, Hagen Espresso Bar, Redemption Roasters, Saint Espresso, Rosslyn Coffee and Arome Bakery registered. 49 tests pass; EN/KO, detail and mobile grouping checked.
 
 - [x] Fold chains into one card per brand per city with expandable branches; UK/SG Iconic Brand, Local chain and Global chain tags plus Brand filter in every city; 47 tests pass, desktop/mobile checked. Global chains hidden from the default list (shown via filter, name search, Saved).
