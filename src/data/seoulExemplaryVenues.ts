@@ -6,7 +6,7 @@ import type { Venue, VenueMenu } from './venues';
 import { profiles as baseProfiles } from './importedVenues';
 
 type Profile = Omit<VenueMenu, 'name' | 'estimated'> & { label: string };
-const profiles: Record<string, Profile> = {
+export const profiles: Record<string, Profile> = {
   ...baseProfiles,
   bunsik: { label: 'Korean street food', taste: { sweet: 4, sour: 2, rich: 5, bitter: 0, salty: 6, spicy: 6, umami: 6 }, ingredients: ['rice', 'wheat_flour', 'fish', 'egg', 'chili_pepper', 'soy_sauce', 'soybean', 'sesame'], allergens: ['gluten', 'fish', 'eggs', 'soy', 'seeds'], diet: 'all-good' },
   shabu: { label: 'Shabu-shabu', taste: { sweet: 2, sour: 2, rich: 4, bitter: 0, salty: 5, spicy: 2, umami: 8 }, ingredients: ['beef', 'vegetables', 'mushroom', 'noodles', 'wheat_flour', 'soy_sauce', 'soybean'], allergens: ['meat', 'gluten', 'soy'], diet: 'all-good' },
@@ -16,7 +16,7 @@ const profiles: Record<string, Profile> = {
   buffet: { ...baseProfiles.mixed, label: 'Buffet' },
 };
 // The cuisine line shown for a profile when it differs from the profile's menu label.
-const cuisines: Record<string, string> = { mixed: 'Restaurant', burger: 'Burgers & grill' };
+export const cuisines: Record<string, string> = { mixed: 'Restaurant', burger: 'Burgers & grill' };
 
 const areas: string[] = ["Jongno-gu", "Jung-gu", "Yongsan-gu", "Seongdong-gu", "Gwangjin-gu", "Dongdaemun-gu", "Jungnang-gu", "Seongbuk-gu", "Gangbuk-gu", "Dobong-gu", "Nowon-gu", "Eunpyeong-gu", "Seodaemun-gu", "Mapo-gu", "Yangcheon-gu", "Gangseo-gu", "Guro-gu", "Geumcheon-gu", "Yeongdeungpo-gu", "Dongjak-gu", "Gwanak-gu", "Seocho-gu", "Gangnam-gu", "Songpa-gu", "Gangdong-gu"];
 const sources: string[] = ["OA-9832", "OA-10217", "OA-11218", "OA-10756", "OA-9909", "OA-10371", "OA-10294", "OA-11141", "OA-10910", "OA-10063", "OA-10987", "OA-10525", "OA-2303", "OA-11372", "OA-10833", "OA-9986", "OA-2294", "OA-10140", "OA-10448", "OA-10602", "OA-11526", "OA-11064", "OA-11295", "OA-11449", "OA-10679"];

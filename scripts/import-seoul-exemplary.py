@@ -155,7 +155,7 @@ import type { Venue, VenueMenu } from './venues';
 import { profiles as baseProfiles } from './importedVenues';
 
 type Profile = Omit<VenueMenu, 'name' | 'estimated'> & { label: string };
-const profiles: Record<string, Profile> = {
+export const profiles: Record<string, Profile> = {
   ...baseProfiles,
   bunsik: { label: 'Korean street food', taste: { sweet: 4, sour: 2, rich: 5, bitter: 0, salty: 6, spicy: 6, umami: 6 }, ingredients: ['rice', 'wheat_flour', 'fish', 'egg', 'chili_pepper', 'soy_sauce', 'soybean', 'sesame'], allergens: ['gluten', 'fish', 'eggs', 'soy', 'seeds'], diet: 'all-good' },
   shabu: { label: 'Shabu-shabu', taste: { sweet: 2, sour: 2, rich: 4, bitter: 0, salty: 5, spicy: 2, umami: 8 }, ingredients: ['beef', 'vegetables', 'mushroom', 'noodles', 'wheat_flour', 'soy_sauce', 'soybean'], allergens: ['meat', 'gluten', 'soy'], diet: 'all-good' },
@@ -165,7 +165,7 @@ const profiles: Record<string, Profile> = {
   buffet: { ...baseProfiles.mixed, label: 'Buffet' },
 };
 // The cuisine line shown for a profile when it differs from the profile's menu label.
-const cuisines: Record<string, string> = { mixed: 'Restaurant', burger: 'Burgers & grill' };
+export const cuisines: Record<string, string> = { mixed: 'Restaurant', burger: 'Burgers & grill' };
 '''
 FOOTER = '''
 const menus = Object.fromEntries(Object.entries(profiles).map(([key, { label, ...p }]) => [key, [{ ...p, name: `Typical ${label} dishes`, estimated: true }]]));
