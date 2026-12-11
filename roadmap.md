@@ -1,5 +1,7 @@
 # Open tasks
 
+- [x] Keep Heytea as a Global chain: bilingual matching, default-list exclusion, one card per city; London 8 / Seoul 2 branches and Korean search verified in the browser.
+
 - [x] Seoul cafés and bakeries: 19,590 added from the licence registers; 1,787 worldwide mega-chain branches dropped at import; Korean iconic/local brands registered and folded into one card each. 61 tests pass, Seoul list checked in the browser.
 - [x] London worldwide mega chains: remove the 11 approved brands everywhere (792 branches), including operator-prefixed branches; keep smaller foreign chains such as Chipotle and Five Guys and preserve exclusions on FSA reimport.
 

@@ -69,6 +69,7 @@ export const brands: Brand[] = [
   // South Korea
   // Seoul's worldwide mega chains (Starbucks, Dunkin', Gong Cha...) are dropped by scripts/import-seoul-licences.py.
   worldKo('Tim Hortons', '팀홀튼'), worldKo('Godiva', '고디바', '고디바', '^godiva\\b'), worldKo('ChaPanda', '차백도'), worldKo("Auntie Anne's", '앤티앤스', '앤티앤스', '^auntie annes\\b'),
+  worldKo('Heytea', '헤이티', '헤이티', '^hey ?tea\\b'),
   worldKo('Tartine Bakery', '타르틴', '타르틴', '^tartine bakery\\b'), worldKo('Gontran Cherrier', '곤트란쉐리에', '곤트란 ?쉐리에', '^gontran cherrier\\b'),
   // Signature and boutique cafes, bakeries and tea houses
   krIcon('Cafe Onion', '카페 어니언', '(카페 ?)?어니언 ?(안국|성수|미아|베이커리|$)', '^cafe onion\\b'), krIcon('London Bagel Museum', '런던베이글뮤지엄', '런던 ?베이글 ?뮤지엄', '^london ?bagel ?museum\\b'),

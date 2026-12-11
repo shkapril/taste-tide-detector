@@ -67,6 +67,28 @@ describe('chain brands', () => {
     expect(london.some(v => brandOf(v)?.name === 'Chipotle')).toBe(true);
     expect(london.some(v => brandOf(v)?.name === 'Five Guys')).toBe(true);
   });
+  test('Heytea remains a global chain with bilingual names and one card per city', async () => {
+    for (const city of ['London', 'Singapore', 'Seoul'] as const) {
+      for (const name of ['Heytea', 'HEY TEA', 'Heytea Holborn', 'Hey Tea Baker?s Street']) {
+        const venue = place(`${city}-${name}`, name, city);
+        expect(brandOf(venue)?.name).toBe('Heytea');
+        expect(brandOf(venue)?.tier).toBe('global');
+        expect(matchesBrandFilter(venue, 'all')).toBe(false);
+        expect(matchesBrandFilter(venue, 'global')).toBe(true);
+      }
+    }
+    const korean = { ...place('ko', 'HEYTEA', 'Seoul'), localName: '헤이티(HEYTEA) 가로수길점' };
+    expect(brandDisplayName(brandOf(korean)!, 'ko')).toBe('헤이티');
+    expect(brandOf(place('lookalike', 'Hey Teapot Cafe', 'London'))).toBeNull();
+    const london = (await loadCityVenues('London')).filter(v => brandOf(v)?.name === 'Heytea');
+    const seoul = (await loadCityVenues('Seoul')).filter(v => brandOf(v)?.name === 'Heytea');
+    expect(london).toHaveLength(8);
+    expect(seoul).toHaveLength(2);
+    const cards = clusterBrands([...london, ...seoul].map(venue => ({ venue })));
+    expect(cards).toHaveLength(2);
+    expect(cards.map(c => c.branches.length)).toEqual([8, 2]);
+    expect(cards.flatMap(c => c.branches.map(b => b.venue.id))).toEqual([...london, ...seoul].map(v => v.id));
+  });
   test('look-alike names stay independent', () => {
     for (const name of ['Costa Verde', "Wendy's Fish Bar", 'Popeyes Fish And Chips', "Leon's Grill", 'Wasabi Tei Japanese Cuisine', 'The Crown', 'Tian Tian Seafood Restaurant']) {
       expect(brandOf(place(name, name, 'London'))).toBeNull();
