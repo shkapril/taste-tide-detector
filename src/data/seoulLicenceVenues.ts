@@ -6,7 +6,7 @@ import type { Venue } from './venues';
 import { profiles, cuisines } from './seoulExemplaryVenues';
 
 const areas: string[] = ["Jongno-gu", "Jung-gu", "Yongsan-gu", "Seongdong-gu", "Gwangjin-gu", "Dongdaemun-gu", "Jungnang-gu", "Seongbuk-gu", "Gangbuk-gu", "Dobong-gu", "Nowon-gu", "Eunpyeong-gu", "Seodaemun-gu", "Mapo-gu", "Yangcheon-gu", "Gangseo-gu", "Guro-gu", "Geumcheon-gu", "Yeongdeungpo-gu", "Dongjak-gu", "Gwanak-gu", "Seocho-gu", "Gangnam-gu", "Songpa-gu", "Gangdong-gu"];
-const sources: string[] = ["OA-16094", "OA-16095", "OA-16040"];
+const sources: string[] = ["OA-16094", "OA-16095", "OA-16084"];
 const cafeKinds: string[] = ["bakery", "cafe", "dessert"];
 type Row = [id: string, name: string, localName: string | null, area: number, address: string, profile: string, register: number];
 const rows: Row[] = JSON.parse("[]");

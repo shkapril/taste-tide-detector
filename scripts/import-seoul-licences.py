@@ -20,7 +20,7 @@ API = 'http://openapi.seoul.go.kr:8088'
 PAGE = 1000  # the API's maximum rows per request
 # key: (API service, Korean name, dataset page id on data.seoul.go.kr)
 SERVICES = {'general': ('LOCALDATA_072404', '일반음식점', 'OA-16094'), 'rest': ('LOCALDATA_072405', '휴게음식점', 'OA-16095'),
-            'bakery': ('LOCALDATA_072218', '제과점', 'OA-16040')}
+            'bakery': ('LOCALDATA_072218', '제과점', 'OA-16084')}
 KEEP = ('MGTNO', 'OPNSFTEAMCODE', 'BPLCNM', 'RDNWHLADDR', 'SITEWHLADDR', 'UPTAENM', 'APVPERMYMD')
 DISTRICTS = list(ex.DISTRICTS)  # district office codes run 3000000 (종로구) to 3240000 (강동구) in this order
 AREAS = [v[2] for v in ex.DISTRICTS.values()]
