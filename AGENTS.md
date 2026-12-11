@@ -3,7 +3,7 @@
 - Quiz question selection stays Bayesian/adaptive by default; a comparison may only be force-served when it carries the `guaranteed` flag on its `quizData.ts` entry, so which questions a user sees is controlled by the dataset rather than by hard-coded question order.
 
 - Keep real venue/menu source links separate from editorial taste and ingredient estimates; estimates must never be presented as certified allergen data.
-- Restaurant recommendations compare only completed quiz dimensions, exclude avoided ingredients without quiz vegan overrides, and persist venue likes on-device until account support is explicitly requested.
+- Restaurant recommendations compare only completed quiz dimensions, exclude avoided ingredients without quiz vegan overrides, and keep venue likes on-device (anonymous per-card counts: src/lib/AGENTS.md).
 - Venue detail lives at /explore/:venueId; Explore filters (city, type, q, saved) live in URL search params so links and back navigation keep them.
 - Profile image export uses a fixed, offscreen character-and-radar canvas with static chart rendering and decoded images; this keeps private details out and capture independent of viewport and animation timing.
 - Imported venues (src/data/importedVenues.ts, generated from the cultural-cravings project) carry real names/addresses/sources but only one cuisine-level estimated menu flagged `estimated`; keep them out of "dishes matched to you" and omit their repeated matching-menu line on Explore cards. Preserve estimate disclosures in the footer and detail screen so typical-cuisine guesses are never shown as a venue's real menu.
@@ -38,4 +38,4 @@
 
 - Explore cards link to branch details. VenueDetail lists same-city brandOf branches, saves by ID and labels selected-branch data; keep Explore search in navigation state.
 
-- Explore's taste-card filter is src/lib/tasteCards.ts (URL `card`): a card's idealScores replace the mood baseline on all seven axes; the user's own card needs all seven tastes, and avoidances stay the user's.
+- Taste cards: see src/lib/AGENTS.md.

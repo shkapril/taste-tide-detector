@@ -64,11 +64,40 @@ export type Database = {
         }
         Relationships: []
       }
+      venue_likes: {
+        Row: {
+          card: string
+          created_at: string
+          device_id: string
+          venue_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          card: string
+          created_at?: string
+          device_id: string
+          venue_id: string
+        }
+        Update: {
+          card?: string
+          created_at?: string
+          device_id?: string
+          venue_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      get_card_likes: {
+        Args: { p_card: string }
+        Returns: {
+          likes: number
+          venue_id: string
+        }[]
+      }
       get_taste_stats: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -77,6 +106,10 @@ export type Database = {
           n: number
           sd: number
         }[]
+      }
+      sync_venue_likes: {
+        Args: { p_card: string; p_device: string; p_venues: string[] }
+        Returns: undefined
       }
     }
     Enums: {

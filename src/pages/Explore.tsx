@@ -4,12 +4,13 @@ import { venueDisplayName } from '@/lib/venueNames';
 import { areaName, brandTierName, cityName, cuisineName, designationName, koreanSearchText, menuName } from '@/lib/placeText';
 import { brandDisplayName, brandFilterFromParam, brandFilters, brandOf, clusterBrands, matchesBrandFilter } from '@/lib/brands';
 import { foodGroupFromParam, foodGroupOf, foodGroupsIn, priceLabel, priceLevel, priceLevels, priceLevelsFromParam, priceRange, type PriceLevel } from '@/lib/foodFilters';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { fetchCardLikes, shareLikes } from '@/lib/cardLikes';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Heart, MapPin, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem } from '@/components/ui/dropdown-menu';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { tasteKeys, cityPackages, primaryExploreCities, additionalExploreCities, exploreCityFromParam, isAvailableCity, cityFromParam, defaultCity, type ExploreCity, type City, type TasteKey, type Venue } from '@/data/venues';
 import { loadAllVenues, loadCityVenues } from '@/data/cityVenues';
 import { paginate, recommend, searchPlaces, toggleSaved } from '@/lib/recommendations';
@@ -90,12 +91,22 @@ export default function Explore() {
   const changeMood = (next: Record<TasteKey, number> | null) => { setMoodOverride(next); if (params.has('page')) setParam('page', null); };
   const topTastes = card ? cardTopTastes(card) : [...completed].sort((a, b) => (scores[b] ?? 0) - (scores[a] ?? 0)).slice(0, 3);
   const shownCard = card ?? myCard;
+  // Likes from people holding the card in view; counts only, never who liked.
+  const queryClient = useQueryClient();
+  const cardLikes = useQuery({ queryKey: ['card-likes', shownCard && cardSlug(shownCard)], queryFn: () => fetchCardLikes(cardSlug(shownCard!)), staleTime: 60_000, enabled: !!shownCard });
+  const likes = cardLikes.data ?? {};
+  const popular = useMemo(() => results.filter(r => r.venue.city === city && likes[r.venue.id]).sort((a, b) => likes[b.venue.id] - likes[a.venue.id]).slice(0, 4), [results, city, cardLikes.data]);
+  const detailPath = (id: string) => `/explore/${id}${card ? `?card=${cardSlug(card)}` : ''}`;
+  const shareSaved = (list: string[]) => shareLikes(list).then(() => queryClient.invalidateQueries({ queryKey: ['card-likes'] }));
+  // Likes saved before this device had a taste card are shared once it has one.
+  useEffect(() => { if (myCard) shareSaved(saved); }, [myCard]);
   const topDishes = results.filter(r => r.venue.city === city && r.match !== null && !r.venue.estimated).slice(0, 4);
 
   function save(id: string) {
     const next = toggleSaved(saved, id);
     setSaved(next);
     localStorage.setItem('savedTasteVenues', JSON.stringify(next));
+    shareSaved(next);
   }
 
   return (
@@ -130,7 +141,7 @@ export default function Explore() {
               {prefs.eatingStyle && <p className="text-sm text-muted-foreground capitalize">{t('Eating style')}: {t(prefs.eatingStyle === 'all-good' ? 'All Good' : prefs.eatingStyle.charAt(0).toUpperCase() + prefs.eatingStyle.slice(1))}{prefs.blockedIngredients?.length ? t(' · avoiding {n} ingredients', { n: prefs.blockedIngredients.length }) : ''}</p>}
               <div className="flex flex-wrap gap-x-5 gap-y-1">
                 {card ? <Button variant="link" className="px-0" onClick={() => selectCard(null)}>{t('Back to my taste')}</Button>
-                  : <Button variant="link" className="px-0" onClick={() => navigate('/categories')}>{t(completed.length === 7 ? 'Update my taste' : 'Complete my taste profile')}<ArrowUpRight /></Button>}
+                  : <Button variant="link" className="px-0" onClick={() => navigate('/', { state: { editProfile: true } })}>{t(completed.length === 7 ? 'Edit profile' : 'Complete my taste profile')}<ArrowUpRight /></Button>}
                 {!comingSoon && <Button variant="link" className="px-0" onClick={() => { cardSelect.current?.scrollIntoView({ block: 'center' }); cardSelect.current?.focus(); }}>{t('Find places for another taste card')}</Button>}
               </div>
             </div>
@@ -140,9 +151,22 @@ export default function Explore() {
               <h2 className="font-display text-xl font-bold mb-3">{card ? t('Dishes matched to the {card} taste card in {city}', { card: countryName(card.name, lang), city: cityName(city, lang) }) : t('Dishes matched to you in {city}', { city: cityName(city, lang) })}</h2>
               <div className="grid grid-flow-col auto-cols-[minmax(200px,1fr)] gap-3 overflow-x-auto pb-1 snap-x">
                 {topDishes.map(({ venue, menu, match }) => (
-                  <Link key={venue.id} to={`/explore/${venue.id}`} className="snap-start bg-card border border-border rounded-lg p-3 flex flex-col gap-1 hover:border-primary transition-colors">
+                  <Link key={venue.id} to={detailPath(venue.id)} className="snap-start bg-card border border-border rounded-lg p-3 flex flex-col gap-1 hover:border-primary transition-colors">
                     <div className="flex justify-between items-baseline gap-2"><b className="font-display font-medium">{menuName(menu.name, lang)}</b><span className="text-sm font-bold text-primary tabular-nums">{match}%</span></div>
                     <span className="text-xs text-muted-foreground">{venueDisplayName(venue, lang)} · {areaName(venue.area, lang)}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+          {shownCard && popular.length > 0 && (
+            <div>
+              <h2 className="font-display text-xl font-bold mb-3">{t('Loved by {card} taste cards in {city}', { card: countryName(shownCard.name, lang), city: cityName(city, lang) })}</h2>
+              <div className="grid grid-flow-col auto-cols-[minmax(200px,1fr)] gap-3 overflow-x-auto pb-1 snap-x">
+                {popular.map(({ venue }) => (
+                  <Link key={venue.id} to={detailPath(venue.id)} className="snap-start bg-card border border-border rounded-lg p-3 flex flex-col gap-1 hover:border-primary transition-colors">
+                    <div className="flex justify-between items-baseline gap-2"><b className="font-display font-medium">{venueDisplayName(venue, lang)}</b><span className="flex items-center gap-1 text-sm font-bold text-primary tabular-nums"><Heart className="w-3.5 h-3.5 fill-current" aria-hidden="true" />{likes[venue.id]}</span></div>
+                    <span className="text-xs text-muted-foreground">{cuisineName(venue.cuisine ?? venue.kind, lang)} · {areaName(venue.area, lang)}</span>
                   </Link>
                 ))}
               </div>
@@ -252,16 +276,17 @@ export default function Explore() {
               const isSaved = saved.includes(venue.id);
               const chain = brand && branches.length > 1 ? `${venue.city}|${brand.name}` : null;
               const detailState = { exploreSearch: `?${params.toString()}` };
+              const liked = branches.reduce((n, b) => n + (likes[b.venue.id] ?? 0), 0);
               return (
                 <article key={venue.id} className="relative bg-card border-2 border-border rounded-xl p-4 hover:border-primary transition-colors grid grid-cols-[56px_1fr] sm:grid-cols-[64px_1fr_auto] gap-4 items-center">
-                  <Link to={`/explore/${venue.id}`} state={detailState} aria-label={t("Details for {place}", { place: chain ? brandDisplayName(brand!, lang) : venueDisplayName(venue, lang) })} className="absolute inset-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+                  <Link to={detailPath(venue.id)} state={detailState} aria-label={t("Details for {place}", { place: chain ? brandDisplayName(brand!, lang) : venueDisplayName(venue, lang) })} className="absolute inset-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
                   <div className="flex flex-col items-center">
                     <span className={`font-display text-2xl font-bold tabular-nums ${match !== null && match >= 80 ? 'text-primary' : ''}`}>{match ?? '–'}</span>
                     <span className="text-[10px] tracking-widest text-muted-foreground">{t("MATCH")}</span>
                   </div>
                   <div className="min-w-0 flex flex-col gap-1">
                     <h3 className="text-lg font-medium">{chain ? brandDisplayName(brand!, lang) : venueDisplayName(venue, lang)}</h3>
-                    <p className="text-sm text-muted-foreground flex flex-wrap gap-x-3"><span>{cuisineName(venue.cuisine ?? venue.kind, lang)}</span><span title={t("Estimated price range")} className="tracking-wider">{priceLabel(priceLevel(venue), venue.city)}</span>{chain ? <span>{t('{n} branches in {city}', { n: branches.length, city: cityName(venue.city, lang) })}</span> : <><span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{areaName(venue.area, lang)}</span>{venue.designation && <span className="text-xs font-medium px-2 rounded-full bg-accent/40 text-foreground">{designationName(venue.designation, lang)}</span>}</>}{brand && <span className={`text-xs font-medium px-2 rounded-full ${brand.tier === 'iconic' ? 'bg-primary/10 text-primary' : 'bg-secondary text-foreground'}`}>{brandTierName(brand.tier, brand.country, lang)}</span>}{menus.length > 1 && <span>{t("{n} menus fit you", { n: menus.length })}</span>}</p>
+                    <p className="text-sm text-muted-foreground flex flex-wrap gap-x-3"><span>{cuisineName(venue.cuisine ?? venue.kind, lang)}</span><span title={t("Estimated price range")} className="tracking-wider">{priceLabel(priceLevel(venue), venue.city)}</span>{chain ? <span>{t('{n} branches in {city}', { n: branches.length, city: cityName(venue.city, lang) })}</span> : <><span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{areaName(venue.area, lang)}</span>{venue.designation && <span className="text-xs font-medium px-2 rounded-full bg-accent/40 text-foreground">{designationName(venue.designation, lang)}</span>}</>}{brand && <span className={`text-xs font-medium px-2 rounded-full ${brand.tier === 'iconic' ? 'bg-primary/10 text-primary' : 'bg-secondary text-foreground'}`}>{brandTierName(brand.tier, brand.country, lang)}</span>}{menus.length > 1 && <span>{t("{n} menus fit you", { n: menus.length })}</span>}{shownCard && liked > 0 && <span className="flex items-center gap-1 text-primary font-medium" title={t('Likes from people with the {card} taste card', { card: countryName(shownCard.name, lang) })}><Heart className="w-3 h-3 fill-current" aria-hidden="true" />{t('{n} with this taste card', { n: liked })}</span>}</p>
                     {nameSearch && !chain && <p className="text-xs text-muted-foreground">{cityName(venue.city, lang)}</p>}
                     {menu ? <>
                       {!venue.estimated && <p className="text-xs font-semibold text-primary">{t('Best pick: {menu}', { menu: menuName(menu.name, lang) })}</p>}
@@ -270,7 +295,7 @@ export default function Explore() {
                   </div>
                   <div className="relative z-10 col-span-2 sm:col-span-1 flex gap-2 sm:justify-end">
                     <Button size="icon" variant="ghost" aria-label={`${isSaved ? 'Unsave' : 'Save'} ${venueDisplayName(venue, lang)}`} title={chain ? t('Save selected branch: {place}', { place: venueDisplayName(venue, lang) }) : undefined} aria-pressed={isSaved} onClick={() => save(venue.id)} className="text-primary"><Heart className={isSaved ? 'fill-current' : ''} /></Button>
-                    <Button asChild variant="outline"><Link to={`/explore/${venue.id}`} state={detailState}>{t("Details")}</Link></Button>
+                    <Button asChild variant="outline"><Link to={detailPath(venue.id)} state={detailState}>{t("Details")}</Link></Button>
                   </div>
                 </article>
               );
@@ -297,7 +322,7 @@ export default function Explore() {
           <p>{t("Matches compare your completed tastes with estimated menu taste profiles, not customer ratings. Places marked “cuisine estimate” have no digitised menu yet, so they are matched on dishes typical of their cuisine.")}</p>
           <p>{t("Ingredient lists are estimates, not certified allergen information. Confirm ingredients and cross-contact with the venue before ordering.")}</p>
           <p>{t("Price ranges are estimates based on food type, not a venue's actual prices.")}</p>
-          <p>{t("Likes are saved on this device only.")}</p>
+          <p>{t("Likes are saved on this device. Once you have a taste card, an anonymous count of your likes is added to that card's totals.")}</p>
         </footer>
       </div>
     </main>

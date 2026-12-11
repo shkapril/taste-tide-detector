@@ -15,7 +15,9 @@ const Index = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [step, setStep] = useState(0);
+  // "Edit profile" on Taste Match opens the eating-style step directly, then the quizzes.
+  const editing = !!(location.state as { editProfile?: boolean } | null)?.editProfile;
+  const [step, setStep] = useState(editing ? 1 : 0);
   const [selectedAllergies, setSelectedAllergies] = useState<Allergen[]>([]);
   // Restore previously saved dietary preferences so they keep applying
   // to every new quiz run (also shown on the Profile page).
@@ -66,8 +68,9 @@ const Index = () => {
   };
 
   const handleSelectEatingStyle = (style: EatingStyle) => {
+    // Re-picking the saved style while editing keeps the avoidances already chosen.
+    if (style !== eatingStyle) setSelectedIngredients(defaultAvoidancesForStyle(style));
     setEatingStyle(style);
-    setSelectedIngredients(defaultAvoidancesForStyle(style));
     setStep(2);
   };
 
@@ -162,7 +165,7 @@ const Index = () => {
           <EatingStyleSelection
             selected={eatingStyle}
             onSelect={handleSelectEatingStyle}
-            onBack={() => setStep(0)}
+            onBack={() => (editing ? navigate(-1) : setStep(0))}
           />
         )}
 

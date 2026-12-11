@@ -43,4 +43,5 @@
 
 - [x] Add New York/Dubai Coming soon tabs and Mega City/Gourmet City package descriptions after Rome; EN/KO desktop/mobile, refresh, no venue loading and existing Seoul list verified; 37 tests pass.
 - [x] Show own taste card on Explore and add a 16-card Taste card filter (URL `card`); EN desktop/mobile verified.
-- [ ] Same-card popularity: count likes per taste card (needs likes stored in Lovable Cloud; waits on the owner's go-ahead).
+- [x] Same-card popularity: anonymous like totals per taste card on Explore and detail; detail match follows the selected card.
+- [x] Rename Explore's 'Update my taste' to 'Edit profile'; from there let the user change dietary habits and retake taste quizzes.

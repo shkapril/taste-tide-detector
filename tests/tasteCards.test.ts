@@ -21,3 +21,15 @@ describe('taste cards', () => {
     expect(myTasteCard(scores, [...tasteKeys])?.name).toBe('Belgium');
   });
 });
+
+describe('likes shared per taste card', () => {
+  test('only people who have a taste card share their likes', async () => {
+    const { likesToShare } = await import('../src/lib/cardLikes');
+    expect(likesToShare(['a', 'b'], null, false)).toBeNull();
+    expect(likesToShare(['a', 'b', 'a'], 'korea', false)).toEqual({ card: 'korea', venues: ['a', 'b'] });
+  });
+  test('losing the card withdraws likes shared earlier', async () => {
+    const { likesToShare } = await import('../src/lib/cardLikes');
+    expect(likesToShare(['a'], null, true)).toEqual({ card: null, venues: [] });
+  });
+});

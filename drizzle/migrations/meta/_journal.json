@@ -15,6 +15,20 @@
       "when": 1796694889520,
       "tag": "0001_optional_taste_profiles",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797031417659,
+      "tag": "0002_venue_likes_by_taste_card",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797031443896,
+      "tag": "0003_venue_likes_longer_place_ids",
+      "breakpoints": true
     }
   ]
 }
