@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'bun:test';
 import type { Venue } from '../src/data/venues';
-import { loadAllVenues } from '../src/data/cityVenues';
+import { loadAllVenues, loadCityVenues } from '../src/data/cityVenues';
 import { foodGroupOf, foodGroupsIn, priceLabel, priceLevel, priceLevelsFromParam, unsortedCuisines } from '../src/lib/foodFilters';
 
 const place = (over: Partial<Venue>): Venue => ({ id: 'x', name: 'Test Place', city: 'London', area: '', kind: 'Restaurant', address: '', source: '', checkedAt: '', menus: [], ...over });
@@ -28,6 +28,19 @@ describe('price filter', () => {
 });
 
 describe('food type filter', () => {
+  test('PLANT Itaewon appears under plant-based and activates the Seoul food filter', async () => {
+    const venues = await loadCityVenues('Seoul');
+    const plant = venues.find(v => v.id === 'plant-itaewon')!;
+    expect(plant.cuisine).toBe('Plant-based');
+    expect(foodGroupOf(plant)).toBe('plant-based');
+    expect(foodGroupsIn(venues).map(g => g.id)).toContain('plant-based');
+  });
+  test('Myeongdong Kyoja appears under Korean food', async () => {
+    const venues = await loadCityVenues('Seoul');
+    const kyoja = venues.find(v => v.id === 'myeongdong-kyoja')!;
+    expect(kyoja.cuisine).toBe('Korean');
+    expect(foodGroupOf(kyoja)).toBe('korean');
+  });
   test('cafés and bakeries share one food filter in every city', () => {
     for (const city of ['London', 'Seoul', 'Singapore'] as const) {
       const venues = [place({ city, cuisine: 'Café' }), place({ city, cuisine: 'Bakery' })];

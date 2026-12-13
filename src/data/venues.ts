@@ -53,7 +53,7 @@ const taste = (sweet: number, sour: number, rich: number, bitter: number, salty:
 // Only these hand-checked menus live here; each city's full list is a separate module under ./cities, loaded on demand by ./cityVenues.
 export const menuVenues: Venue[] = [
   {
-    id: 'plant-itaewon', name: 'PLANT Itaewon', city: 'Seoul', area: 'Itaewon', kind: 'Restaurant',
+    id: 'plant-itaewon', name: 'PLANT Itaewon', city: 'Seoul', area: 'Itaewon', kind: 'Restaurant', cuisine: 'Plant-based',
     address: '117 Bogwang-ro, 2F, Yongsan-gu, Seoul', source: 'https://plantcafeseoul.com/plant-itaewon-menu/', checkedAt: '2026-12-02',
     menus: [
       { name: 'Peanut Soba Bowl', taste: taste(3, 4, 6, 1, 5, 2, 6), ingredients: ['peanut', 'noodles', 'wheat_flour', 'soy_sauce', 'soybean', 'sesame', 'vegetables'], allergens: ['peanuts', 'gluten', 'soy', 'seeds'], diet: 'vegan' },
@@ -69,7 +69,7 @@ export const menuVenues: Venue[] = [
     ],
   },
   {
-    id: 'myeongdong-kyoja', name: 'Myeongdong Kyoja', city: 'Seoul', area: 'Myeongdong', kind: 'Restaurant',
+    id: 'myeongdong-kyoja', name: 'Myeongdong Kyoja', city: 'Seoul', area: 'Myeongdong', kind: 'Restaurant', cuisine: 'Korean',
     address: '129 Toegye-ro, Jung-gu, Seoul', source: 'http://www.mdkj.co.kr/en/', checkedAt: '2026-12-02',
     menus: [
       { name: 'Kalguksu', taste: taste(1, 1, 5, 0, 6, 1, 9), ingredients: ['noodles', 'wheat_flour', 'chicken', 'pork', 'egg', 'onion', 'garlic', 'soy_sauce', 'soybean'], allergens: ['gluten', 'eggs', 'meat', 'soy'], diet: 'all-good' },
