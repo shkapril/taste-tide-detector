@@ -16,7 +16,6 @@ import { loadAllVenues, loadCityVenues } from '@/data/cityVenues';
 import { paginate, recommend, searchPlaces, toggleSaved } from '@/lib/recommendations';
 import { readSaved, readTasteProfile, tasteLabel } from '@/lib/tasteProfile';
 import TasteRadar from '@/components/explore/TasteRadar';
-import TasteStrip from '@/components/explore/TasteStrip';
 
 const NO_PLACES: Venue[] = [];
 
@@ -290,7 +289,6 @@ export default function Explore() {
                     {nameSearch && !chain && <p className="text-xs text-muted-foreground">{cityName(venue.city, lang)}</p>}
                     {menu ? <>
                       {!venue.estimated && <p className="text-xs font-semibold text-primary">{t('Best pick: {menu}', { menu: menuName(menu.name, lang) })}</p>}
-                      <TasteStrip taste={menu.taste} highlight={topTastes} />
                     </> : <p className="text-xs font-medium text-destructive">{t('No menus fit your dietary preferences. Check ingredients with the venue.')}</p>}
                   </div>
                   <div className="relative z-10 col-span-2 sm:col-span-1 flex gap-2 sm:justify-end">
