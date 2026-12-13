@@ -8,7 +8,7 @@ import IngredientPicker from '@/components/IngredientPicker';
 const eatingStyles: { value: EatingStyle; label: string; emoji: string; description: string }[] = [
   { value: 'all-good', label: 'All Good', emoji: '😋', description: 'I eat everything' },
   { value: 'vegetarian', label: 'Vegetarian', emoji: '🥬', description: 'No meat or fish/seafood' },
-  { value: 'vegan', label: 'Vegan', emoji: '🌱', description: 'No animal products' },
+  { value: 'vegan', label: 'Vegan', emoji: '🌱', description: 'No meat, seafood, dairy or eggs' },
   { value: 'pescatarian', label: 'Pescatarian', emoji: '🐟', description: 'Fish/seafood, but no meat' },
 ];
 
