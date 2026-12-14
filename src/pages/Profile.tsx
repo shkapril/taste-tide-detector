@@ -153,7 +153,7 @@ const Profile = () => {
         >
           <motion.img
             src={chefImage}
-            alt="Chef analyzing"
+            alt={t("Chef analyzing")}
             className="absolute -inset-[10px] w-[calc(100%+20px)] max-w-none h-[calc(100%+20px)] object-cover md:relative md:inset-auto md:w-full md:h-auto md:max-w-md md:object-contain drop-shadow-2xl"
             animate={{ y: [0, -8, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}

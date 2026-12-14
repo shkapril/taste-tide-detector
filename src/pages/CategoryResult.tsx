@@ -36,7 +36,7 @@ const AnalyzingScreen = () => {
       <source media="(min-width: 768px)" srcSet={chefDesktopAsset.url} />
       <img
         src={chefImage}
-        alt="Chef analyzing"
+        alt={t("Chef analyzing")}
         className="w-full h-full object-cover md:h-auto md:max-w-3xl md:max-h-[70vh] md:object-contain drop-shadow-2xl"
       />
     </motion.picture>
@@ -131,8 +131,8 @@ const CategoryResult = () => {
                 {/* Score bar */}
                 <div className="mt-6">
                   <div className="flex justify-between text-xs text-muted-foreground mb-2">
-                    <span>{labels.lowLabel}</span>
-                    <span>{labels.highLabel}</span>
+                    <span>{t(labels.lowLabel)}</span>
+                    <span>{t(labels.highLabel)}</span>
                   </div>
                   <div className="h-4 bg-secondary rounded-full overflow-hidden">
                     <motion.div

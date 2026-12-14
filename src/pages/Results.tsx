@@ -31,7 +31,7 @@ const AnalyzingScreen = () => {
       <source media="(min-width: 768px)" srcSet={chefDesktopAsset.url} />
       <img
         src={chefImage}
-        alt="Chef analyzing"
+        alt={t("Chef analyzing")}
         className="w-full h-full object-cover md:h-auto md:max-w-3xl md:max-h-[70vh] md:object-contain drop-shadow-2xl"
       />
     </motion.picture>
@@ -164,7 +164,7 @@ const Results = () => {
                   <div className="relative">
                     <img
                       src={character.image}
-                      alt={character.name}
+                      alt={countryName(character.name)}
                       className="w-full aspect-square object-cover"
                     />
                     <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent p-6 pt-16">
@@ -186,7 +186,7 @@ const Results = () => {
                       {character.emoji}
                     </motion.div>
                     <h1 className="text-3xl font-display font-bold text-foreground mb-2">
-                      {character.name}
+                      {countryName(character.name)}
                     </h1>
                     <p className="text-muted-foreground leading-relaxed max-w-sm mx-auto">
                       {t(character.description)}

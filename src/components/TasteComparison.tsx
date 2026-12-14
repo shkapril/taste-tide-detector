@@ -24,9 +24,9 @@ const TasteComparison = ({ scores }: TasteComparisonProps) => {
         >
           <div className="flex items-center gap-2 mb-1">
             <span className="text-base">{r.emoji}</span>
-            <span className="text-sm font-medium text-foreground">{r.label}</span>
+            <span className="text-sm font-medium text-foreground">{t(r.label)}</span>
             <span className="ml-auto text-sm font-semibold text-primary">
-              Top {Math.max(1, 100 - r.percentile)}%
+              {t('Top {n}%', { n: Math.max(1, 100 - r.percentile) })}
             </span>
           </div>
           <div className="relative h-2 rounded-full bg-secondary overflow-hidden">

@@ -1,3 +1,5 @@
+import { translate } from '@/lib/i18n';
+
 /**
  * Baseline taste distributions used to estimate where a user's score sits
  * among all quiz takers. Values are on the 0–10 UX scale.
@@ -55,16 +57,17 @@ export function getTastePercentiles(
     const z = (score - d.mean) / d.sd;
     const pct = Math.min(99, Math.max(1, Math.round(normalCdf(z) * 100)));
     const top = 100 - pct;
+    const taste = translate(d.label).toLowerCase();
     const blurb =
       pct >= 80
-        ? `Top ${Math.max(1, top)}% — you love ${d.label.toLowerCase()} far more than most`
+        ? translate('Top {n}% — you love {taste} far more than most', undefined, { n: Math.max(1, top), taste })
         : pct >= 60
-        ? `Above average — more ${d.label.toLowerCase()} than ${pct}% of people`
+        ? translate('Above average — more {taste} than {n}% of people', undefined, { n: pct, taste })
         : pct >= 40
-        ? `Right around average for ${d.label.toLowerCase()}`
+        ? translate('Right around average for {taste}', undefined, { taste })
         : pct >= 20
-        ? `Below average — less ${d.label.toLowerCase()} than most`
-        : `Bottom ${Math.max(1, pct)}% — you avoid ${d.label.toLowerCase()}`;
+        ? translate('Below average — less {taste} than most', undefined, { taste })
+        : translate('Bottom {n}% — you avoid {taste}', undefined, { n: Math.max(1, pct), taste });
     return { ...d, score, percentile: pct, blurb, n: l?.n ?? 0, isLive };
   });
 }

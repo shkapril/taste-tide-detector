@@ -45,7 +45,7 @@ const GlobalTasteDistribution = ({ scores, keys }: Props) => {
           >
             <div className="flex items-center gap-2 mb-2">
               <span className="text-lg">{r.emoji}</span>
-              <span className="font-medium text-foreground">{r.label}</span>
+              <span className="font-medium text-foreground">{t(r.label)}</span>
               <span className="ml-auto text-sm font-semibold text-primary">
                 {r.percentile >= 50 ? t('Top {n}%', { n: top }) : t('Bottom {n}%', { n: r.percentile })}
               </span>
@@ -58,7 +58,7 @@ const GlobalTasteDistribution = ({ scores, keys }: Props) => {
               <text x={W} y={H + 12} textAnchor="end" className="fill-muted-foreground" fontSize={9}>10</text>
             </svg>
             <p className="text-xs text-muted-foreground mt-1">
-              You: {r.score.toFixed(1)} · Global average: {d.mean.toFixed(1)} — {r.blurb}
+              {t('You: {you} · Global average: {avg}', { you: r.score.toFixed(1), avg: d.mean.toFixed(1) })} — {r.blurb}
               <br />
               {r.isLive ? t('Based on {n} real participants', { n: r.n }) : t('Sample curve until {min}+ people finish this quiz ({n} so far)', { min: MIN_SAMPLE, n: r.n })}
             </p>

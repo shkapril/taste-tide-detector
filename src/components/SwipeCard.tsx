@@ -1,4 +1,5 @@
-import { useT } from '@/lib/i18n';
+import { useT, useLang } from '@/lib/i18n';
+import { dishName } from '@/lib/dishNamesKo';
 import { motion } from 'framer-motion';
 
 interface SwipeCardProps {
@@ -10,6 +11,7 @@ interface SwipeCardProps {
 
 const SwipeCard = ({ optionA, optionB, onChoose, isTop }: SwipeCardProps) => {
   const t = useT();
+  const lang = useLang();
   const handleChooseA = () => {
     if (!isTop) return;
     onChoose('A');
@@ -45,7 +47,7 @@ const SwipeCard = ({ optionA, optionB, onChoose, isTop }: SwipeCardProps) => {
           >
             <img
               src={optionA.image}
-              alt={optionA.name}
+              alt={dishName(optionA.name, lang)}
               className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105"
               draggable={false}
             />
@@ -53,7 +55,7 @@ const SwipeCard = ({ optionA, optionB, onChoose, isTop }: SwipeCardProps) => {
             <div className="absolute inset-0 bg-success/0 group-hover:bg-success/20 transition-colors duration-200" />
             <div className="absolute bottom-0 left-0 right-0 p-3">
               <h3 className="font-sans text-base font-medium text-white text-center leading-tight">
-                {optionA.name}
+                {dishName(optionA.name, lang)}
               </h3>
               {optionA.note && (
                 <p className="mt-1 text-[11px] font-light leading-snug text-white/80 text-center">
@@ -80,7 +82,7 @@ const SwipeCard = ({ optionA, optionB, onChoose, isTop }: SwipeCardProps) => {
           >
             <img
               src={optionB.image}
-              alt={optionB.name}
+              alt={dishName(optionB.name, lang)}
               className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105"
               draggable={false}
             />
@@ -88,7 +90,7 @@ const SwipeCard = ({ optionA, optionB, onChoose, isTop }: SwipeCardProps) => {
             <div className="absolute inset-0 bg-success/0 group-hover:bg-success/20 transition-colors duration-200" />
             <div className="absolute bottom-0 left-0 right-0 p-3">
               <h3 className="font-sans text-base font-medium text-white text-center leading-tight">
-                {optionB.name}
+                {dishName(optionB.name, lang)}
               </h3>
               {optionB.note && (
                 <p className="mt-1 text-[11px] font-light leading-snug text-white/80 text-center">
