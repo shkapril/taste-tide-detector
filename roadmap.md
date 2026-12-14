@@ -1,6 +1,6 @@
 # Open tasks
 
-- [ ] Sour additions: preserve existing comparisons; mango salsa and sauerkraut photos received, awaiting approval of non-duplicate partners and yogurt scope.
+- [ ] Sour additions: Sauerkraut vs Steamed Cabbage and Mango Salsa vs Cucumber Salsa approved; preserve existing comparisons. Mango salsa and sauerkraut photos received; awaiting steamed cabbage and cucumber salsa photos. Sweet vanilla yogurt remains pending a non-duplicate partner and photo.
 - [ ] Bitter additions: Cold Brew vs Black Coffee approved with a Black Coffee-only repeat exception; preserve Black Coffee vs Latte. Dandelion Greens Salad vs Bean Sprouts also requested. Awaiting cold brew, dandelion salad and bean sprout photos before adding comparisons and narrowly updating uniqueness tests.
 - [ ] Salty comparison changes: awaiting baguette placement and rice cracker / cherry tomato photos.
 
