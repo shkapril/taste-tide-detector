@@ -1,5 +1,9 @@
 # Open tasks
 
+- [ ] Sour additions: preserve existing comparisons; mango salsa and sauerkraut photos received, awaiting approval of non-duplicate partners and yogurt scope.
+- [ ] Bitter additions: cold brew / black coffee / dandelion greens salad / bean sprouts; awaiting non-duplicate comparison choice and new photos.
+- [ ] Salty comparison changes: awaiting baguette placement and rice cracker / cherry tomato photos.
+
 - [x] Anonymous quiz choices, timing, undo/restart/completion stored in quiz_events; eight-answer browser run and private read denial verified; test events removed. 80 tests pass.
 - [ ] A/B experiment and feedback survey: waits for the owner's comparison and survey scope; no variants enabled.
 
