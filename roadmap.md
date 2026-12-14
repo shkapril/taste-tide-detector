@@ -1,7 +1,7 @@
 # Open tasks
 
 - [ ] Sour additions: preserve existing comparisons; mango salsa and sauerkraut photos received, awaiting approval of non-duplicate partners and yogurt scope.
-- [ ] Bitter additions: cold brew / black coffee / dandelion greens salad / bean sprouts; awaiting non-duplicate comparison choice and new photos.
+- [ ] Bitter additions: Cold Brew vs Black Coffee approved with a Black Coffee-only repeat exception; preserve Black Coffee vs Latte. Dandelion Greens Salad vs Bean Sprouts also requested. Awaiting cold brew, dandelion salad and bean sprout photos before adding comparisons and narrowly updating uniqueness tests.
 - [ ] Salty comparison changes: awaiting baguette placement and rice cracker / cherry tomato photos.
 
 - [x] Anonymous quiz choices, timing, undo/restart/completion stored in quiz_events; eight-answer browser run and private read denial verified; test events removed. 80 tests pass.
