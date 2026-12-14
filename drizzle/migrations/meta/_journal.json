@@ -36,6 +36,13 @@
       "when": 1797283837546,
       "tag": "0004_add_private_quiz_events",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797286170121,
+      "tag": "0005_validate_quiz_event_submissions",
+      "breakpoints": true
     }
   ]
 }
