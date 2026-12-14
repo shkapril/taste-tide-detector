@@ -48,4 +48,4 @@
 
 - [x] No repeated quiz dishes: 70 overlapping comparisons removed (160 → 90), every dish and photo used once; 76 tests pass and a full 56-question run showed 112 distinct dishes.
 - [x] Vegan top-up: 8 approved plant-based comparisons added (sweet 1, rich 5, salty 2) with 13 new photos; 77 tests pass, vegan rich run showed 16 distinct dishes.
-- [ ] Vegan pools with the default vegan avoidances are still short: sweet 7, bitter 7, salty 6, spicy 5 (tagged-vegan items containing egg, milk, butter, dashi or fish sauce are filtered). Needs 7 more comparisons (up to 14 photos); waiting on the user's approval.
+- [x] Vegan pools filled: 7 more plant-based comparisons (sweet 1, bitter 1, salty 2, spicy 3) with 9 new photos; a vegan run of all seven quizzes showed 16 distinct dishes each.
