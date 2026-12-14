@@ -47,4 +47,5 @@
 - [x] Rename Explore's 'Update my taste' to 'Edit profile'; from there let the user change dietary habits and retake taste quizzes.
 
 - [x] No repeated quiz dishes: 70 overlapping comparisons removed (160 → 90), every dish and photo used once; 76 tests pass and a full 56-question run showed 112 distinct dishes.
-- [ ] Vegan top-up: 8 comparisons short (sweet 1, rich 5, salty 2); 13 new dishes proposed, waiting on the user's approval before photos are generated.
+- [x] Vegan top-up: 8 approved plant-based comparisons added (sweet 1, rich 5, salty 2) with 13 new photos; 77 tests pass, vegan rich run showed 16 distinct dishes.
+- [ ] Vegan pools with the default vegan avoidances are still short: sweet 7, bitter 7, salty 6, spicy 5 (tagged-vegan items containing egg, milk, butter, dashi or fish sauce are filtered). Needs 7 more comparisons (up to 14 photos); waiting on the user's approval.

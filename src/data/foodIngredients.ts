@@ -356,6 +356,19 @@ export const foodIngredientMap: Record<string, string[]> = {
   'ipa beer': ['alcohol', 'barley', 'yeast', 'wheat_flour'],
   'lager beer': ['alcohol', 'barley', 'yeast', 'wheat_flour'],
   'sparkling water': [],
+  'fresh figs': ['fig'],
+  'vegetable tempura': ['sweet_potato', 'eggplant', 'green_bean', 'mushroom', 'wheat_flour', 'vegetable_oil'],
+  'steamed vegetables': ['broccoli', 'carrot', 'cauliflower', 'green_bean'],
+  'fried tofu': ['tofu', 'soybean', 'vegetable_oil', 'salt'],
+  'silken tofu': ['tofu', 'soybean', 'scallion'],
+  'falafel': ['chickpea', 'onion', 'garlic', 'parsley', 'wheat_flour', 'vegetable_oil'],
+  'chickpea salad': ['chickpea', 'cucumber', 'tomato', 'onion', 'parsley', 'olive_oil', 'lemon'],
+  'hash browns': ['potato', 'vegetable_oil', 'salt'],
+  'steamed sweet potato': ['sweet_potato'],
+  'salted peanuts': ['peanut', 'salt'],
+  'raw almonds': ['almond'],
+  'salted tortilla chips': ['corn', 'vegetable_oil', 'salt'],
+  'steamed corn': ['corn'],
 };
 
 // Ensure every food that contains a specific cheese also maps to the generic

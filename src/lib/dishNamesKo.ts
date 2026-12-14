@@ -62,6 +62,10 @@ export const dishKo: Record<string, string> = {
   'Truffle Butter': '트러플 버터', 'Truffle Mushroom Paste': '트러플 버섯 페이스트', 'Truffle Oil': '트러플 오일',
   'Turkey Breast': '칠면조 가슴살', 'Vegan Butter': '비건 버터', 'Vegetable Broth': '채소 육수', 'Vegetable Soup': '채소 수프',
   Vindaloo: '빈달루 커리', Wasabi: '와사비', 'White Bread': '식빵', 'White Chocolate': '화이트 초콜릿',
+  'Fresh Figs': '생무화과', 'Vegetable Tempura': '채소 튀김', 'Steamed Vegetables': '찐 채소', 'Fried Tofu': '튀긴 두부',
+  'Silken Tofu': '연두부', Falafel: '팔라펠', 'Chickpea Salad': '병아리콩 샐러드', 'Hash Browns': '해시 브라운',
+  'Steamed Sweet Potato': '찐 고구마', 'Salted Peanuts': '소금 땅콩', 'Raw Almonds': '생아몬드',
+  'Salted Tortilla Chips': '소금 토르티야 칩', 'Steamed Corn': '찐 옥수수',
 };
 
 /** Quiz dish name in the UI language; falls back to the shared UI strings, then English. */

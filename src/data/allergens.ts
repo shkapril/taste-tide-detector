@@ -194,6 +194,19 @@ const allergenMap: Record<string, Allergen[]> = {
   'nasi goreng': ['eggs', 'soy', 'shellfish', 'meat'],
   'crab fried rice': ['shellfish', 'eggs', 'soy'],
   'egg fried rice': ['eggs'],
+  'fresh figs': ['fruits'],
+  'vegetable tempura': ['gluten'],
+  'steamed vegetables': [],
+  'fried tofu': ['soy'],
+  'silken tofu': ['soy'],
+  'falafel': ['gluten'],
+  'chickpea salad': [],
+  'hash browns': [],
+  'steamed sweet potato': [],
+  'salted peanuts': ['peanuts'],
+  'raw almonds': ['tree_nuts'],
+  'salted tortilla chips': [],
+  'steamed corn': [],
 };
 
 /**

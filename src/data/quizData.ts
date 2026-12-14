@@ -1,4 +1,19 @@
 import { translate } from '@/lib/i18n';
+import datePalmImg from '@/assets/date_palm.webp';
+import peanutButterNoodleImg from '@/assets/peanut_butter_noodle.webp.asset.json';
+import freshFigsImg from '@/assets/fresh_figs.webp.asset.json';
+import vegetableTempuraImg from '@/assets/vegetable_tempura.webp.asset.json';
+import steamedVegetablesImg from '@/assets/steamed_vegetables.webp.asset.json';
+import friedTofuImg from '@/assets/fried_tofu.webp.asset.json';
+import silkenTofuImg from '@/assets/silken_tofu.webp.asset.json';
+import falafelImg from '@/assets/falafel.webp.asset.json';
+import chickpeaSaladImg from '@/assets/chickpea_salad.webp.asset.json';
+import hashBrownsImg from '@/assets/hash_browns.webp.asset.json';
+import steamedSweetPotatoImg from '@/assets/steamed_sweet_potato.webp.asset.json';
+import saltedPeanutsImg from '@/assets/salted_peanuts.webp.asset.json';
+import rawAlmondsImg from '@/assets/raw_almonds.webp.asset.json';
+import saltedTortillaChipsImg from '@/assets/salted_tortilla_chips.webp.asset.json';
+import steamedCornImg from '@/assets/steamed_corn.webp.asset.json';
 import matchaLatteNoSyrupAsset from '@/assets/matcha_latte_no_syrup.webp.asset.json';
 const matchaLatteNoSyrupImg = matchaLatteNoSyrupAsset.url;
 import buffaloCauliflowerImg from '@/assets/buffalo_cauliflower.webp.asset.json';
@@ -306,6 +321,15 @@ export const sweetItems: QuizItem[] = [
     intensityB: 7,
     dietary: ['vegetarian', 'pescatarian', 'all-good'],
   },
+  // Plant-based top-up so vegan runs have eight distinct comparisons (intensities are estimates)
+  {
+    id: 'sweet-30',
+    optionA: { name: 'Date Palm (Medjool Date)', image: datePalmImg },
+    optionB: { name: 'Fresh Figs', image: freshFigsImg.url },
+    intensityA: 8,
+    intensityB: 5,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
+  },
 ];
 
 // Sour comparisons
@@ -576,6 +600,23 @@ export const saltyItems: QuizItem[] = [
     intensityB: 1,
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
+  // Plant-based top-up (intensities are estimates)
+  {
+    id: 'salty-13',
+    optionA: { name: 'Salted Peanuts', image: saltedPeanutsImg.url },
+    optionB: { name: 'Raw Almonds', image: rawAlmondsImg.url },
+    intensityA: 7,
+    intensityB: 1,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
+  },
+  {
+    id: 'salty-14',
+    optionA: { name: 'Salted Tortilla Chips', image: saltedTortillaChipsImg.url },
+    optionB: { name: 'Steamed Corn', image: steamedCornImg.url },
+    intensityA: 7,
+    intensityB: 2,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
+  },
 ];
 
 // Rich & Buttery comparisons (creaminess/heaviness/butter)
@@ -659,6 +700,47 @@ export const richItems: QuizItem[] = [
     intensityA: 1,
     intensityB: 3,
     dietary: ['pescatarian', 'all-good'],
+  },
+  // Plant-based top-up (intensities are estimates)
+  {
+    id: 'rich-22',
+    optionA: { name: 'Peanut Butter Noodles', image: peanutButterNoodleImg.url },
+    optionB: { name: 'Marinara Pasta', image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600&h=600&fit=crop' },
+    intensityA: 8,
+    intensityB: 3,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
+  },
+  {
+    id: 'rich-23',
+    optionA: { name: 'Vegetable Tempura', image: vegetableTempuraImg.url },
+    optionB: { name: 'Steamed Vegetables', image: steamedVegetablesImg.url },
+    intensityA: 7,
+    intensityB: 1,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
+  },
+  {
+    id: 'rich-24',
+    optionA: { name: 'Fried Tofu', image: friedTofuImg.url },
+    optionB: { name: 'Silken Tofu', image: silkenTofuImg.url },
+    intensityA: 6,
+    intensityB: 2,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
+  },
+  {
+    id: 'rich-25',
+    optionA: { name: 'Falafel', image: falafelImg.url },
+    optionB: { name: 'Chickpea Salad', image: chickpeaSaladImg.url },
+    intensityA: 6,
+    intensityB: 3,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
+  },
+  {
+    id: 'rich-26',
+    optionA: { name: 'Hash Browns', image: hashBrownsImg.url },
+    optionB: { name: 'Steamed Sweet Potato', image: steamedSweetPotatoImg.url },
+    intensityA: 7,
+    intensityB: 2,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
 ];
 
