@@ -26,7 +26,7 @@ describe('quiz dishes appear only once', () => {
   it('keeps the plant-based top-up comparisons available to vegan eaters with the default vegan avoidances', () => {
     const blocked = defaultAvoidancesForStyle('vegan');
     const all = Object.values(quizDataMap).flat() as any[];
-    for (const id of ['sweet-30', 'salty-13', 'salty-14', 'rich-22', 'rich-23', 'rich-24', 'rich-25', 'rich-26']) {
+    for (const id of ['sweet-30', 'salty-13', 'salty-14', 'rich-22', 'rich-23', 'rich-24', 'rich-25', 'rich-26', 'sweet-31', 'bitter-16', 'salty-15', 'salty-16', 'spicy-19', 'spicy-20', 'spicy-21']) {
       const i = all.find(q => q.id === id);
       const shown = !!i && !shouldFilterByDiet(i.dietary, i.optionA.name, i.optionB.name, ['vegan']) &&
         [i.optionA, i.optionB].every((o: any) => getFoodIngredients(o.name).length > 0 && !foodContainsBlockedIngredient(o.name, blocked));

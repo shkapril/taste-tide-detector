@@ -369,6 +369,16 @@ export const foodIngredientMap: Record<string, string[]> = {
   'raw almonds': ['almond'],
   'salted tortilla chips': ['corn', 'vegetable_oil', 'salt'],
   'steamed corn': ['corn'],
+  'yokan (red bean jelly)': ['red_bean', 'sugar', 'agar'],
+  'steamed kabocha pumpkin': ['pumpkin'],
+  'romaine lettuce': ['lettuce'],
+  'umeboshi (pickled plum)': ['plum', 'salt'],
+  'fresh plums': ['plum'],
+  'capers': ['caper', 'vinegar', 'salt'],
+  'green peas': ['peas'],
+  'doenjang': ['soybean', 'salt'],
+  'tomato ketchup': ['tomato', 'vinegar', 'sugar', 'salt'],
+  'soy-braised eggplant': ['eggplant', 'soy_sauce', 'garlic', 'scallion', 'sesame'],
 };
 
 // Ensure every food that contains a specific cheese also maps to the generic

@@ -14,6 +14,18 @@ import saltedPeanutsImg from '@/assets/salted_peanuts.webp.asset.json';
 import rawAlmondsImg from '@/assets/raw_almonds.webp.asset.json';
 import saltedTortillaChipsImg from '@/assets/salted_tortilla_chips.webp.asset.json';
 import steamedCornImg from '@/assets/steamed_corn.webp.asset.json';
+import yokanImg from '@/assets/yokan.webp.asset.json';
+import steamedKabochaImg from '@/assets/steamed_kabocha.webp.asset.json';
+import umeboshiImg from '@/assets/umeboshi.webp.asset.json';
+import freshPlumsImg from '@/assets/fresh_plums.webp.asset.json';
+import capersImg from '@/assets/capers.webp.asset.json';
+import greenPeasImg from '@/assets/green_peas.webp.asset.json';
+import doenjangImg from '@/assets/doenjang.webp.asset.json';
+import tomatoKetchupImg from '@/assets/tomato_ketchup.webp.asset.json';
+import soyEggplantImg from '@/assets/soy_eggplant.webp.asset.json';
+import gochujangImg from '@/assets/gochujang.webp.asset.json';
+import sambalOelekImg from '@/assets/sambal_oelek.webp.asset.json';
+import spicyStirFriedEggplantImg from '@/assets/spicy_stir_fried_eggplant.webp';
 import matchaLatteNoSyrupAsset from '@/assets/matcha_latte_no_syrup.webp.asset.json';
 const matchaLatteNoSyrupImg = matchaLatteNoSyrupAsset.url;
 import buffaloCauliflowerImg from '@/assets/buffalo_cauliflower.webp.asset.json';
@@ -330,6 +342,14 @@ export const sweetItems: QuizItem[] = [
     intensityB: 5,
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
+  {
+    id: 'sweet-31',
+    optionA: { name: 'Yokan (Red Bean Jelly)', image: yokanImg.url },
+    optionB: { name: 'Steamed Kabocha Pumpkin', image: steamedKabochaImg.url },
+    intensityA: 8,
+    intensityB: 4,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
+  },
 ];
 
 // Sour comparisons
@@ -524,6 +544,15 @@ export const bitterItems: QuizItem[] = [
     intensityB: 1,
     dietary: ['vegetarian', 'pescatarian', 'all-good'],
   },
+  // Plant-based top-up (intensities are estimates)
+  {
+    id: 'bitter-16',
+    optionA: { name: 'Endive', image: '/images/endive.webp' },
+    optionB: { name: 'Romaine Lettuce', image: '/images/romaine.webp' },
+    intensityA: 7,
+    intensityB: 2,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
+  },
 ];
 
 // Salty comparisons
@@ -615,6 +644,22 @@ export const saltyItems: QuizItem[] = [
     optionB: { name: 'Steamed Corn', image: steamedCornImg.url },
     intensityA: 7,
     intensityB: 2,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
+  },
+  {
+    id: 'salty-15',
+    optionA: { name: 'Umeboshi (Pickled Plum)', image: umeboshiImg.url },
+    optionB: { name: 'Fresh Plums', image: freshPlumsImg.url },
+    intensityA: 9,
+    intensityB: 1,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
+  },
+  {
+    id: 'salty-16',
+    optionA: { name: 'Capers', image: capersImg.url },
+    optionB: { name: 'Green Peas', image: greenPeasImg.url },
+    intensityA: 8,
+    intensityB: 1,
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
 ];
@@ -856,6 +901,31 @@ export const spicyItems: QuizItem[] = [
     optionB: { name: 'Harissa', image: harissaImg.url, vegan: true , note: 'North African chili paste — smoky, cumin' },
     intensityA: 2,
     intensityB: 7,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
+  },
+  // Plant-based top-up (intensities are estimates)
+  {
+    id: 'spicy-19',
+    optionA: { name: 'Gochujang', image: gochujangImg.url },
+    optionB: { name: 'Doenjang', image: doenjangImg.url },
+    intensityA: 7,
+    intensityB: 1,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
+  },
+  {
+    id: 'spicy-20',
+    optionA: { name: 'Sambal Oelek', image: sambalOelekImg.url },
+    optionB: { name: 'Tomato Ketchup', image: tomatoKetchupImg.url },
+    intensityA: 8,
+    intensityB: 1,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
+  },
+  {
+    id: 'spicy-21',
+    optionA: { name: 'Spicy Stir-fried Eggplant', image: spicyStirFriedEggplantImg },
+    optionB: { name: 'Soy-Braised Eggplant', image: soyEggplantImg.url },
+    intensityA: 7,
+    intensityB: 2,
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
 

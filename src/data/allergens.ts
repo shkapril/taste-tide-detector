@@ -207,6 +207,17 @@ const allergenMap: Record<string, Allergen[]> = {
   'raw almonds': ['tree_nuts'],
   'salted tortilla chips': [],
   'steamed corn': [],
+  'yokan (red bean jelly)': [],
+  'steamed kabocha pumpkin': [],
+  'endive': [],
+  'romaine lettuce': [],
+  'umeboshi (pickled plum)': ['fruits'],
+  'fresh plums': ['fruits'],
+  'capers': [],
+  'green peas': [],
+  'doenjang': ['soy'],
+  'tomato ketchup': [],
+  'soy-braised eggplant': ['soy'],
 };
 
 /**
