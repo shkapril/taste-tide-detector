@@ -29,6 +29,13 @@
       "when": 1797031443896,
       "tag": "0003_venue_likes_longer_place_ids",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797283837546,
+      "tag": "0004_add_private_quiz_events",
+      "breakpoints": true
     }
   ]
 }

@@ -1,5 +1,8 @@
 # Open tasks
 
+- [x] Anonymous quiz choices, timing, undo/restart/completion stored in quiz_events; eight-answer browser run and private read denial verified; test events removed. 80 tests pass.
+- [ ] A/B experiment and feedback survey: waits for the owner's comparison and survey scope; no variants enabled.
+
 - [x] Unify all card clicks and move branch browsing into details; London/Seoul EN/KO desktop/mobile, branch saves/map links, keyboard clicks and filter return verified. 64 tests pass.
 
 - [x] Keep cafés and bakeries together as 카페·빵집 / Cafés & bakeries; label pubs 펍·바·호프 / Pubs, bars & hof; shared filtering tests and Seoul/London EN/KO screens verified.

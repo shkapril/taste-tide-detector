@@ -39,6 +39,64 @@ export type Database = {
         }
         Relationships: []
       }
+      quiz_events: {
+        Row: {
+          attempt_id: string
+          category: string
+          comparison_id: string | null
+          created_at: string
+          dataset_version: string
+          event_type: string
+          id: string
+          language: string
+          option_a: string | null
+          option_b: string | null
+          question_index: number
+          response_time_ms: number | null
+          score: number | null
+          selected_option: string | null
+          sequence: number
+          session_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempt_id: string
+          category: string
+          comparison_id?: string | null
+          created_at?: string
+          dataset_version: string
+          event_type: string
+          id: string
+          language: string
+          option_a?: string | null
+          option_b?: string | null
+          question_index: number
+          response_time_ms?: number | null
+          score?: number | null
+          selected_option?: string | null
+          sequence: number
+          session_id: string
+        }
+        Update: {
+          attempt_id?: string
+          category?: string
+          comparison_id?: string | null
+          created_at?: string
+          dataset_version?: string
+          event_type?: string
+          id?: string
+          language?: string
+          option_a?: string | null
+          option_b?: string | null
+          question_index?: number
+          response_time_ms?: number | null
+          score?: number | null
+          selected_option?: string | null
+          sequence?: number
+          session_id?: string
+        }
+        Relationships: []
+      }
       quiz_results: {
         Row: {
           category: string

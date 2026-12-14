@@ -12,7 +12,7 @@ export interface CategoryStat {
 
 const SESSION_KEY = 'resultSessionId';
 
-function getSessionId(): string {
+export function getSessionId(): string {
   let id = localStorage.getItem(SESSION_KEY);
   if (!id) {
     id = crypto.randomUUID();

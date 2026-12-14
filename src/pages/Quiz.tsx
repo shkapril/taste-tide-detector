@@ -1,5 +1,8 @@
-import { useT } from '@/lib/i18n';
-import { useState, useCallback, useMemo } from 'react';
+import { useT, useLang } from '@/lib/i18n';
+import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
+import { useMutation } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
+import { buildQuizEvent, createChoiceGate, QuizEventType } from '@/lib/quizEvents';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import SwipeCard from '@/components/SwipeCard';
@@ -14,7 +17,7 @@ import {
 } from '@/data/quizData';
 import { Allergen, EatingStyle, shouldFilterItem, shouldFilterByDiet, hasVeganOverride } from '@/data/allergens';
 import { foodContainsBlockedIngredient, isVeganSafeFood } from '@/data/foodIngredients';
-import { submitCategoryScore } from '@/lib/globalStats';
+import { submitCategoryScore, getSessionId } from '@/lib/globalStats';
 
 const TOTAL_QUESTIONS = 8;
 
@@ -114,6 +117,7 @@ interface HistoryEntry {
 
 const Quiz = () => {
   const t = useT();
+  const lang = useLang();
   const navigate = useNavigate();
   const location = useLocation();
   const locState = location.state as LocationState | null;
@@ -163,6 +167,35 @@ const Quiz = () => {
   );
   const [questionNum, setQuestionNum] = useState(1);
   const [history, setHistory] = useState<HistoryEntry[]>([]);
+  const [attemptId, setAttemptId] = useState(() => crypto.randomUUID());
+  const sessionId = useRef(getSessionId());
+  const sequence = useRef(0);
+  const shownAt = useRef(performance.now());
+  const choiceGate = useRef(createChoiceGate());
+  const startedAttempt = useRef<string | null>(null);
+  const { mutate: saveEvent } = useMutation({
+    mutationFn: async (event: ReturnType<typeof buildQuizEvent>) => {
+      const { error } = await supabase.from('quiz_events').insert(event);
+      // Retrying the same event after a lost acknowledgement is idempotent.
+      if (error && error.code !== '23505') throw error;
+    },
+    retry: 2,
+  });
+  const recordEvent = (type: QuizEventType, selected?: 'A' | 'B', score?: number) => {
+    saveEvent(buildQuizEvent({ sessionId: sessionId.current, attemptId,
+      sequence: ++sequence.current, category: quizType, type, questionIndex: questionNum,
+      language: lang, question: currentQuestion ?? undefined, selected,
+      elapsedMs: type === 'answer' ? performance.now() - shownAt.current : undefined, score }));
+  };
+  useEffect(() => {
+    shownAt.current = performance.now();
+    choiceGate.current.release();
+  }, [currentQuestion, questionNum, attemptId]);
+  useEffect(() => {
+    if (startedAttempt.current === attemptId) return;
+    startedAttempt.current = attemptId;
+    recordEvent('started');
+  }, [attemptId]);
 
   // Pre-compute next question for background card
   const previewQuestion = useMemo(() => {
@@ -176,7 +209,8 @@ const Quiz = () => {
 
   const handleChoose = useCallback(
     (option: 'A' | 'B') => {
-      if (!currentQuestion) return;
+      if (!currentQuestion || !choiceGate.current.take()) return;
+      recordEvent('answer', option);
       // Save history
       setHistory(prev => [...prev, { question: currentQuestion, state: bayesState, usedIds: new Set(usedIds) }]);
 
@@ -198,6 +232,7 @@ const Quiz = () => {
           savedScores[quizType] = score;
           localStorage.setItem('quizScores', JSON.stringify(savedScores));
           submitCategoryScore(quizType, score);
+          recordEvent('completed', undefined, score);
 
           // Track completed quizzes
           const completed = JSON.parse(localStorage.getItem('completedQuizzes') || '[]');
@@ -217,27 +252,32 @@ const Quiz = () => {
         }
       }, 200);
     },
-    [bayesState, currentQuestion, usedIds, questionNum, navigate, pool, quizType, allergies, eatingStyles, blockedIngredients]
+    [bayesState, currentQuestion, usedIds, questionNum, navigate, pool, quizType, allergies, eatingStyles, blockedIngredients, attemptId, lang, saveEvent]
   );
 
   const handleUndo = useCallback(() => {
-    if (history.length === 0) return;
+    if (history.length === 0 || choiceGate.current.isLocked()) return;
+    recordEvent('undo');
     const last = history[history.length - 1];
     setBayesState(last.state);
     setUsedIds(last.usedIds);
     setCurrentQuestion(last.question);
     setQuestionNum(prev => prev - 1);
     setHistory(prev => prev.slice(0, -1));
-  }, [history]);
+  }, [history, attemptId, questionNum, currentQuestion, lang, saveEvent]);
 
   const handleRestart = useCallback(() => {
+    if (choiceGate.current.isLocked()) return;
+    recordEvent('restarted');
+    sequence.current = 0;
+    setAttemptId(crypto.randomUUID());
     const initial = createInitialState();
     setBayesState(initial);
     setUsedIds(new Set());
     setCurrentQuestion(selectNextQuestion(initial, new Set(), pool));
     setQuestionNum(1);
     setHistory([]);
-  }, [pool]);
+  }, [pool, attemptId, questionNum, currentQuestion, lang, saveEvent]);
 
   return (
     <div className="min-h-screen bg-background flex flex-col overflow-y-auto">
@@ -251,6 +291,9 @@ const Quiz = () => {
         </motion.h1>
         <p className="text-center text-muted-foreground text-sm mt-1">
           {t("Tap the one you prefer")}
+        </p>
+        <p className="text-center text-muted-foreground text-xs mt-2">
+          {t("Quiz choices and response times are recorded anonymously to improve the quiz. No names or allergy details are collected.")}
         </p>
       </header>
 
@@ -306,7 +349,11 @@ const Quiz = () => {
         </Button>
         <Button
           variant="ghost"
-          onClick={() => navigate('/categories', { state: { allergies, eatingStyles, blockedIngredients } })}
+          onClick={() => {
+            if (choiceGate.current.isLocked()) return;
+            recordEvent('left');
+            navigate('/categories', { state: { allergies, eatingStyles, blockedIngredients } });
+          }}
           className="w-full text-muted-foreground hover:text-foreground"
         >
           {t("← Back to categories")}

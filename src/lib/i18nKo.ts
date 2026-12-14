@@ -305,4 +305,5 @@ export const ko: Record<string, string> = {
   'Matched to the {card} taste card, not your own taste.': '내 입맛이 아닌 {card} 입맛 카드 기준 일치도예요.',
   'Solid: taste card · dashed: this dish (estimate)': '실선: 입맛 카드 · 점선: 이 메뉴 (추정)',
   ' / card {n}': ' / 카드 {n}',
+  'Quiz choices and response times are recorded anonymously to improve the quiz. No names or allergy details are collected.': '퀴즈 개선을 위해 선택과 응답 시간을 익명으로 기록해요. 이름이나 알레르기 정보는 수집하지 않아요.',
 };
