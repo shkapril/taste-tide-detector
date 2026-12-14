@@ -45,15 +45,15 @@ const SwipeCard = ({ optionA, optionB, onChoose, isTop }: SwipeCardProps) => {
             whileHover={isTop ? { scale: 1.02 } : {}}
             whileTap={isTop ? { scale: 0.98 } : {}}
           >
-            <img
+            {optionA.image ? <img
               src={optionA.image}
               alt={dishName(optionA.name, lang)}
               className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105"
               draggable={false}
-            />
+            /> : <div className="absolute inset-0 bg-primary/90" />}
             <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" />
             <div className="absolute inset-0 bg-success/0 group-hover:bg-success/20 transition-colors duration-200" />
-            <div className="absolute bottom-0 left-0 right-0 p-3">
+            <div className={optionA.image ? "absolute bottom-0 left-0 right-0 p-3" : "absolute inset-0 flex flex-col items-center justify-center p-8"}>
               <h3 className="font-sans text-base font-medium text-white text-center leading-tight">
                 {dishName(optionA.name, lang)}
               </h3>
@@ -80,15 +80,15 @@ const SwipeCard = ({ optionA, optionB, onChoose, isTop }: SwipeCardProps) => {
             whileHover={isTop ? { scale: 1.02 } : {}}
             whileTap={isTop ? { scale: 0.98 } : {}}
           >
-            <img
+            {optionB.image ? <img
               src={optionB.image}
               alt={dishName(optionB.name, lang)}
               className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105"
               draggable={false}
-            />
+            /> : <div className="absolute inset-0 bg-primary/90" />}
             <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" />
             <div className="absolute inset-0 bg-success/0 group-hover:bg-success/20 transition-colors duration-200" />
-            <div className="absolute bottom-0 left-0 right-0 p-3">
+            <div className={optionB.image ? "absolute bottom-0 left-0 right-0 p-3" : "absolute inset-0 flex flex-col items-center justify-center p-8"}>
               <h3 className="font-sans text-base font-medium text-white text-center leading-tight">
                 {dishName(optionB.name, lang)}
               </h3>

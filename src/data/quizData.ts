@@ -1,4 +1,8 @@
 import { translate } from '@/lib/i18n';
+import coldBrewImg from '@/assets/cold_brew.webp.asset.json';
+import beanSproutsImg from '@/assets/bean_sprouts.webp.asset.json';
+import mangoSalsaImg from '@/assets/mango_salsa.webp.asset.json';
+import sauerkrautImg from '@/assets/sauerkraut.webp.asset.json';
 import datePalmImg from '@/assets/date_palm.webp';
 import peanutButterNoodleImg from '@/assets/peanut_butter_noodle.webp.asset.json';
 import freshFigsImg from '@/assets/fresh_figs.webp.asset.json';
@@ -354,6 +358,23 @@ export const sweetItems: QuizItem[] = [
 
 // Sour comparisons
 export const sourItems: QuizItem[] = [
+  // Owner-approved additions; intensities and ingredients are editorial estimates.
+  {
+    id: 'sour-18',
+    optionA: { name: 'Sauerkraut', image: sauerkrautImg.url },
+    optionB: { name: 'Steamed Cabbage', image: '' },
+    intensityA: 7,
+    intensityB: 1,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
+  },
+  {
+    id: 'sour-19',
+    optionA: { name: 'Mango Salsa', image: mangoSalsaImg.url },
+    optionB: { name: 'Cucumber Salsa', image: '' },
+    intensityA: 5,
+    intensityB: 2,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
+  },
   {
     id: 'sour-2',
     optionA: { name: 'Sour Gummy Worms', image: '/images/sour_gummy_worms.webp' },
@@ -464,6 +485,23 @@ export const sourItems: QuizItem[] = [
 
 // Bitter comparisons
 export const bitterItems: QuizItem[] = [
+  // Black Coffee repeats only here and bitter-1, by explicit owner approval.
+  {
+    id: 'bitter-17',
+    optionA: { name: 'Cold Brew', image: coldBrewImg.url },
+    optionB: { name: 'Black Coffee', image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&h=600&fit=crop' },
+    intensityA: 5,
+    intensityB: 8,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
+  },
+  {
+    id: 'bitter-18',
+    optionA: { name: 'Dandelion Greens Salad', image: '' },
+    optionB: { name: 'Bean Sprouts', image: beanSproutsImg.url },
+    intensityA: 7,
+    intensityB: 1,
+    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
+  },
   {
     id: 'bitter-1',
     optionA: { name: 'Black Coffee', image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&h=600&fit=crop' },

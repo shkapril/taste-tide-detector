@@ -4,17 +4,19 @@ import { shouldFilterByDiet } from '../src/data/allergens';
 import { foodContainsBlockedIngredient, defaultAvoidancesForStyle, getFoodIngredients } from '../src/data/foodIngredients';
 
 const options = Object.entries(quizDataMap).flatMap(([cat, items]) =>
-  (items as any[]).flatMap(item => [item.optionA, item.optionB].map(o => ({ cat, name: o.name as string, image: String(o.image) }))),
+  (items as any[]).flatMap(item => [item.optionA, item.optionB].map(o => ({ cat, id: item.id, name: o.name as string, image: String(o.image) }))),
 );
 const repeated = (values: string[]) => [...new Set(values.filter((v, i) => values.indexOf(v) !== i))];
 
 describe('quiz dishes appear only once', () => {
   it('uses every dish name in a single comparison across all seven quizzes', () => {
-    expect(repeated(options.map(o => o.name.toLowerCase()))).toEqual([]);
+    const approvedRepeat = (o: typeof options[number]) => o.id === 'bitter-17' && o.name === 'Black Coffee';
+    expect(repeated(options.filter(o => !approvedRepeat(o)).map(o => o.name.toLowerCase()))).toEqual([]);
+    expect(options.filter(o => o.name === 'Black Coffee').map(o => o.id).sort()).toEqual(['bitter-1', 'bitter-17']);
   });
 
   it('uses every photo for a single dish across all seven quizzes', () => {
-    expect(repeated(options.map(o => o.image))).toEqual([]);
+    expect(repeated(options.filter(o => o.image && !(o.id === 'bitter-17' && o.name === 'Black Coffee')).map(o => o.image))).toEqual([]);
   });
 
   it('still has at least eight comparisons in every quiz', () => {

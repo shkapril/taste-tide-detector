@@ -1,6 +1,6 @@
 import type { QuizItem, QuizType } from '@/data/quizData';
 
-export const QUIZ_DATASET_VERSION = '2026-12-15-v1';
+export const QUIZ_DATASET_VERSION = '2026-12-15-v2';
 export type QuizEventType = 'started' | 'answer' | 'undo' | 'restarted' | 'completed' | 'left';
 
 // Each category visit/restart is a separate attempt; undo is an explicit event.

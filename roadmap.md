@@ -1,7 +1,8 @@
 # Open tasks
 
-- [ ] Sour additions: Sauerkraut vs Steamed Cabbage and Mango Salsa vs Cucumber Salsa approved; preserve existing comparisons. Mango salsa and sauerkraut photos received; awaiting steamed cabbage and cucumber salsa photos. Sweet vanilla yogurt remains pending a non-duplicate partner and photo.
-- [ ] Bitter additions: Cold Brew vs Black Coffee approved with a Black Coffee-only repeat exception; preserve Black Coffee vs Latte. Dandelion Greens Salad vs Bean Sprouts also requested. Awaiting cold brew, dandelion salad and bean sprout photos before adding comparisons and narrowly updating uniqueness tests.
+- [x] Sour additions: Sauerkraut vs Steamed Cabbage and Mango Salsa vs Cucumber Salsa; preserve existing comparisons and use name-only choices for missing photos as approved.
+- [x] Bitter additions: Cold Brew vs Black Coffee with a Black Coffee-only repeat exception; preserve Black Coffee vs Latte. Dandelion Greens Salad vs Bean Sprouts uses the supplied 콩나물 photo and a name-only salad choice.
+- [ ] Sweet vanilla yogurt: awaiting a non-duplicate partner choice; existing Greek Yogurt vs Plain Yogurt stays intact.
 - [ ] Salty comparison changes: awaiting baguette placement and rice cracker / cherry tomato photos.
 
 - [x] Anonymous quiz choices, timing, undo/restart/completion stored in quiz_events; eight-answer browser run and private read denial verified; test events removed. 80 tests pass.

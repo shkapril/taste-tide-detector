@@ -29,6 +29,13 @@ export const allergenInfo: { value: Allergen; label: string; emoji: string; hasC
 
 // Maps food names (lowercase) to their allergens
 const allergenMap: Record<string, Allergen[]> = {
+  'cold brew': [],
+  'sauerkraut': [],
+  'steamed cabbage': [],
+  'mango salsa': ['fruits'],
+  'cucumber salsa': ['fruits'],
+  'dandelion greens salad': ['fruits'],
+  'bean sprouts': ['soy'],
   // DAIRY
   'white chocolate': ['dairy'],
   'milk chocolate': ['dairy'],

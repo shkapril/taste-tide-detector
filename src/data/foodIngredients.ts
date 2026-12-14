@@ -347,6 +347,13 @@ export const foodIngredientMap: Record<string, string[]> = {
   // ── Drinks ──
   'espresso': ['espresso', 'coffee'],
   'black coffee': ['coffee'],
+  'cold brew': ['coffee'],
+  'sauerkraut': ['cabbage', 'salt'],
+  'steamed cabbage': ['cabbage'],
+  'mango salsa': ['mango', 'red_pepper', 'onion', 'coriander', 'lime', 'salt'],
+  'cucumber salsa': ['cucumber', 'onion', 'coriander', 'lime', 'salt'],
+  'dandelion greens salad': ['dandelion', 'olive_oil', 'lemon'],
+  'bean sprouts': ['soybean'],
   'americano': ['coffee', 'espresso'],
   'latte': ['coffee', 'espresso', 'milk'],
   'black tea': ['tea'],

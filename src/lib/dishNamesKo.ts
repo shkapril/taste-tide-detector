@@ -3,6 +3,9 @@ import type { Lang } from '@/lib/i18n';
 
 /** Korean names for every quiz dish, keyed by the English name in quizData.ts. */
 export const dishKo: Record<string, string> = {
+  'Cold Brew': '콜드브루', 'Sauerkraut': '사워크라우트', 'Steamed Cabbage': '찐 양배추',
+  'Mango Salsa': '망고 살사', 'Cucumber Salsa': '오이 살사',
+  'Dandelion Greens Salad': '민들레 잎 샐러드', 'Bean Sprouts': '콩나물',
   '70% Dark Chocolate': '다크 초콜릿 70%', '85% Dark Chocolate': '다크 초콜릿 85%',
   'Dark Chocolate (70%)': '다크 초콜릿 (70%)', 'Dark Chocolate (85%)': '다크 초콜릿 (85%)',
   'Aged Cheddar': '숙성 체다 치즈', 'Aglio e Olio': '알리오 올리오', Ajvar: '아이바르', 'Alfredo Pasta': '알프레도 파스타',
