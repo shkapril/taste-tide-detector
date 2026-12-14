@@ -5,8 +5,6 @@ import buffaloCauliflowerImg from '@/assets/buffalo_cauliflower.webp.asset.json'
 import roastedCauliflowerImg from '@/assets/roasted_cauliflower.webp.asset.json';
 import parmesanCheeseAsset from '@/assets/parmesan_cheese.webp.asset.json';
 const parmesanCheeseImg = parmesanCheeseAsset.url;
-import mushroomCreamPastaAsset from '@/assets/mushroom_cream_pasta.webp.asset.json';
-const mushroomCreamPastaImg = mushroomCreamPastaAsset.url;
 import thaiGreenCurryAsset from '@/assets/thai_green_curry.webp.asset.json';
 import radicchioSaladAsset from '@/assets/radicchio_salad.webp.asset.json';
 import caesarSaladAsset from '@/assets/caesar_salad.webp.asset.json';
@@ -16,8 +14,6 @@ const radicchioSaladImg = radicchioSaladAsset.url;
 const caesarSaladImg = caesarSaladAsset.url;
 import orangeImg from '@/assets/orange.webp.asset.json';
 import edamameImg from '@/assets/edamame.webp.asset.json';
-import gochujangAsset from '@/assets/gochujang.webp.asset.json';
-const gochujangImg = gochujangAsset.url;
 import nattoImg from '@/assets/natto.webp.asset.json';
 import ghostPepperWingsAsset from '@/assets/ghost_pepper_wings.webp.asset.json';
 import anchovyPastaImg from '@/assets/anchovy_pasta.webp';
@@ -53,23 +49,17 @@ import caramelPopcornImg from '@/assets/caramel_popcorn.webp.asset.json';
 import popcornImg from '@/assets/popcorn.webp.asset.json';
 import clearTofuSoupImg from '@/assets/clear_tofu_soup.webp.asset.json';
 import fishClearSoupImg from '@/assets/fish_clear_soup.webp';
-import eggRoyaleImg from '@/assets/egg_royale.webp';
 import nasiGorengImg from '@/assets/nasi_goreng.webp';
-import crabFriedRiceImg from '@/assets/crab_fried_rice.webp';
 import eggFriedRiceImg from '@/assets/egg_fried_rice.webp';
 import scrambledEggImg from '@/assets/scrambled_egg.webp.asset.json';
-import fishBrothSoupImg from '@/assets/fish_broth_soup.webp.asset.json';
 import ajvarImg from '@/assets/ajvar.webp.asset.json';
 import harissaImg from '@/assets/harissa_sauce_800.webp.asset.json';
-import sambalOelekImg from '@/assets/sambal_oelek.webp.asset.json';
 import srirachaImg from '@/assets/sriracha_sauce_800.webp.asset.json';
 import tabascoImg from '@/assets/tabasco_sauce_800.webp.asset.json';
 import baguetteImg from '@/assets/baguette.webp.asset.json';
 import truffleMushroomPasteImg from '@/assets/truffle_mushroom_paste.webp.asset.json';
-import prosciuttoImg from '@/assets/prosciutto.webp.asset.json';
 import mozzarellaImg from '@/assets/mozzarella.webp';
 import caramelImg from '@/assets/caramel.webp';
-import lemonCandyImg from '@/assets/lemon-candy.webp';
 import fetaCheeseImg from '@/assets/feta-cheese.webp.asset.json';
 import almondCroissantImg from '@/assets/almond_croissant.webp.asset.json';
 import brownieImg from '@/assets/brownie.webp.asset.json';
@@ -79,13 +69,11 @@ import sparklingWaterImg from '@/assets/sparkling_water.webp.asset.json';
 import limeCevicheImg from '@/assets/lime_ceviche.webp.asset.json';
 import bbqWingsImg from '@/assets/bbq_wings.webp.asset.json';
 import buffaloWingsImg from '@/assets/buffalo_wing.webp.asset.json';
-import buldakRamenImg from '@/assets/buldak_hot_chicken_ramen.webp.asset.json';
 import nashvilleImg from '@/assets/nashville_chicken.webp.asset.json';
 import sichuanNoodleImg from '@/assets/sichuan_noodle.webp.asset.json';
 import sichuanMapoTofuImg from '@/assets/sichuan_mapo_tofu.webp';
 import parmigianaDiMelanzaneImg from '@/assets/parmigiana_di_melanzane.webp';
 import veganEggplantMapoTofuImg from '@/assets/vegan_eggplant_mapo_tofu.webp';
-import spicyStirFriedEggplantImg from '@/assets/spicy_stir_fried_eggplant.webp';
 import kungPaoChickenImg from '@/assets/kung_pao_chicken.webp';
 import mustardImg from '@/assets/mustard.webp.asset.json';
 import habaneroSalsaImg from '@/assets/habanero_salsa.webp.asset.json';
@@ -95,33 +83,24 @@ import baconImg from '@/assets/bacon.webp.asset.json';
 import marmiteImg from '@/assets/marmite.webp.asset.json';
 import plainToastAsset from '@/assets/plain_toast.webp.asset.json';
 const plainToastImg = plainToastAsset.url;
-import honeyImg from '@/assets/honey.webp.asset.json';
 import glazedDonutsAsset from '@/assets/glazed_donuts.webp.asset.json';
-import shiitakeMisoSoupImg from '@/assets/shiitake_miso_soup.webp.asset.json';
 import misoSoupPlainImg from '@/assets/miso_soup_plain.webp.asset.json';
-import riceWithFurikakeAsset from '@/assets/rice_with_furikake.webp.asset.json';
-const riceWithFurikakeImg = riceWithFurikakeAsset.url;
 import whiteRiceAsset from '@/assets/white_rice.webp.asset.json';
 const whiteRiceImg = whiteRiceAsset.url;
-import saltedCaramelImg from '@/assets/salted_caramel.webp.asset.json';
 import plainCrackerImg from '@/assets/plain_cracker.webp.asset.json';
 import ricottaImg from '@/assets/ricotta_cheese_2.webp.asset.json';
 import greekYogurtImg from '@/assets/greek-yogurt.webp.asset.json';
 import plainYogurtImg from '@/assets/plain-yogurt.webp.asset.json';
 import fruitYogurtImg from '@/assets/fruit_flavored_yogurt.webp.asset.json';
-import datePalmImg from '@/assets/date_palm.webp';
 import coconutCrackerImg from '@/assets/coconut_cracker.webp';
 import bananaBreadImg from '@/assets/banana_bread.webp';
 import balsamicVinegarImg from '@/assets/balsamic_vinegar_2.webp.asset.json';
 import vegetableBrothImg from '@/assets/vegetable_broth.webp.asset.json';
-import dashiImg from '@/assets/dashi.webp.asset.json';
 import poachedEggImg from '@/assets/poached-egg.webp.asset.json';
 import avocadoToastAsset from '@/assets/smashed_avocado_toast.webp.asset.json';
-import shiitakeMushroomImg from '@/assets/shiitake_mushroom.webp.asset.json';
 import buttonMushroomImg from '@/assets/button_mushroom.webp.asset.json';
 import tomatoImg from '@/assets/tomato.webp.asset.json';
 import sunDriedTomatoImg from '@/assets/sun_dried_tomato.webp.asset.json';
-import fishSauceImg from '@/assets/fish_sauce.webp.asset.json';
 import saltBreadAsset from '@/assets/salt_bread.webp.asset.json';
 import saltBreadMentaikoAsset from '@/assets/salt_bread_mentaiko.webp.asset.json';
 const saltBreadImg = saltBreadAsset.url;
@@ -139,19 +118,9 @@ import riceCakeAsset from '@/assets/rice_cake.webp.asset.json';
 const riceCakeImg = riceCakeAsset.url;
 import soySauceAsset from '@/assets/soy-sauce.webp.asset.json';
 const soySauceImg = soySauceAsset.url;
-import truffleOilAsset from '@/assets/truffle_oil.webp.asset.json';
-const truffleOilImg = truffleOilAsset.url;
-import oliveOilImg from '@/assets/olive_oil.webp';
 import butternutSquashSoupImg from '@/assets/butternut_squash_soup.webp';
-import peanutButterNoodleImg from '@/assets/peanut_butter_noodle.webp.asset.json';
 import whiteBreadAsset from '@/assets/white_bread.webp.asset.json';
 const whiteBreadImg = whiteBreadAsset.url;
-import seaweedButterAsset from '@/assets/seaweed_butter_2.webp.asset.json';
-import truffleButterAsset from '@/assets/truffle_butter.webp.asset.json';
-import garlicButterAsset from '@/assets/garlic_butter.webp.asset.json';
-const seaweedButterImg = seaweedButterAsset.url;
-const truffleButterImg = truffleButterAsset.url;
-const garlicButterImg = garlicButterAsset.url;
 
 export interface QuizItem {
   id: string;
@@ -183,16 +152,8 @@ export interface QuizItem {
 export type QuizType = 'sweet' | 'sour' | 'bitter' | 'salty' | 'rich' | 'spicy' | 'umami';
 
 // Sweet comparisons (comparing sweetness preferences)
-// Key items overlap across questions to help users calibrate their preferences
+// Each dish (name and photo) appears in exactly one comparison across all categories
 export const sweetItems: QuizItem[] = [
-  {
-    id: 'sweet-1',
-    optionA: { name: 'White Chocolate', image: '/images/white_chocolate.webp', vegan: true },
-    optionB: { name: 'Milk Chocolate', image: 'https://images.unsplash.com/photo-1623660053975-cf75a8be0908?w=600&h=600&fit=crop', vegan: true },
-    intensityA: 9,
-    intensityB: 7,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
   {
     id: 'sweet-1b',
     optionA: { name: 'Fruit Flavored Yogurt', image: fruitYogurtImg.url },
@@ -207,30 +168,6 @@ export const sweetItems: QuizItem[] = [
     optionB: { name: 'Popcorn', image: popcornImg.url },
     intensityA: 6,
     intensityB: 2,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'sweet-2',
-    optionA: { name: 'Milk Chocolate', image: 'https://images.unsplash.com/photo-1623660053975-cf75a8be0908?w=600&h=600&fit=crop', vegan: true },
-    optionB: { name: 'Dark Chocolate (70%)', image: 'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=600&h=600&fit=crop', vegan: true },
-    intensityA: 7,
-    intensityB: 4,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'sweet-3',
-    optionA: { name: 'White Chocolate', image: '/images/white_chocolate.webp', vegan: true },
-    optionB: { name: 'Caramel', image: caramelImg },
-    intensityA: 9,
-    intensityB: 6,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'sweet-3b',
-    optionA: { name: 'Caramel', image: caramelImg },
-    optionB: { name: 'Milk Chocolate', image: 'https://images.unsplash.com/photo-1623660053975-cf75a8be0908?w=600&h=600&fit=crop', vegan: true },
-    intensityA: 6,
-    intensityB: 7,
     dietary: ['vegetarian', 'pescatarian', 'all-good'],
   },
   {
@@ -258,14 +195,6 @@ export const sweetItems: QuizItem[] = [
     dietary: ['vegetarian', 'pescatarian', 'all-good'],
   },
   {
-    id: 'sweet-5',
-    optionA: { name: 'Cheesecake', image: '/images/cheese_cake.webp' },
-    optionB: { name: 'Carrot Cake', image: '/images/carrot_cake.webp', vegan: true },
-    intensityA: 6,
-    intensityB: 5,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
     id: 'sweet-6',
     optionA: { name: 'Meringue', image: '/images/meringue.webp' },
     optionB: { name: 'Caramel', image: caramelImg },
@@ -274,35 +203,11 @@ export const sweetItems: QuizItem[] = [
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
   {
-    id: 'sweet-7',
-    optionA: { name: 'Caramel', image: caramelImg },
-    optionB: { name: 'Honey', image: honeyImg.url },
-    intensityA: 6,
-    intensityB: 8,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
     id: 'sweet-8',
     optionA: { name: 'Glazed Donut', image: glazedDonutsAsset.url, vegan: true },
     optionB: { name: 'French Macaron', image: 'https://images.unsplash.com/photo-1569864358642-9d1684040f43?w=600&h=600&fit=crop' },
     intensityA: 8,
     intensityB: 8,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'sweet-9',
-    optionA: { name: 'French Macaron', image: 'https://images.unsplash.com/photo-1569864358642-9d1684040f43?w=600&h=600&fit=crop' },
-    optionB: { name: 'Plain Croissant', image: '/images/plain_croissant.webp' },
-    intensityA: 8,
-    intensityB: 3,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'sweet-10',
-    optionA: { name: 'Crème Brûlée', image: '/images/creme_brulee.webp' },
-    optionB: { name: 'Tiramisu', image: '/images/tiramisu.webp' },
-    intensityA: 7,
-    intensityB: 5,
     dietary: ['vegetarian', 'pescatarian', 'all-good'],
   },
   {
@@ -314,27 +219,11 @@ export const sweetItems: QuizItem[] = [
     dietary: ['vegetarian', 'pescatarian', 'all-good'],
   },
   {
-    id: 'sweet-10c',
-    optionA: { name: 'Tiramisu', image: '/images/tiramisu.webp' },
-    optionB: { name: 'Mont Blanc', image: '/images/mont_blanc.webp' },
-    intensityA: 5,
-    intensityB: 3,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
     id: 'sweet-11',
     optionA: { name: 'Chocolate Cookie', image: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&h=600&fit=crop' },
     optionB: { name: 'Oat Cookie', image: '/images/oat_cookies.webp' },
     intensityA: 7,
     intensityB: 4,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'sweet-11b',
-    optionA: { name: 'Oat Cookie', image: '/images/oat_cookies.webp' },
-    optionB: { name: 'Biscotti', image: '/images/biscotti.webp' },
-    intensityA: 4,
-    intensityB: 3,
     dietary: ['vegetarian', 'pescatarian', 'all-good'],
   },
   {
@@ -354,14 +243,6 @@ export const sweetItems: QuizItem[] = [
     dietary: ['vegetarian', 'pescatarian', 'all-good'],
   },
   {
-    id: 'sweet-14',
-    optionA: { name: 'Milk Chocolate', image: 'https://images.unsplash.com/photo-1623660053975-cf75a8be0908?w=600&h=600&fit=crop', vegan: true },
-    optionB: { name: 'Honey', image: honeyImg.url },
-    intensityA: 7,
-    intensityB: 8,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
     id: 'sweet-15',
     optionA: { name: 'Almond Croissant', image: almondCroissantImg.url },
     optionB: { name: 'Plain Croissant', image: '/images/plain_croissant.webp' },
@@ -378,51 +259,11 @@ export const sweetItems: QuizItem[] = [
     dietary: ['vegetarian', 'pescatarian', 'all-good'],
   },
   {
-    id: 'sweet-17',
-    optionA: { name: 'Brownie', image: brownieImg.url, vegan: true },
-    optionB: { name: 'Chocolate Cookie', image: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&h=600&fit=crop' },
-    intensityA: 8,
-    intensityB: 7,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'sweet-18',
-    optionA: { name: 'Date Palm (Medjool Date)', image: datePalmImg },
-    optionB: { name: 'Milk Chocolate', image: 'https://images.unsplash.com/photo-1623660053975-cf75a8be0908?w=600&h=600&fit=crop', vegan: true },
-    intensityA: 8,
-    intensityB: 7,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
     id: 'sweet-19',
     optionA: { name: 'Coconut Cracker', image: coconutCrackerImg },
     optionB: { name: 'Milk Chocolate', image: 'https://images.unsplash.com/photo-1623660053975-cf75a8be0908?w=600&h=600&fit=crop', vegan: true },
     intensityA: 4,
     intensityB: 7,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'sweet-20',
-    optionA: { name: 'Banana Bread', image: bananaBreadImg, vegan: true },
-    optionB: { name: 'Milk Chocolate', image: 'https://images.unsplash.com/photo-1623660053975-cf75a8be0908?w=600&h=600&fit=crop', vegan: true },
-    intensityA: 6,
-    intensityB: 7,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'sweet-21',
-    optionA: { name: 'Grapefruit', image: 'https://images.unsplash.com/photo-1577234286642-fc512a5f8f11?w=600&h=600&fit=crop' },
-    optionB: { name: 'Milk Chocolate', image: 'https://images.unsplash.com/photo-1623660053975-cf75a8be0908?w=600&h=600&fit=crop', vegan: true },
-    intensityA: 2,
-    intensityB: 7,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'sweet-22',
-    optionA: { name: 'Orange', image: orangeImg.url },
-    optionB: { name: 'Banana Bread', image: bananaBreadImg, vegan: true },
-    intensityA: 4,
-    intensityB: 6,
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
   {
@@ -432,23 +273,6 @@ export const sweetItems: QuizItem[] = [
     intensityA: 5,
     intensityB: 6,
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'sweet-24',
-    optionA: { name: 'Mango', image: mangoImg },
-
-    optionB: { name: 'Milk Chocolate', image: 'https://images.unsplash.com/photo-1623660053975-cf75a8be0908?w=600&h=600&fit=crop', vegan: true },
-    intensityA: 7,
-    intensityB: 7,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'sweet-25',
-    optionA: { name: 'Pad Thai', image: padThaiImg },
-    optionB: { name: 'Pad See Ew', image: padSeeEwImg },
-    intensityA: 6,
-    intensityB: 4,
-    dietary: ['pescatarian', 'all-good'],
   },
   {
     id: 'sweet-26',
@@ -486,14 +310,6 @@ export const sweetItems: QuizItem[] = [
 
 // Sour comparisons
 export const sourItems: QuizItem[] = [
-  {
-    id: 'sour-1',
-    optionA: { name: 'Fresh Lemon', image: 'https://images.unsplash.com/photo-1590502593747-42a996133562?w=600&h=600&fit=crop' },
-    optionB: { name: 'Orange', image: orangeImg.url },
-    intensityA: 10,
-    intensityB: 3,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
   {
     id: 'sour-2',
     optionA: { name: 'Sour Gummy Worms', image: '/images/sour_gummy_worms.webp' },
@@ -552,14 +368,6 @@ export const sourItems: QuizItem[] = [
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
   {
-    id: 'sour-10',
-    optionA: { name: 'Lemon Candy', image: lemonCandyImg },
-    optionB: { name: 'Caramel', image: caramelImg },
-    intensityA: 8,
-    intensityB: 1,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
     id: 'sour-11',
     optionA: { name: 'Lime Ceviche', image: limeCevicheImg.url },
     optionB: { name: 'Grilled Fish', image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&h=600&fit=crop' },
@@ -582,14 +390,6 @@ export const sourItems: QuizItem[] = [
     intensityA: 6,
     intensityB: 3,
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'sour-14',
-    optionA: { name: 'Buffalo Wings', image: buffaloWingsImg.url },
-    optionB: { name: 'BBQ Wings', image: bbqWingsImg.url },
-    intensityA: 7,
-    intensityB: 3,
-    dietary: ['all-good'],
   },
   {
     id: 'sour-15',
@@ -629,14 +429,6 @@ export const bitterItems: QuizItem[] = [
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
   {
-    id: 'bitter-2',
-    optionA: { name: '85% Dark Chocolate', image: 'https://images.unsplash.com/photo-1610450949065-1f2841536c88?w=600&h=600&fit=crop', vegan: true },
-    optionB: { name: '70% Dark Chocolate', image: 'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=600&h=600&fit=crop', vegan: true },
-    intensityA: 8,
-    intensityB: 5,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
     id: 'bitter-3',
     optionA: { name: 'IPA Beer', image: 'https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=600&h=600&fit=crop' },
     optionB: { name: 'Lager Beer', image: 'https://images.unsplash.com/photo-1608270586620-248524c67de9?w=600&h=600&fit=crop' },
@@ -669,27 +461,11 @@ export const bitterItems: QuizItem[] = [
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
   {
-    id: 'bitter-7',
-    optionA: { name: 'Brussels Sprouts', image: 'https://images.unsplash.com/photo-1438118907704-7718ee9a191a?w=600&h=600&fit=crop' },
-    optionB: { name: 'Broccoli', image: '/images/broccoli.webp' },
-    intensityA: 5,
-    intensityB: 2,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
     id: 'bitter-8',
     optionA: { name: 'Green Tea', image: '/images/green_tea.webp' },
     optionB: { name: 'Chamomile Tea', image: '/images/chamomile_tea.webp' },
     intensityA: 4,
     intensityB: 1,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'bitter-9',
-    optionA: { name: 'Green Tea', image: '/images/green_tea.webp' },
-    optionB: { name: 'Black Tea', image: '/images/black_tea.webp' },
-    intensityA: 4,
-    intensityB: 6,
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
   {
@@ -699,14 +475,6 @@ export const bitterItems: QuizItem[] = [
     intensityA: 7,
     intensityB: 3,
     dietary: ['pescatarian', 'all-good'],
-  },
-  {
-    id: 'bitter-12',
-    optionA: { name: 'Endive', image: '/images/endive.webp' },
-    optionB: { name: 'Butter Lettuce', image: 'https://images.unsplash.com/photo-1556801712-76c8eb07bbc9?w=600&h=600&fit=crop' },
-    intensityA: 5,
-    intensityB: 1,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
   {
     id: 'bitter-13',
@@ -745,14 +513,6 @@ export const saltyItems: QuizItem[] = [
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
   {
-    id: 'salty-2',
-    optionA: { name: 'Prosciutto', image: prosciuttoImg.url },
-    optionB: { name: 'Roast Turkey', image: 'https://images.unsplash.com/photo-1574672280600-4accfa5b6f98?w=600&h=600&fit=crop' },
-    intensityA: 8,
-    intensityB: 3,
-    dietary: ['all-good'],
-  },
-  {
     id: 'salty-3',
     optionA: { name: 'Parmesan', image: parmesanCheeseImg },
     optionB: { name: 'Mozzarella', image: mozzarellaImg },
@@ -785,14 +545,6 @@ export const saltyItems: QuizItem[] = [
     dietary: ['vegetarian', 'pescatarian', 'all-good'],
   },
   {
-    id: 'salty-7',
-    optionA: { name: 'Bacon', image: baconImg.url },
-    optionB: { name: 'Grilled Chicken', image: 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=600&h=600&fit=crop' },
-    intensityA: 8,
-    intensityB: 2,
-    dietary: ['all-good'],
-  },
-  {
     id: 'salty-8',
     optionA: { name: 'Salted Pretzels', image: '/__l5e/assets-v1/5c3d5458-5071-4a8b-9c7f-7c931764b748/salted_pretzel.jpg' },
     optionB: { name: 'Breadsticks', image: '/__l5e/assets-v1/4a9f0e32-63c2-405a-8aea-fcdb6bb5a9b7/breadstick.jpg' },
@@ -817,14 +569,6 @@ export const saltyItems: QuizItem[] = [
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
   {
-    id: 'salty-11',
-    optionA: { name: 'Smoked Salmon', image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&h=600&fit=crop' },
-    optionB: { name: 'Fresh Tuna', image: 'https://images.unsplash.com/photo-1534766555764-ce878a5e3a2b?w=600&h=600&fit=crop' },
-    intensityA: 5,
-    intensityB: 1,
-    dietary: ['pescatarian', 'all-good'],
-  },
-  {
     id: 'salty-12',
     optionA: { name: 'Seaweed Snacks', image: seaweedSnackImg.url },
     optionB: { name: 'Rice Cakes', image: riceCakeImg },
@@ -832,34 +576,10 @@ export const saltyItems: QuizItem[] = [
     intensityB: 1,
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
-  {
-    id: 'salty-13',
-    optionA: { name: 'Salted Caramel', image: saltedCaramelImg.url },
-    optionB: { name: 'Caramel', image: caramelImg },
-    intensityA: 6,
-    intensityB: 1,
-    dietary: ['vegetarian', 'all-good'],
-  },
 ];
 
 // Rich & Buttery comparisons (creaminess/heaviness/butter)
 export const richItems: QuizItem[] = [
-  {
-    id: 'rich-1',
-    optionA: { name: 'Vegetable Soup', image: vegetableSoupImg, vegan: true },
-    optionB: { name: 'Mushroom Soup', image: '/images/mushroom_soup.webp', vegan: true },
-    intensityA: 2,
-    intensityB: 4,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'rich-2',
-    optionA: { name: 'Alfredo Pasta', image: 'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=600&h=600&fit=crop' },
-    optionB: { name: 'Marinara Pasta', image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600&h=600&fit=crop' },
-    intensityA: 8,
-    intensityB: 2,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
   {
     id: 'rich-3',
     optionA: { name: 'Croissant', image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&h=600&fit=crop' },
@@ -869,35 +589,11 @@ export const richItems: QuizItem[] = [
     dietary: ['vegetarian', 'pescatarian', 'all-good'],
   },
   {
-    id: 'rich-4',
-    optionA: { name: 'Butter Chicken', image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600&h=600&fit=crop' },
-    optionB: { name: 'Tandoori Chicken', image: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600&h=600&fit=crop' },
-    intensityA: 8,
-    intensityB: 3,
-    dietary: ['all-good'],
-  },
-  {
     id: 'rich-5',
     optionA: { name: 'Ice Cream', image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&h=600&fit=crop' },
     optionB: { name: 'Sorbet', image: 'https://images.unsplash.com/photo-1488900128323-21503983a07e?w=600&h=600&fit=crop' },
     intensityA: 7,
     intensityB: 2,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'rich-6',
-    optionA: { name: 'Garlic Butter Bread', image: '/images/garlic_butter_bread.webp' },
-    optionB: { name: 'Plain Bread', image: 'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=600&h=600&fit=crop' },
-    intensityA: 7,
-    intensityB: 1,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'rich-7',
-    optionA: { name: 'Eggs Benedict (creamy hollandaise sauce)', image: '/images/egg_benedict.webp' },
-    optionB: { name: 'Poached Eggs', image: poachedEggImg.url },
-    intensityA: 8,
-    intensityB: 3,
     dietary: ['vegetarian', 'pescatarian', 'all-good'],
   },
   {
@@ -913,22 +609,6 @@ export const richItems: QuizItem[] = [
     optionA: { name: 'Mashed Potatoes', image: '/images/mashed_potato.webp', vegan: true },
     optionB: { name: 'Baked Potato', image: '/images/baked_potato.webp' },
     intensityA: 7,
-    intensityB: 2,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'rich-10',
-    optionA: { name: 'Carbonara', image: 'https://images.unsplash.com/photo-1612874742237-6526221588e3?w=600&h=600&fit=crop' },
-    optionB: { name: 'Aglio e Olio', image: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&h=600&fit=crop' },
-    intensityA: 9,
-    intensityB: 3,
-    dietary: ['all-good'],
-  },
-  {
-    id: 'rich-12',
-    optionA: { name: 'Danish Pastry', image: '/images/danish_pastry.webp' },
-    optionB: { name: 'Bagel', image: '/images/bagel.webp' },
-    intensityA: 8,
     intensityB: 2,
     dietary: ['vegetarian', 'pescatarian', 'all-good'],
   },
@@ -957,28 +637,12 @@ export const richItems: QuizItem[] = [
     dietary: ['all-good'],
   },
   {
-    id: 'rich-16',
-    optionA: { name: 'Coconut Curry', image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&h=600&fit=crop', vegan: true },
-    optionB: { name: 'Vegetable Soup', image: vegetableSoupImg, vegan: true },
-    intensityA: 8,
-    intensityB: 2,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
     id: 'rich-17',
     optionA: { name: 'Smashed Avocado on Toast', image: avocadoToastImg },
     optionB: { name: 'Plain Bread', image: 'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=600&h=600&fit=crop' },
     intensityA: 7,
     intensityB: 1,
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'rich-18',
-    optionA: { name: 'Butter', image: butterImg },
-    optionB: { name: 'Olive Oil', image: oliveOilImg },
-    intensityA: 10,
-    intensityB: 5,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
   },
   {
     id: 'rich-19',
@@ -989,36 +653,12 @@ export const richItems: QuizItem[] = [
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
   {
-    id: 'rich-20',
-    optionA: { name: 'Peanut Butter Noodles', image: peanutButterNoodleImg.url, vegan: true },
-    optionB: { name: 'Aglio e Olio', image: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&h=600&fit=crop' },
-    intensityA: 8,
-    intensityB: 3,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
     id: 'rich-21',
     optionA: { name: 'Fish Clear Soup', image: fishClearSoupImg },
     optionB: { name: 'Tofu Soup', image: clearTofuSoupImg.url },
     intensityA: 1,
     intensityB: 3,
     dietary: ['pescatarian', 'all-good'],
-  },
-  {
-    id: 'rich-22',
-    optionA: { name: 'Egg Royale', image: eggRoyaleImg },
-    optionB: { name: 'Plain Toast', image: plainToastImg },
-    intensityA: 8,
-    intensityB: 1,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'rich-23',
-    optionA: { name: 'Sourdough Bread', image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&h=600&fit=crop' },
-    optionB: { name: 'Garlic Butter Bread', image: '/images/garlic_butter_bread.webp' },
-    intensityA: 2,
-    intensityB: 7,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
   },
 ];
 
@@ -1089,14 +729,6 @@ export const spicyItems: QuizItem[] = [
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
   {
-    id: 'spicy-9',
-    optionA: { name: 'Nashville Spicy Chicken', image: nashvilleImg.url },
-    optionB: { name: 'Fried Chicken', image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=600&h=600&fit=crop' },
-    intensityA: 8,
-    intensityB: 1,
-    dietary: ['all-good'],
-  },
-  {
     id: 'spicy-10',
     optionA: { name: 'Spicy Tuna Roll', image: spicyTunaRollAsset.url },
     optionB: { name: 'California Roll', image: 'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=600&h=600&fit=crop' },
@@ -1121,28 +753,12 @@ export const spicyItems: QuizItem[] = [
     dietary: ['vegan', 'vegetarian', 'pescatarian'],
   },
   {
-    id: 'spicy-13',
-    optionA: { name: 'Buldak Hot Chicken Ramen', image: buldakRamenImg.url },
-    optionB: { name: 'Spicy Ramen', image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&h=600&fit=crop' },
-    intensityA: 9,
-    intensityB: 7,
-    dietary: ['all-good'],
-  },
-  {
     id: 'spicy-14',
     optionA: { name: 'Sichuan Mapo Tofu', image: sichuanMapoTofuImg },
     optionB: { name: 'Kung Pao Chicken', image: kungPaoChickenImg },
     intensityA: 8,
     intensityB: 5,
     dietary: ['all-good'],
-  },
-  {
-    id: 'spicy-15',
-    optionA: { name: 'Gochujang', image: gochujangImg , note: 'Korean fermented chili — sweet & savory' },
-    optionB: { name: 'Kimchi', image: '/images/kimchi.webp' , note: 'Korean fermented cabbage — spicy & tangy' },
-    intensityA: 7,
-    intensityB: 6,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
   {
     id: 'spicy-16',
@@ -1153,35 +769,11 @@ export const spicyItems: QuizItem[] = [
     dietary: ['vegan'],
   },
   {
-    id: 'spicy-17',
-    optionA: { name: 'Miso-Glazed Eggplant (Nasu Dengaku)', image: veganMisoGlazedEggplantImg, vegan: true , note: 'Grilled eggplant in sweet miso glaze' },
-    optionB: { name: 'Spicy Stir-fried Eggplant', image: spicyStirFriedEggplantImg, vegan: true },
-    intensityA: 2,
-    intensityB: 7,
-    dietary: ['vegan'],
-  },
-  {
     id: 'spicy-18',
     optionA: { name: 'Ajvar', image: ajvarImg.url, vegan: true , note: 'Balkan roasted pepper spread — sweet & smoky' },
     optionB: { name: 'Harissa', image: harissaImg.url, vegan: true , note: 'North African chili paste — smoky, cumin' },
     intensityA: 2,
     intensityB: 7,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'spicy-19',
-    optionA: { name: 'Harissa', image: harissaImg.url, vegan: true , note: 'North African chili paste — smoky, cumin' },
-    optionB: { name: 'Sambal Oelek', image: sambalOelekImg.url, vegan: true , note: 'Indonesian raw chili paste — fresh, coarse heat' },
-    intensityA: 7,
-    intensityB: 8,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'spicy-20',
-    optionA: { name: 'Ajvar', image: ajvarImg.url, vegan: true , note: 'Balkan roasted pepper spread — sweet & smoky' },
-    optionB: { name: 'Sriracha', image: srirachaImg.url, vegan: true , note: 'Thai garlic chili sauce — sweet heat' },
-    intensityA: 2,
-    intensityB: 5,
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
 
@@ -1190,52 +782,12 @@ export const spicyItems: QuizItem[] = [
 // Umami comparisons (savory depth)
 export const umamiItems: QuizItem[] = [
   {
-    id: 'umami-1',
-    optionA: { name: 'Miso Soup', image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&h=600&fit=crop' , note: 'Fermented soybean broth — savory, calm' },
-    optionB: { name: 'Clear Broth', image: clearTofuSoupImg.url },
-    intensityA: 8,
-    intensityB: 2,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'umami-2',
-    optionA: { name: 'Parmesan Cheese', image: parmesanCheeseImg },
-    optionB: { name: 'Mozzarella', image: mozzarellaImg },
-    intensityA: 9,
-    intensityB: 2,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
     id: 'umami-3',
     optionA: { name: 'Anchovies', image: anchovyImg.url },
     optionB: { name: 'Grilled White Fish', image: grilledWhiteFishImg.url },
     intensityA: 9,
     intensityB: 2,
     dietary: ['pescatarian', 'all-good'],
-  },
-  {
-    id: 'umami-5',
-    optionA: { name: 'Shiitake Mushrooms', image: shiitakeMushroomImg.url },
-    optionB: { name: 'Button Mushrooms', image: buttonMushroomImg.url },
-    intensityA: 7,
-    intensityB: 3,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'umami-6',
-    optionA: { name: 'Sun-dried Tomatoes', image: sunDriedTomatoImg.url },
-    optionB: { name: 'Fresh Tomatoes', image: tomatoImg.url },
-    intensityA: 7,
-    intensityB: 2,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'umami-7',
-    optionA: { name: 'Seaweed Snacks', image: seaweedSnackImg.url },
-    optionB: { name: 'Rice Cakes', image: riceCakeImg },
-    intensityA: 6,
-    intensityB: 1,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
   {
     id: 'umami-8',
@@ -1254,36 +806,12 @@ export const umamiItems: QuizItem[] = [
     dietary: ['vegetarian', 'pescatarian', 'all-good'],
   },
   {
-    id: 'umami-10',
-    optionA: { name: 'Fish Sauce', image: fishSauceImg.url , note: 'Fermented anchovy liquid — salty umami' },
-    optionB: { name: 'Soy Sauce', image: soySauceImg },
-    intensityA: 9,
-    intensityB: 1,
-    dietary: ['pescatarian', 'all-good'],
-  },
-  {
-    id: 'umami-11',
-    optionA: { name: 'Marmite', image: marmiteImg.url , note: 'British yeast spread — bitter, ultra-savory' },
-    optionB: { name: 'Honey', image: honeyImg.url },
-    intensityA: 8,
-    intensityB: 1,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
     id: 'umami-12',
     optionA: { name: 'Braised Beef Stew', image: braisedBeefStewImg.url },
     optionB: { name: 'Grilled Chicken', image: 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=600&h=600&fit=crop' },
     intensityA: 7,
     intensityB: 1,
     dietary: ['all-good'],
-  },
-  {
-    id: 'umami-13',
-    optionA: { name: 'Dashi', image: dashiImg.url },
-    optionB: { name: 'Vegetable Broth', image: vegetableBrothImg.url },
-    intensityA: 9,
-    intensityB: 2,
-    dietary: ['pescatarian', 'all-good'],
   },
   {
     id: 'umami-14',
@@ -1303,65 +831,9 @@ export const umamiItems: QuizItem[] = [
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
   {
-    id: 'umami-16',
-    optionA: { name: 'Truffle Oil', image: truffleOilImg , note: 'Truffle-scented oil — musky, earthy' },
-    optionB: { name: 'Olive Oil', image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&h=600&fit=crop' },
-    intensityA: 9,
-    intensityB: 2,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'umami-17',
-    optionA: { name: 'Shiitake Miso Soup', image: shiitakeMisoSoupImg.url },
-    optionB: { name: 'Plain Miso Soup', image: misoSoupPlainImg.url },
-    intensityA: 8,
-    intensityB: 4,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'umami-18',
-    optionA: { name: 'Sun-dried Tomato', image: sunDriedTomatoImg.url },
-    optionB: { name: 'Tomato', image: tomatoImg.url },
-    intensityA: 8,
-    intensityB: 3,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'umami-19',
-    optionA: { name: 'Anchovy Pasta', image: 'https://images.unsplash.com/photo-1612874742237-6526221588e3?w=600&h=600&fit=crop' , note: 'Pasta with cured fish — salty & savory' },
-    optionB: { name: 'Aglio e Olio', image: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&h=600&fit=crop' },
-    intensityA: 9,
-    intensityB: 4,
-    dietary: ['pescatarian', 'all-good'],
-  },
-  {
-    id: 'umami-20',
-    optionA: { name: 'Mushroom Cream Pasta', image: mushroomCreamPastaImg },
-    optionB: { name: 'Aglio e Olio', image: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&h=600&fit=crop' },
-    intensityA: 8,
-    intensityB: 4,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'umami-21',
-    optionA: { name: 'Classic Carbonara with Pork', image: 'https://images.unsplash.com/photo-1612874742237-6526221588e3?w=600&h=600&fit=crop' },
-    optionB: { name: 'Aglio e Olio', image: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&h=600&fit=crop' },
-    intensityA: 8,
-    intensityB: 4,
-    dietary: ['all-good'],
-  },
-  {
     id: 'umami-22',
     optionA: { name: 'Salt Bread with Pollock Roe (Mentaiko)', image: saltBreadMentaikoImg },
     optionB: { name: 'Salt Bread', image: saltBreadImg },
-    intensityA: 9,
-    intensityB: 2,
-    dietary: ['pescatarian', 'all-good'],
-  },
-  {
-    id: 'umami-23',
-    optionA: { name: 'Anchovy', image: anchovyImg.url , note: 'Cured tiny fish — salty umami' },
-    optionB: { name: 'Olive', image: olivesImg.url },
     intensityA: 9,
     intensityB: 2,
     dietary: ['pescatarian', 'all-good'],
@@ -1375,30 +847,6 @@ export const umamiItems: QuizItem[] = [
     dietary: ['pescatarian', 'all-good'],
   },
   {
-    id: 'umami-25',
-    optionA: { name: 'Garlic Butter', image: garlicButterImg },
-    optionB: { name: 'Butter', image: butterImg },
-    intensityA: 7,
-    intensityB: 4,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'umami-26',
-    optionA: { name: 'Seaweed Butter', image: seaweedButterImg },
-    optionB: { name: 'Butter', image: butterImg },
-    intensityA: 7,
-    intensityB: 4,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'umami-27',
-    optionA: { name: 'Truffle Butter', image: truffleButterImg , note: 'Butter with truffle — creamy, musky' },
-    optionB: { name: 'Butter', image: butterImg },
-    intensityA: 7,
-    intensityB: 4,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
     id: 'umami-28',
     optionA: { name: 'Truffle Mushroom Paste', image: truffleMushroomPasteImg.url , note: 'Concentrated truffle — deep & earthy' },
     optionB: { name: 'Plain Toast', image: plainToastImg },
@@ -1407,28 +855,12 @@ export const umamiItems: QuizItem[] = [
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
   },
   {
-    id: 'umami-29',
-    optionA: { name: 'Fish Broth Soup', image: fishBrothSoupImg.url },
-    optionB: { name: 'Vegetable Broth', image: vegetableBrothImg.url },
-    intensityA: 8,
-    intensityB: 2,
-    dietary: ['pescatarian', 'all-good'],
-  },
-  {
     id: 'umami-30',
     optionA: { name: 'Sun-Dried Tomatoes', image: sunDriedTomatoImg.url, vegan: true },
     optionB: { name: 'Tomato', image: tomatoImg.url, vegan: true },
     intensityA: 8,
     intensityB: 3,
     dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
-    id: 'umami-31',
-    optionA: { name: 'Rice with Furikake', image: riceWithFurikakeImg },
-    optionB: { name: 'Plain Rice', image: whiteRiceImg },
-    intensityA: 7,
-    intensityB: 1,
-    dietary: ['vegetarian', 'pescatarian', 'all-good'],
   },
   {
     id: 'umami-32',
@@ -1464,36 +896,12 @@ export const umamiItems: QuizItem[] = [
     onlyForStyles: ['vegan', 'vegetarian'],
   },
   {
-    id: 'umami-37',
-    optionA: { name: 'Doenjang-jjigae (Fermented Soybean Paste Soup)', image: veganDoenjangJjigaeImg, vegan: true },
-    optionB: { name: 'Plain Miso Soup', image: misoSoupPlainImg.url, vegan: true },
-    intensityA: 8,
-    intensityB: 6,
-    dietary: ['vegan', 'vegetarian', 'pescatarian', 'all-good'],
-  },
-  {
     id: 'umami-38',
     optionA: { name: 'Nasi Goreng', image: nasiGorengImg },
     optionB: { name: 'Egg Fried Rice', image: eggFriedRiceImg },
     intensityA: 8,
     intensityB: 4,
     dietary: ['all-good'],
-  },
-  {
-    id: 'umami-39',
-    optionA: { name: 'Nasi Goreng', image: nasiGorengImg },
-    optionB: { name: 'Crab Fried Rice', image: crabFriedRiceImg },
-    intensityA: 8,
-    intensityB: 6,
-    dietary: ['all-good'],
-  },
-  {
-    id: 'umami-40',
-    optionA: { name: 'Crab Fried Rice', image: crabFriedRiceImg },
-    optionB: { name: 'Egg Fried Rice', image: eggFriedRiceImg },
-    intensityA: 6,
-    intensityB: 4,
-    dietary: ['pescatarian', 'all-good'],
   },
 ];
 

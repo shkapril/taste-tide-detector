@@ -45,3 +45,6 @@
 - [x] Show own taste card on Explore and add a 16-card Taste card filter (URL `card`); EN desktop/mobile verified.
 - [x] Same-card popularity: anonymous like totals per taste card on Explore and detail; detail match follows the selected card.
 - [x] Rename Explore's 'Update my taste' to 'Edit profile'; from there let the user change dietary habits and retake taste quizzes.
+
+- [x] No repeated quiz dishes: 70 overlapping comparisons removed (160 → 90), every dish and photo used once; 76 tests pass and a full 56-question run showed 112 distinct dishes.
+- [ ] Vegan top-up: 8 comparisons short (sweet 1, rich 5, salty 2); 13 new dishes proposed, waiting on the user's approval before photos are generated.
